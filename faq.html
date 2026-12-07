@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คำถามที่พบบ่อย | เตรียมเป๊ะ ส่องปั๊บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324D;--mut:#5B7590;--fs:19px}
+html.big{--fs:23px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Sarabun,sans-serif;font-size:var(--fs);color:var(--ink);background:linear-gradient(180deg,#EAF4FF,#F7FBFF 40%,#fff);min-height:100vh;padding-bottom:110px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hd{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #E1ECF7}
+.hd .lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7A4FE0,#A07BF0);display:grid;place-items:center;font-size:22px}
+.hd b{font-family:Kanit;font-weight:600;font-size:18px;display:block;line-height:1.1}
+.hd small{font-size:14px;color:var(--mut)}
+.hd .sp{flex:1}
+.ib{width:46px;height:46px;border-radius:14px;background:#EEF5FD;font-family:Kanit;font-weight:600;font-size:18px;display:grid;place-items:center}
+.ib[aria-pressed=true]{background:#1E6FD9;color:#fff}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px}
+.hero{background:linear-gradient(135deg,#7A4FE0,#A98BF5);color:#fff;border-radius:26px;padding:20px 20px 18px;position:relative;overflow:hidden}
+.hero:after{content:'❓';position:absolute;right:-6px;top:-10px;font-size:110px;opacity:.18;transform:rotate(12deg)}
+.hero h1{font-family:Kanit;font-weight:700;font-size:1.45em;line-height:1.2}
+.hero p{opacity:.95;margin-top:4px;font-size:.92em}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:0 16px;height:58px;margin-top:14px;box-shadow:0 6px 16px rgba(40,10,120,.18)}
+.search input{border:0;outline:0;flex:1;font:inherit;color:var(--ink);background:none;min-width:0}
+.search .x{font-size:22px;color:#9AA9BB;display:none}
+.pop{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.pop::-webkit-scrollbar{display:none}
+.pop button{flex:none;background:#fff;border:1.5px solid #E1ECF7;border-radius:20px;padding:7px 14px;font-size:.8em;font-weight:600;color:#3E5A75;white-space:nowrap}
+.pop button:active{transform:scale(.95)}
+.lbl{font-family:Kanit;font-weight:600;font-size:.95em;margin:18px 4px 10px;color:var(--mut)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:var(--s);border-radius:22px;padding:16px 14px;text-align:left;position:relative;overflow:hidden;min-height:118px;transition:transform .12s}
+.cat:active{transform:scale(.96)}
+.cat .e{font-size:34px;line-height:1}
+.cat b{display:block;font-family:Kanit;font-weight:600;font-size:1.02em;line-height:1.2;margin-top:8px;color:var(--c)}
+.cat span{font-size:.78em;color:var(--c);opacity:.8;font-weight:600}
+.cat:after{content:attr(data-n);position:absolute;right:12px;top:10px;font-family:Kanit;font-weight:700;font-size:1.9em;color:var(--c);opacity:.13}
+.sec{display:none}
+.sec.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.shd{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.back{height:44px;padding:0 14px;border-radius:14px;background:#fff;border:1.5px solid #E1ECF7;font-family:Kanit;font-weight:600;font-size:.85em}
+.shd .t{display:flex;align-items:center;gap:8px;font-family:Kanit;font-weight:700;font-size:1.15em;color:var(--c)}
+.q{background:#fff;border-radius:20px;margin-bottom:10px;box-shadow:0 3px 12px rgba(30,80,140,.07);overflow:hidden;border-left:8px solid var(--c)}
+.qh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 14px 14px 12px;min-height:64px}
+.qh .n{width:34px;height:34px;border-radius:50%;background:var(--s);color:var(--c);font-family:Kanit;font-weight:700;font-size:.8em;display:grid;place-items:center;flex:none}
+.qh b{flex:1;font-weight:600;line-height:1.35}
+.qh i{font-style:normal;font-size:1.3em;color:#9AA9BB;transition:transform .2s;flex:none}
+.q.open .qh i{transform:rotate(45deg);color:var(--c)}
+.qa{display:none;padding:0 16px 16px 58px}
+.q.open .qa{display:block;animation:in .2s ease}
+.ans{background:var(--s);border-radius:16px;padding:12px 14px;line-height:1.55}
+.ans:before{content:'💬 ';}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tools a,.tools button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;font-family:Kanit;font-weight:600;font-size:.78em;text-decoration:none;background:#EEF5FD;color:#1E6FD9}
+.tools .red{background:#FFE4E8;color:#C8102E}
+.tools .grn{background:#E6F6EC;color:#14905A}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mini div{background:#fff;border-radius:14px;overflow:hidden;text-align:center;font-size:.78em;font-weight:600;padding-bottom:6px}
+.mini img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:4px}
+.mini .bad{color:#C8102E}.mini .ok{color:#14905A;outline:3px solid #1FA463;border-radius:14px}
+mark{background:#FFE58A;border-radius:4px;padding:0 2px}
+.empty{background:#fff;border-radius:20px;padding:24px;text-align:center;color:var(--mut)}
+.empty b{display:block;font-family:Kanit;font-weight:600;color:var(--ink);margin-bottom:6px}
+.ask{display:flex;align-items:center;gap:12px;margin-top:18px;background:#fff;border:2px dashed #C9D8EA;border-radius:22px;padding:16px;text-decoration:none;color:var(--ink)}
+.ask .e{font-size:34px}
+.ask b{display:block;font-family:Kanit;font-weight:600}
+.ask span{font-size:.82em;color:var(--mut)}
+.sos{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%)}
+.sos a{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;background:#C8102E;color:#fff;border-radius:20px;padding:12px 16px;text-decoration:none;box-shadow:0 8px 20px rgba(200,16,46,.28)}
+.sos .e{font-size:30px}
+.sos b{font-family:Kanit;font-weight:700;display:block;line-height:1.15}
+.sos span{font-size:.75em;opacity:.95}
+.sos .c{margin-left:auto;background:#fff;color:#C8102E;font-family:Kanit;font-weight:700;border-radius:14px;padding:8px 12px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="lg">💬</div>
+  <div><b>คำถามที่พบบ่อย</b><small>เตรียมเป๊ะ ส่องปั๊บ</small></div>
+  <div class="sp"></div>
+  <button class="ib" id="speak" aria-pressed="false" aria-label="เปิดเสียงอ่าน">🔊</button>
+  <button class="ib" id="zoom" aria-pressed="false" aria-label="ขยายตัวอักษร">ก+</button>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>สงสัยเรื่องไหน<br>ถามได้เลยค่ะ 😊</h1>
+    <p>30 คำถามที่ผู้ป่วยและญาติถามบ่อย</p>
+    <label class="search">🔎<input id="q" placeholder="พิมพ์คำที่สงสัย เช่น นม, เบาหวาน" autocomplete="off"><button class="x" id="qx" aria-label="ล้างคำค้น">×</button></label>
+  </div>
+  <div class="pop" id="pop"></div>
+
+  <div id="home">
+    <div class="lbl">เลือกหัวข้อที่สงสัย</div>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="sec" id="sec"></div>
+  <div class="sec" id="res"></div>
+
+  <a class="ask" id="ask" href="#">
+    <span class="e">🙋</span>
+    <div><b>ไม่เจอคำถามที่สงสัย?</b><span>แตะเพื่อพิมพ์ถามพยาบาลทาง LINE</span></div>
+  </a>
+</div>
+
+<div class="sos"><a href="tel:1669"><span class="e">🚑</span><div><b>มีอาการรุนแรง</b><span>ไม่ต้องรอเจ้าหน้าที่ตอบ LINE</span></div><span class="c">📞 1669</span></a></div>
+
+<script>
+const OA = '@807jpmrr';
+const CATS = [
+  {k:'about', t:'เกี่ยวกับการส่องกล้อง', e:'🔬', c:'#1E6FD9', s:'#E3F0FF'},
+  {k:'food',  t:'อาหารและเครื่องดื่ม',  e:'🍚', c:'#C27400', s:'#FFF3D6'},
+  {k:'prep',  t:'การกินยาระบาย',       e:'🥤', c:'#7A4FE0', s:'#EFE7FF'},
+  {k:'med',   t:'โรคประจำตัวและยา',     e:'💊', c:'#12A5A0', s:'#E4F7F6'},
+  {k:'sym',   t:'อาการผิดปกติ',          e:'🤒', c:'#D12B4B', s:'#FFE4E8'},
+  {k:'day',   t:'วันมาส่องกล้อง',        e:'🏥', c:'#16975A', s:'#E6F6EC'}
+];
+const Q = [
+ ['about','การส่องกล้องลำไส้ใหญ่คืออะไร?','เป็นการใช้กล้องขนาดเล็กสอดผ่านทางทวารหนัก เพื่อตรวจดูความผิดปกติภายในลำไส้ใหญ่ เช่น ติ่งเนื้อ แผล หรือมะเร็งลำไส้ใหญ่'],
+ ['about','ทำไมต้องรับประทานยาระบายก่อนส่องกล้อง?','เพื่อให้อุจจาระออกจากลำไส้จนสะอาด คุณหมอจะได้มองเห็นความผิดปกติได้ชัดเจน'],
+ ['about','ส่องกล้องเจ็บไหม?','อาจรู้สึกแน่นท้องหรืออึดอัดเล็กน้อย แพทย์จะพิจารณาให้ยาช่วยลดความไม่สบายตามความเหมาะสม'],
+ ['about','ส่องกล้องใช้เวลานานไหม?','โดยทั่วไปประมาณ 30–60 นาที แต่ต้องเผื่อเวลาเตรียมตัวและพักฟื้นหลังส่องกล้องด้วย'],
+ ['about','ถ้าลำไส้ไม่สะอาด จะส่องกล้องได้ไหม?','คุณหมออาจมองเห็นความผิดปกติได้ไม่ชัดเจน และอาจต้องเลื่อนนัดหรือกลับมาส่องกล้องใหม่'],
+ ['food','ก่อนส่องกล้อง 3 วัน กินอะไรได้บ้าง?','กินอาหารย่อยง่าย เช่น ข้าวสวย ข้าวต้ม ไข่ต้ม เนื้อปลา เนื้อไก่ และขนมปังขาว ตามแผนที่พยาบาลแนะนำ','g2'],
+ ['food','กินผักและผลไม้ได้ไหม?','ควรงดตามช่วงเวลาที่พยาบาลกำหนด เพราะกากใยอาจตกค้างในลำไส้ ทำให้ส่องกล้องได้ไม่ชัดเจน','g2'],
+ ['food','ก่อนส่องกล้อง 1 วัน กินอะไรได้บ้าง?','เมื่อถึงเวลาที่กำหนด ให้เปลี่ยนเป็นอาหารเหลวใส เช่น น้ำซุปใส น้ำหวานใส น้ำเกลือแร่ และน้ำเปล่า','g3'],
+ ['food','ดื่มนมหรือน้ำเต้าหู้ได้ไหม?','ไม่ได้ในช่วงที่กำหนดให้ดื่มเฉพาะอาหารเหลวใส เพราะนมและน้ำเต้าหู้ไม่ใช่เครื่องดื่มใส'],
+ ['food','ดื่มน้ำหวานสีแดงหรือสีม่วงได้ไหม?','ไม่ควรดื่ม เพราะสีอาจรบกวนการตรวจของคุณหมอ ควรเลือกเครื่องดื่มสีใสหรือสีเหลืองอ่อน'],
+ ['food','ถ้าหิวมากในช่วงเตรียมลำไส้ ทำอย่างไร?','สามารถดื่มน้ำซุปใสหรือน้ำหวานใสได้ หากไม่มีข้อห้ามและยังไม่ถึงเวลางดน้ำ ผู้ป่วยเบาหวานให้ทำตามแผนที่แพทย์แนะนำ'],
+ ['food','เผลอกินอาหารที่ห้ามกิน ต้องทำอย่างไร?','แจ้งพยาบาลว่ากินอะไร ปริมาณเท่าไร และกินเวลาใด เพื่อประเมินว่าต้องปรับแผนการเตรียมตัวหรือไม่','line'],
+ ['prep','ต้องกินยาระบายเวลาไหน?','กินตามวันและเวลาที่ระบุในใบนัดหรือเอกสารที่พยาบาลให้ ไม่ควรเปลี่ยนเวลาเอง'],
+ ['prep','ผสมยาระบายกับน้ำเย็นได้ไหม?','ยาระบายบางชนิดสามารถผสมกับน้ำเย็นเพื่อให้ดื่มง่ายขึ้นได้ ควรทำตามวิธีผสมยาที่พยาบาลแนะนำ'],
+ ['prep','ยาระบายรสชาติไม่อร่อย ดื่มยาก ทำอย่างไร?','ค่อย ๆ จิบยา หรือใช้หลอดช่วยดื่ม โดยต้องดื่มให้ครบตามเวลาที่กำหนด'],
+ ['prep','กินยาระบายแล้วจะถ่ายเมื่อไร?','แต่ละคนใช้เวลาไม่เท่ากัน ขึ้นอยู่กับชนิดของยาระบายและการทำงานของลำไส้ ควรเตรียมตัวอยู่ใกล้ห้องน้ำ'],
+ ['prep','ถ่ายเป็นน้ำใสแล้ว หยุดกินยาระบายได้ไหม?','ไม่ควรหยุดเอง ต้องกินยาให้ครบตามที่แพทย์หรือพยาบาลกำหนด'],
+ ['prep','กินยาระบายแล้วไม่ถ่าย ต้องทำอย่างไร?','ติดต่อพยาบาลหากไม่ถ่ายตามเวลาที่แจ้งไว้ ห้ามซื้อยาระบายมากินเพิ่มเอง หากปวดท้องมากหรือท้องบวมร่วมด้วย ให้ไปโรงพยาบาลทันที','line'],
+ ['prep','จะรู้ได้อย่างไรว่าลำไส้สะอาดแล้ว?','สังเกตอุจจาระครั้งท้าย ๆ ควรเป็นน้ำใสหรือสีเหลืองใส ไม่มีกากอุจจาระ','stool'],
+ ['prep','กินยาระบายครบแล้ว แต่ยังถ่ายไม่ใส ทำอย่างไร?','ติดต่อพยาบาลเพื่อประเมินความพร้อมและรับคำแนะนำเพิ่มเติม ไม่เพิ่มยาระบายเอง','line'],
+ ['med','เป็นเบาหวาน ต้องกินยาหรือฉีดอินซูลินตามปกติไหม?','ต้องปรึกษาแพทย์ล่วงหน้า เพราะช่วงเตรียมลำไส้กินอาหารได้น้อยลง อาจทำให้น้ำตาลในเลือดต่ำได้'],
+ ['med','เป็นความดันโลหิตสูง ต้องหยุดยาไหม?','ไม่ควรหยุดยาเอง ให้รับประทานตามคำสั่งของแพทย์'],
+ ['med','กินยาแอสไพรินหรือยาป้องกันเลือดแข็งตัว ต้องหยุดยาไหม?','ต้องแจ้งแพทย์ล่วงหน้า แพทย์จะพิจารณาว่าจำเป็นต้องหยุดยาหรือไม่ ห้ามหยุดยาเองเด็ดขาด'],
+ ['med','เป็นโรคไตหรือโรคหัวใจ กินยาระบายได้ไหม?','ต้องแจ้งแพทย์ก่อน เพราะอาจต้องเลือกชนิดยาระบายและปรับปริมาณน้ำให้เหมาะสมกับโรคประจำตัว'],
+ ['sym','กินยาระบายแล้วคลื่นไส้ ทำอย่างไร?','พักดื่มยาชั่วครู่ หากอาการดีขึ้นให้ค่อย ๆ ดื่มต่อ หากอาเจียนมากหรือดื่มยาไม่ได้ ให้ติดต่อพยาบาล','check'],
+ ['sym','กินยาระบายแล้วปวดท้อง เป็นอันตรายไหม?','หากปวดบิดเล็กน้อยอาจเป็นอาการปกติ แต่ถ้าปวดท้องรุนแรง ท้องบวมแข็ง หรือไม่ถ่ายร่วมด้วย ให้หยุดดื่มยาและไปโรงพยาบาลทันที','sos'],
+ ['sym','ถ่ายบ่อยจนแสบก้น ทำอย่างไร?','ล้างด้วยน้ำสะอาด ซับให้แห้งเบา ๆ หลีกเลี่ยงการเช็ดหรือถูแรง อาจทาวาสลีนบาง ๆ บริเวณผิวหนังรอบทวารหนัก'],
+ ['sym','ถ่ายบ่อยจนหน้ามืด อ่อนเพลีย ทำอย่างไร?','ให้นั่งหรือนอนพักและมีญาติคอยดูแล ติดต่อพยาบาลหากอาการไม่ดีขึ้น หากเป็นลม หมดสติ หรืออ่อนเพลียรุนแรง ให้รีบไปโรงพยาบาล','sos'],
+ ['day','ต้องงดน้ำและอาหารกี่ชั่วโมง?','ให้เริ่มงดตามเวลาที่ระบุในใบนัดอย่างเคร่งครัด หากเผลอดื่มน้ำหรือกินอาหาร ให้แจ้งพยาบาลก่อนส่องกล้อง เพื่อความปลอดภัย'],
+ ['day','มาส่องกล้องคนเดียวได้ไหม?','ควรมีญาติหรือผู้ดูแลมาด้วย โดยเฉพาะผู้สูงอายุและผู้ที่ได้รับยานอนหลับ หลังได้รับยาระงับความรู้สึกไม่ควรขับรถเองอย่างน้อย 24 ชั่วโมง หรือตามคำแนะนำของแพทย์']
+];
+const POP = [9, 3, 17, 19, 21, 30];
+const $ = id => document.getElementById(id);
+let talk = false;
+const say = t => { if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'th-TH'; u.rate = .9; speechSynthesis.speak(u); };
+const buzz = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
+const cat = k => CATS.find(c => c.k === k);
+const lineAsk = t => 'https://line.me/R/oaMessage/' + encodeURIComponent(OA) + '/?' + encodeURIComponent(t);
+function el(t, c, x){ const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
+
+CATS.forEach(c => {
+  const n = Q.filter(q => q[0] === c.k).length;
+  const b = el('button','cat'); b.style.setProperty('--c', c.c); b.style.setProperty('--s', c.s); b.dataset.n = n;
+  b.append(el('div','e',c.e), el('b',null,c.t), el('span',null,n + ' คำถาม'));
+  b.addEventListener('click', () => openCat(c.k)); $('cats').append(b);
+});
+POP.forEach(i => { const b = el('button', null, '🔥 ' + Q[i-1][1]); b.addEventListener('click', () => { $('q').value = ''; openCat(Q[i-1][0], i-1); }); $('pop').append(b); });
+
+function hi(node, text, term){
+  if(!term){ node.textContent = text; return; }
+  const i = text.toLowerCase().indexOf(term.toLowerCase());
+  if(i < 0){ node.textContent = text; return; }
+  node.append(text.slice(0, i)); const m = el('mark', null, text.slice(i, i + term.length)); node.append(m, text.slice(i + term.length));
+}
+
+function item(i, term){
+  const [k, qq, aa, x] = Q[i], c = cat(k);
+  const d = el('div','q'); d.style.setProperty('--c', c.c); d.style.setProperty('--s', c.s); d.id = 'q' + (i+1);
+  const h = el('button','qh'); h.type = 'button';
+  const qb = el('b'); hi(qb, qq, term);
+  h.append(el('span','n', i+1), qb, el('i', null, '+'));
+  const a = el('div','qa'); const an = el('div','ans'); hi(an, aa, term); a.append(an);
+  if(x === 'stool'){
+    const g = el('div','mini');
+    [['stool2.jpg','ยังไม่พร้อม: น้ำขุ่น มีกาก','bad'],['stool4.jpg','✓ ต้องการแบบนี้: เหลืองใส','ok']].forEach(s => { const w = el('div', s[2]); const im = el('img'); im.src = 'guide/' + s[0]; im.alt = s[1]; w.append(im, document.createTextNode(s[1])); g.append(w); });
+    a.append(g);
+  }
+  const tl = el('div','tools');
+  const sp = el('button', null, '🔊 ฟัง'); sp.addEventListener('click', ev => { ev.stopPropagation(); say(qq + ' ' + aa); }); tl.append(sp);
+  const link = (cls, txt, href) => { const l = el('a', cls, txt); l.href = href; tl.append(l); };
+  if(x === 'g2') link('', '📋 ดูรายการอาหาร', 'guide.html');
+  if(x === 'g3') link('', '📋 ดูรายการน้ำใส', 'guide.html');
+  if(x === 'stool') link('', '📷 ดูภาพเทียบครบ 4 ระดับ', 'guide.html');
+  if(x === 'check') link('', '🚦 เช็คอาการ', 'check.html');
+  if(x === 'sos') { link('red', '📞 โทร 1669', 'tel:1669'); link('', '🚦 เช็คอาการ', 'check.html'); }
+  if(x === 'line' || x === 'check') link('grn', '💬 แจ้งพยาบาล', lineAsk('สอบถามเรื่อง: ' + qq + '\n'));
+  a.append(tl);
+  h.addEventListener('click', () => { const o = d.classList.toggle('open'); buzz(15); if(o && talk) say(qq + ' ' + aa); });
+  d.append(h, a); return d;
+}
+
+function show(id){ ['home','sec','res'].forEach(s => { const e = $(s); if(s === 'home') e.style.display = id === 'home' ? '' : 'none'; else e.classList.toggle('on', s === id); }); }
+
+function openCat(k, openIdx){
+  const c = cat(k), s = $('sec'); s.textContent = ''; s.style.setProperty('--c', c.c);
+  const hd = el('div','shd'); const bk = el('button','back','‹ หัวข้อ'); bk.addEventListener('click', home);
+  const t = el('div','t'); t.append(el('span', null, c.e), el('span', null, c.t)); hd.append(bk, t); s.append(hd);
+  Q.forEach((q, i) => { if(q[0] === k){ const it = item(i); if(i === openIdx) it.classList.add('open'); s.append(it); } });
+  show('sec'); window.scrollTo({top: openIdx != null ? $('q' + (openIdx+1)).offsetTop - 80 : $('sec').offsetTop - 70, behavior:'smooth'});
+  if(talk) say(c.t + ' แตะคำถามที่สงสัย');
+}
+function home(){ show('home'); window.scrollTo({top:0, behavior:'smooth'}); }
+
+function search(){
+  const term = $('q').value.trim(); $('qx').style.display = term ? 'block' : 'none';
+  if(!term){ home(); return; }
+  const r = $('res'); r.textContent = '';
+  const hits = Q.map((q, i) => i).filter(i => (Q[i][1] + ' ' + Q[i][2]).toLowerCase().indexOf(term.toLowerCase()) >= 0);
+  r.append(el('div','lbl', 'พบ ' + hits.length + ' คำถาม'));
+  if(!hits.length){ const e = el('div','empty'); e.append(el('b', null, 'ไม่พบคำถามนี้ 🤔'), el('span', null, 'ลองพิมพ์คำอื่น หรือแตะ "ถามพยาบาล" ด้านล่างได้เลยค่ะ')); r.append(e); }
+  hits.forEach(i => { const it = item(i, term); if(hits.length <= 3) it.classList.add('open'); r.append(it); });
+  show('res');
+}
+$('q').addEventListener('input', search);
+$('qx').addEventListener('click', () => { $('q').value = ''; search(); $('q').focus(); });
+$('ask').href = lineAsk('สอบถามพยาบาล: ');
+$('zoom').addEventListener('click', () => { const on = document.documentElement.classList.toggle('big'); $('zoom').setAttribute('aria-pressed', on); });
+$('speak').addEventListener('click', () => { talk = !talk; $('speak').setAttribute('aria-pressed', talk); if(talk) say('เปิดเสียงอ่านแล้วค่ะ แตะคำถามแล้วจะอ่านคำตอบให้ฟัง'); else if(window.speechSynthesis) speechSynthesis.cancel(); });
+if(location.hash){ const n = parseInt(location.hash.slice(2)); if(n >= 1 && n <= Q.length) openCat(Q[n-1][0], n-1); }
+</script>
+</body>
+</html>
