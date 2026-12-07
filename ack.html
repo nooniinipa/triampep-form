@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>บันทึกคำตอบ | เตรียมเป๊ะ ส่องปั๊บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sarabun,sans-serif;font-size:20px;color:#17324D;background:linear-gradient(180deg,#EAF4FF,#fff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:460px;background:#fff;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 10px 30px rgba(30,80,140,.12)}
+.ic{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:58px}
+h1{font-family:Kanit;font-weight:700;font-size:1.5em;line-height:1.2}
+p{margin-top:10px;line-height:1.5;color:#3E5A75}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;border-radius:20px;font-family:Kanit;font-weight:600;font-size:1.05em;text-decoration:none;margin-top:12px}
+.g{background:#06C755;color:#fff}.b{background:#EEF5FD;color:#1E6FD9}.r{background:#C8102E;color:#fff}
+.sm{font-size:.8em;color:#5B7590;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="card" id="c">
+  <div class="ic" id="ic" style="background:#EEF5FD">⏳</div>
+  <h1 id="h">กำลังบันทึก…</h1>
+  <p id="p"></p>
+  <div id="a"></div>
+  <p class="sm" id="s"></p>
+</div>
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
+const OA = '@807jpmrr';
+const q = new URLSearchParams(location.search);
+const d = {action:'ack', k:q.get('k'), d:q.get('d'), a:q.get('a'), t:q.get('t')};
+const $ = id => document.getElementById(id);
+const btn = (cls, html, href) => { const e = document.createElement('a'); e.className = 'btn ' + cls; e.innerHTML = html; e.href = href; $('a').append(e); };
+function done(){
+  if(d.a === 'yes'){
+    $('ic').textContent = '✅'; $('ic').style.background = '#E6F6EC';
+    $('h').textContent = 'เยี่ยมมากค่ะ บันทึกแล้ว';
+    $('p').textContent = d.d === '1' ? 'พรุ่งนี้เจอกันที่โรงพยาบาลนะคะ อย่าลืมพาญาติมาด้วย' : 'ทำต่อแบบนี้นะคะ พรุ่งนี้เช้าจะมีข้อความแนะนำอีกครั้ง';
+    btn('b', '📋 ดูคำแนะนำ', 'guide.html');
+  } else {
+    $('ic').textContent = '📝'; $('ic').style.background = '#FFF3D6';
+    $('h').textContent = 'บันทึกแล้ว พยาบาลจะเห็นข้อมูลนี้';
+    $('p').textContent = 'บอกพยาบาลได้เลยว่าติดตรงไหน หรือดูคำแนะนำอีกครั้ง';
+    btn('g', '💬 แจ้งพยาบาลทาง LINE', 'https://line.me/R/oaMessage/' + encodeURIComponent(OA) + '/?' + encodeURIComponent('ทำตามคำแนะนำไม่ได้ (อีก ' + d.d + ' วัน) เพราะ '));
+    btn('b', '📋 ดูคำแนะนำ', 'guide.html');
+    btn('b', '🚦 มีอาการผิดปกติ', 'check.html');
+  }
+  $('s').textContent = 'ปิดหน้านี้ได้เลยค่ะ ถ้ากดผิด กลับไปกดปุ่มในแชทใหม่ได้';
+}
+if(!d.k || !d.d || !/^(yes|no)$/.test(d.a || '') || !d.t){
+  $('ic').textContent = '⚠️'; $('h').textContent = 'ลิงก์ไม่ถูกต้อง'; $('p').textContent = 'กรุณากดปุ่มจากข้อความใน LINE อีกครั้งค่ะ';
+} else {
+  fetch(GAS_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d)})
+    .then(done)
+    .catch(() => { $('ic').textContent = '📶'; $('h').textContent = 'ยังส่งไม่สำเร็จ'; $('p').textContent = 'ตรวจสัญญาณอินเทอร์เน็ต แล้วกดปุ่มในแชทอีกครั้งค่ะ'; });
+}
+</script>
+</body>
+</html>
