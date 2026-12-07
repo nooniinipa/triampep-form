@@ -227,7 +227,7 @@ function search(){
 }
 $('q').addEventListener('input', search);
 $('qx').addEventListener('click', () => { $('q').value = ''; search(); $('q').focus(); });
-$('ask').href = lineAsk('สอบถามพยาบาล: ');
+$('ask').href = 'https://liff.line.me/2013028033-USswbbvv/ask.html';
 $('zoom').addEventListener('click', () => { const on = document.documentElement.classList.toggle('big'); $('zoom').setAttribute('aria-pressed', on); });
 $('speak').addEventListener('click', () => { talk = !talk; $('speak').setAttribute('aria-pressed', talk); if(talk) say('เปิดเสียงอ่านแล้วค่ะ แตะคำถามแล้วจะอ่านคำตอบให้ฟัง'); else if(window.speechSynthesis) speechSynthesis.cancel(); });
 if(location.hash){ const n = parseInt(location.hash.slice(2)); if(n >= 1 && n <= Q.length) openCat(Q[n-1][0], n-1); }
