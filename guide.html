@@ -67,6 +67,12 @@ h1{font-family:Kanit;font-weight:700;font-size:1.5em;line-height:1.2;margin:8px 
 .cup b{display:block;font-family:Kanit;font-weight:600;line-height:1.2}
 .cup span{display:inline-block;margin-top:6px;font-family:Kanit;font-weight:600;font-size:.8em;color:#fff;border-radius:12px;padding:2px 10px}
 .cup.best{outline:5px solid #1FA463}
+.photos{display:grid;gap:10px;margin:12px}
+.ph2{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px;border-left:10px solid var(--k);box-shadow:0 2px 8px rgba(30,80,140,.06)}
+.ph2 img{width:46%;max-width:200px;aspect-ratio:16/10;object-fit:cover;border-radius:14px;flex:none}
+.ph2 b{display:block;line-height:1.3;font-weight:600}
+.ph2 .tg{display:inline-block;background:var(--k);color:#fff;font-family:Kanit;font-weight:600;font-size:.85em;border-radius:12px;padding:2px 12px;margin-bottom:4px}
+.ph2.best{outline:4px solid #1FA463}
 .nv{display:flex;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
 .nv button{flex:1;min-height:64px;border-radius:20px;font-family:Kanit;font-weight:600;font-size:1.1em}
 .pv{background:#fff;color:var(--ink)}
@@ -113,7 +119,7 @@ const D = [
   {c:'#7A4FE0',s:'#EFE7FF',e:'🥤',w:'กินยาระบาย',t:'ทำตามแผนของพยาบาลทุกขั้นตอน',
    v:'การกินยาระบาย. ผสมยาตามคำแนะนำของพยาบาล. ดื่มให้ครบและตรงเวลา. ดื่มน้ำตามที่พยาบาลแนะนำ. อยู่ใกล้ห้องน้ำ. ลุกเดินช้าๆ ระวังหกล้ม. ไม่เพิ่มหรือลดยาเอง. ผู้สูงอายุควรมีญาติคอยดูแล'},
   {c:'#1FA463',s:'#E6F6EC',e:'✅',w:'ลำไส้สะอาดหรือยัง',t:'ดูสีของสิ่งที่ถ่ายออกมา',
-   v:'ลำไส้สะอาดหรือยัง. ถ้าถ่ายเป็นน้ำใส หรือสีเหลืองใส ไม่มีกาก แปลว่าพร้อมแล้ว. ถ้ายังสีน้ำตาลหรือขุ่นมีกาก ยังไม่สะอาด. ถ่ายใสแล้วก็ต้องกินยาให้ครบตามแผน'},
+   v:'ลำไส้สะอาดหรือยัง. ดูภาพเทียบ. ถ้าเป็นก้อน หรือขุ่นมีเศษมาก ยังไม่พร้อม. มีตะกอนเล็กน้อย ใกล้พร้อม. เหลืองอ่อนใส ไม่มีเศษ พร้อมตรวจ. ถ่ายใสแล้วก็ต้องกินยาให้ครบตามแผน. ถ้ากินยาครบแล้วยังขุ่นหรือมีเศษมาก ให้โทรสอบถามโรงพยาบาลก่อนมาตรวจ'},
   {c:'#D12B4B',s:'#FFE4E8',e:'🚑',w:'อาการผิดปกติ',t:'อาการที่ต้องรีบติดต่อพยาบาล',
    v:'อาการผิดปกติที่ต้องระวัง. คลื่นไส้อาเจียนมากจนดื่มยาไม่ได้. ปวดท้องมาก. ท้องอืดมากไม่ถ่าย. หน้ามืด ใจสั่น. ปัสสาวะน้อย. ถ้ามีอาการให้ติดต่อพยาบาลทันที. ถ้าหมดสติ หายใจลำบาก โทรหนึ่งหกหกเก้า'},
   {c:'#3B5BDB',s:'#E6EBFF',e:'🏥',w:'เช้าวันส่องกล้อง',t:'สิ่งที่ต้องทำ และของที่ต้องนำมา',
@@ -134,8 +140,9 @@ const C = [
   ['i','😌','หลังดื่มยา ถ่ายบ่อย ถ่ายเป็นน้ำ หรือปวดบิดท้องเล็กน้อย เกิดขึ้นได้ ไม่ต้องตกใจ'],
   ['w','👵','ผู้สูงอายุ ควรมีญาติคอยดูแลขณะกินยาระบาย โดยเฉพาะคนที่เดินไม่สะดวก']],
  [['scale'],
-  ['i','✅','จำง่าย ๆ ถ่ายเป็นน้ำใส หรือสีเหลืองใส ไม่มีกากอุจจาระ'],
-  ['w','💊','ถ่ายใสแล้ว ก็ต้องกินยาระบายให้ครบตามแผน ถ้ากินครบแล้วยังขุ่นหรือมีกาก ให้ติดต่อพยาบาล']],
+  ['i','✅','เป้าหมาย: ถ่ายเป็นน้ำใส หรือเหลืองใส มีเศษกากน้อยที่สุด'],
+  ['w','💊','ถ่ายใสแล้ว ก็ต้องกินยาระบายให้ครบตามแผน'],
+  ['r','📞','กินยาครบแล้ว ยังเป็นสีน้ำตาลขุ่น หรือมีเศษมาก ให้โทรสอบถามโรงพยาบาลก่อนมาตรวจ']],
  [['no','ติดต่อพยาบาลหรือโรงพยาบาลทันที ถ้ามี',[['🤮','คลื่นไส้ อาเจียนมาก จนดื่มยาไม่ได้'],['😣','ปวดท้องมากผิดปกติ'],['🎈','ท้องอืดมาก ไม่ถ่ายหลังกินยา'],['😵‍💫','หน้ามืด ใจสั่น อ่อนเพลียมาก'],['🚽','ปัสสาวะน้อยผิดปกติ']]],
   ['r','🚑','หมดสติ หายใจลำบาก หรืออาการรุนแรง ไม่ต้องรอตอบใน LINE','sos'],
   ['link']],
@@ -149,10 +156,15 @@ function render(i){
   const h = el('div','ph'); h.append(el('div','n',i+1)); const t = el('div'); t.append(el('h2',null,d.w), el('p',null,d.t)); h.append(t); pg.append(h);
   C[i].forEach(b => {
     if(b[0] === 'scale'){
-      const g = el('div','scale');
-      [['#8B5A2B','สีน้ำตาล','ยังไม่สะอาด','#D12B4B'],['#C9B48A','น้ำขุ่น มีกาก','ยังไม่สะอาด','#D12B4B'],['#F6DC6B','สีเหลืองใส','ใกล้พร้อม','#E08A00'],['#EAF6FB','น้ำใส ไม่มีกาก','⭐ แบบนี้ดีที่สุด','#1FA463']].forEach((c,k) => {
-        const u = el('div','cup' + (k === 3 ? ' best' : '')); const q = el('i'); q.style.background = c[0]; const tg = el('span',null,c[2]); tg.style.background = c[3];
-        u.append(q, el('b',null,c[1]), tg); g.append(u); });
+      const g = el('div','photos');
+      [['stool1.jpg','เป็นก้อนมาก มองเห็นไม่ชัด','ยังไม่พร้อม','#C8102E'],
+       ['stool2.jpg','ขุ่นมาก มีเศษอุจจาระมาก','ยังไม่พร้อม','#E2602C'],
+       ['stool3.jpg','มีตะกอนเล็กน้อย เริ่มใสขึ้น','ใกล้พร้อม','#C9A400'],
+       ['stool4.jpg','เหลืองอ่อนใส ไม่มีเศษ','⭐ พร้อมตรวจ','#16975A']].forEach((c,k) => {
+        const r = el('div','ph2' + (k === 3 ? ' best' : '')); r.style.setProperty('--k', c[3]);
+        const im = el('img'); im.src = 'guide/' + c[0]; im.alt = c[1]; im.loading = 'lazy';
+        const tx = el('div'); const tg = el('span','tg',c[2]); tx.append(tg, el('b',null,c[1]));
+        r.append(im, tx); g.append(r); });
       pg.append(g); return;
     }
     if(b[0] === 'link'){ const a = el('a','chk'); a.href = 'check.html'; a.style.margin = '12px'; a.innerHTML = '<span class="e">🚦</span><div><b>เช็คอาการของฉัน</b><span>แตะเพื่อดูว่าอาการที่เป็นต้องทำอะไร</span></div>'; pg.append(a); return; }
