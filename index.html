@@ -111,6 +111,25 @@ h1{font-size:1.5em;line-height:1.2;margin:0 0 4px;color:var(--navy)}
 #next{flex:1;border:0;color:#fff;background:linear-gradient(135deg,var(--blue),var(--teal));box-shadow:0 8px 20px rgba(30,111,217,.35)}
 #next:active{transform:scale(.97)}
 #next:disabled{opacity:.6}
+.lx{background:#fff;border-radius:22px;padding:12px 14px;margin-bottom:12px;border:3px solid transparent;box-shadow:0 4px 14px rgba(11,60,122,.08)}
+.lx.on{border-color:var(--lc);background:var(--lb)}
+.lx .lh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;padding:4px 0;min-height:64px}
+.lx .lh .pic{flex:none;width:58px;height:58px;border-radius:16px;background:var(--lb);display:grid;place-items:center;font-size:30px}
+.lx.on .lh .pic{background:#fff}
+.lx .lh b{display:block;font-family:Kanit;color:var(--navy)}
+.lx .lh small{display:block;font-size:.78em;color:var(--sub);line-height:1.35}
+.lx .lh .bx{flex:none;margin-left:auto;width:36px;height:36px;border-radius:10px;border:3px solid var(--line);display:grid;place-items:center;background:#fff;color:#fff;font-weight:700}
+.lx.on .lh .bx{background:var(--lc);border-color:var(--lc)}
+.lx .ld{display:none;padding:6px 0 4px}
+.lx.on .ld{display:block}
+.lx .q{font-weight:700;font-size:.85em;color:var(--navy);margin:8px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 30%;min-height:58px;border-radius:16px;border:2.5px solid var(--line);background:#fff;font-weight:700;font-size:.82em;line-height:1.25;padding:6px}
+.seg button small{display:block;font-weight:400;font-size:.85em;color:var(--sub)}
+.seg button[aria-pressed=true]{border-color:var(--lc);background:var(--lc);color:#fff}.seg button[aria-pressed=true] small{color:#fff}
+.lxn{border:2.5px dashed var(--line);background:#fff;border-radius:18px;min-height:58px;width:100%;font-weight:700;color:var(--sub)}
+.lxn[aria-pressed=true]{border-style:solid;border-color:var(--green);background:#E6F6EC;color:#14713F}
+.lxtip{font-size:.78em;color:var(--sub);margin:4px 2px 0}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
@@ -167,6 +186,11 @@ h1{font-size:1.5em;line-height:1.2;margin:0 0 4px;color:var(--navy)}
     <button class="opt" type="button" data-m="ไม่มี" style="--c:#E6F6EC;--cc:#1FA463"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>ไม่มี / ไม่แน่ใจ<span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
   </div>
   <p class="err" id="emed"></p>
+  <div class="sec">💊 ยาระบายที่ได้รับ <small>(ดูจากใบ "คู่มือการเตรียมตัว" ที่พยาบาลติ๊กไว้)</small></div>
+  <div id="laxbox"></div>
+  <button class="lxn" type="button" id="laxnone" aria-pressed="false">ยังไม่ได้รับยา / ไม่แน่ใจ</button>
+  <p class="lxtip">ระบบจะส่งข้อความบอกวิธีกินและวิธีผสมยา ก่อนถึงเวลากินยาในวันที่เลือก</p>
+  <p class="err" id="elax"></p>
 </section>
 
 <section data-step="4" hidden>
@@ -186,6 +210,7 @@ h1{font-size:1.5em;line-height:1.2;margin:0 0 4px;color:var(--navy)}
     <div class="tips">
       <p><i style="background:var(--blue)">3</i><span>ก่อนนัด 3 วัน เราจะส่งข้อความเตือนให้เริ่มกินอาหารกากน้อย</span></p>
       <p><i style="background:var(--pink)">1</i><span>ก่อนนัด 1 วัน เตือนเรื่องน้ำใส ยาระบาย และงดน้ำงดอาหาร</span></p>
+      <p><i style="background:#7A4FE0">💊</i><span>ถึงวันกินยาระบาย เราจะส่งวิธีกินและวิธีผสมยาก่อนถึงเวลา</span></p>
       <p><i style="background:var(--teal)">?</i><span>สงสัยอะไร กดเมนูในแชทได้ตลอดเวลา</span></p>
     </div>
     <p class="demo" id="demo" hidden>โหมดทดลอง: ยังไม่ได้ส่งข้อมูลจริง</p>
@@ -200,7 +225,7 @@ h1{font-size:1.5em;line-height:1.2;margin:0 0 4px;color:var(--navy)}
 {
 const LIFF_ID = '2013028033-USswbbvv';
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
-const S = {step:1, filler:'', slot:'', meds:[], userId:'', lineName:'', talk:false};
+const S = {step:1, filler:'', slot:'', meds:[], lax:{}, laxNone:false, userId:'', lineName:'', talk:false};
 const $ = id => document.getElementById(id);
 const secs = [...document.querySelectorAll('section[data-step]')];
 const M = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -225,6 +250,65 @@ function show(n){
   const h = secs[n-1].querySelector('[data-say]'); if(h) say(h.textContent + (n === 1 ? ' แตะเลือก ผู้ป่วยกรอกเอง หรือ ญาติกรอกแทน' : ''));
 }
 
+
+/* ===== ยาระบาย (ตามคู่มือ รพ.พุทธชินราช) ===== */
+const LAX = [
+  {k:'MOM', n:'ยา MOM', e:'🍶', d:'30 ซีซี (2 ช้อนโต๊ะ) ก่อนนอน', c:'#7A4FE0', b:'#F1EAFF'},
+  {k:'SWIFF', n:'ยา Swiff', e:'🧴', d:'45 ซีซี (3 ช้อนโต๊ะ) แล้วดื่มน้ำตาม 1–2 ลิตร', c:'#E2602C', b:'#FFEDE4', times:[['06','06.00 น.'],['18','18.00 น.']], multi:true},
+  {k:'PEG', n:'ยา PEG (ผงชง)', e:'🥤', d:'1 ซอง ผสมน้ำ 2 ลิตร', c:'#12A5A0', b:'#E4F7F6', times:[['14','14.00 น.','ดื่มให้หมดภายใน 16.00'],['16','16.00 น.','ดื่มให้หมดภายใน 18.00']]}
+];
+const DOW = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'], MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function offDate(off){ const v = $('date').value; if(!v) return null; const d = parse(v); d.setDate(d.getDate() + off); return d; }
+function offLabel(off){ const d = offDate(off); return d ? DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MS[d.getMonth()] : ''; }
+function laxText(){
+  if(S.laxNone) return 'ยังไม่ได้รับยา / ไม่แน่ใจ';
+  return LAX.filter(x => S.lax[x.k]).map(x => { const v = S.lax[x.k]; return x.n + ' ' + (v.d != null ? offLabel(v.d) : '?') + (v.t && v.t.length ? ' เวลา ' + v.t.map(t => t + '.00').join(', ') + ' น.' : ''); }).join(' | ');
+}
+function laxCode(){
+  if(S.laxNone) return 'NONE';
+  return LAX.filter(x => S.lax[x.k]).map(x => { const v = S.lax[x.k]; return x.k + ':' + v.d + (v.t && v.t.length ? '@' + v.t.join(',') : ''); }).join(';');
+}
+function renderLax(){
+  const box = $('laxbox'); box.textContent = '';
+  LAX.forEach(x => {
+    const v = S.lax[x.k], w = document.createElement('div'); w.className = 'lx' + (v ? ' on' : ''); w.style.setProperty('--lc', x.c); w.style.setProperty('--lb', x.b);
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'lh'; h.setAttribute('aria-pressed', !!v);
+    h.innerHTML = '<span class="pic"></span><span><b></b><small></small></span><span class="bx">✓</span>';
+    h.querySelector('.pic').textContent = x.e; h.querySelector('b').textContent = x.n; h.querySelector('small').textContent = x.d;
+    h.addEventListener('click', () => { buzz(20); S.laxNone = false; if(S.lax[x.k]) delete S.lax[x.k]; else S.lax[x.k] = {d:null, t:[]}; err('elax',''); renderLax(); });
+    w.append(h);
+    const dd = document.createElement('div'); dd.className = 'ld';
+    const q1 = document.createElement('div'); q1.className = 'q'; q1.textContent = '📅 กินวันไหน (ตามวันที่ในใบคู่มือ)'; dd.append(q1);
+    const s1 = document.createElement('div'); s1.className = 'seg';
+    [-3,-2,-1].forEach(off => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', !!v && v.d === off);
+      b.textContent = $('date').value ? offLabel(off) : 'ก่อนนัด ' + (-off) + ' วัน'; const sm = document.createElement('small'); sm.textContent = 'ก่อนนัด ' + (-off) + ' วัน'; if($('date').value) b.append(sm);
+      b.addEventListener('click', () => { buzz(15); S.lax[x.k].d = off; err('elax',''); renderLax(); }); s1.append(b); });
+    dd.append(s1);
+    if(x.times){
+      const q2 = document.createElement('div'); q2.className = 'q'; q2.textContent = '⏰ เวลาที่พยาบาลติ๊กไว้' + (x.multi ? ' (เลือกได้มากกว่า 1)' : ''); dd.append(q2);
+      const s2 = document.createElement('div'); s2.className = 'seg';
+      x.times.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', !!v && v.t.indexOf(t[0]) >= 0); b.textContent = t[1];
+        if(t[2]){ const sm = document.createElement('small'); sm.textContent = t[2]; b.append(sm); }
+        b.addEventListener('click', () => { buzz(15); const a = S.lax[x.k].t; if(x.multi){ const i = a.indexOf(t[0]); if(i >= 0) a.splice(i,1); else a.push(t[0]); a.sort(); } else S.lax[x.k].t = [t[0]]; err('elax',''); renderLax(); });
+        s2.append(b); });
+      dd.append(s2);
+    }
+    w.append(dd); box.append(w);
+  });
+  $('laxnone').setAttribute('aria-pressed', S.laxNone);
+}
+$('laxnone').addEventListener('click', () => { buzz(20); S.laxNone = !S.laxNone; if(S.laxNone) S.lax = {}; err('elax',''); renderLax(); });
+function checkLax(){
+  if(S.laxNone) return '';
+  const ks = Object.keys(S.lax);
+  if(!ks.length) return 'กรุณาเลือกยาระบายที่ได้รับ หรือแตะ "ยังไม่ได้รับยา / ไม่แน่ใจ"';
+  for(const x of LAX){ const v = S.lax[x.k]; if(!v) continue;
+    if(v.d == null) return 'กรุณาเลือกวันที่กิน' + x.n;
+    if(x.times && !v.t.length) return 'กรุณาเลือกเวลากิน' + x.n; }
+  return '';
+}
+renderLax();
+
 function check(n){
   let ok = true;
   if(n === 1 && !S.filler){ err('e1','กรุณาแตะเลือก 1 ข้อ'); ok = false; }
@@ -237,6 +321,7 @@ function check(n){
     if(!d){ err('edate','กรุณาเลือกวันที่นัด'); ok = false; }
     else if(d < today()){ err('edate','วันนัดต้องเป็นวันนี้หรือหลังจากนี้'); ok = false; }
     if(!S.meds.length){ err('emed','กรุณาเลือกอย่างน้อย 1 ข้อ'); ok = false; }
+    const le = checkLax(); if(le){ err('elax', le); ok = false; }
   }
   if(n === 4 && !$('consent').checked){ err('econsent','กรุณาแตะช่องยินยอมก่อนส่ง'); ok = false; }
   if(!ok) say('ยังกรอกไม่ครบค่ะ ดูข้อความสีแดง');
@@ -263,7 +348,8 @@ function renderReview(){
     ['t','เบอร์โทร', $('phone').value, 2],
     ['h','HN', $('hn').value.trim() || '-', 2],
     ['c','วันนัด', thDate($('date').value), 3],
-    ['m','ยาที่กิน', S.meds.join(', '), 3]
+    ['m','ยาที่กิน', S.meds.join(', '), 3],
+    ['m','ยาระบาย', laxText(), 3]
   ];
   const box = $('review'); box.textContent = '';
   rows.forEach(([ic,k,v,step]) => {
@@ -283,12 +369,12 @@ function confetti(){
 }
 
 async function submit(){
-  const data = {filler:S.filler, name:$('name').value.trim(), phone:$('phone').value.replace(/\D/g,''), hn:$('hn').value.trim(), date:$('date').value, slot:S.slot, meds:S.meds.join(', '), consent:true, userId:S.userId, lineName:S.lineName};
+  const data = {filler:S.filler, name:$('name').value.trim(), phone:$('phone').value.replace(/\D/g,''), hn:$('hn').value.trim(), date:$('date').value, slot:S.slot, meds:S.meds.join(', '), lax:laxCode(), laxText:laxText(), consent:true, userId:S.userId, lineName:S.lineName};
   $('next').disabled = true; $('next').firstChild.textContent = 'กำลังส่ง…';
   let sent = false;
   try{ await fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}); sent = true; }
   catch(e){ $('next').disabled = false; $('next').firstChild.textContent = 'ยืนยัน ส่งข้อมูล'; err('econsent','ส่งไม่สำเร็จ ตรวจสัญญาณอินเทอร์เน็ต แล้วลองใหม่'); return; }
-  try{ if(window.liff && liff.isInClient()) await liff.sendMessages([{type:'text',text:'✅ ลงทะเบียนแล้ว\nชื่อ: '+data.name+'\nวันนัด: '+thDate(data.date)+'\nกดเมนู "คำแนะนำการปฏิบัติตัว" เพื่อดูการเตรียมตัวได้เลยค่ะ'}]); }catch(e){}
+  try{ if(window.liff && liff.isInClient()) await liff.sendMessages([{type:'text',text:'✅ ลงทะเบียนแล้ว\nชื่อ: '+data.name+'\nวันนัด: '+thDate(data.date)+'\nยาระบาย: '+data.laxText+'\nกดเมนู "คำแนะนำการปฏิบัติตัว" เพื่อดูการเตรียมตัวได้เลยค่ะ'}]); }catch(e){}
   const n = daysTo(data.date);
   $('count').innerHTML = n > 0 ? 'อีก <b></b> วัน ถึงวันส่องกล้อง' : 'นัดส่องกล้อง <b>วันนี้</b>';
   if(n > 0) $('count').querySelector('b').textContent = n;
@@ -312,7 +398,7 @@ document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', (
 $('name').addEventListener('input', () => err('ename',''));
 $('phone').addEventListener('input', e => { const d = e.target.value.replace(/\D/g,'').slice(0,10); e.target.value = d.length > 6 ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d.length > 3 ? d.slice(0,3)+'-'+d.slice(3) : d; err('ephone',''); });
 $('date').min = today();
-['input','change'].forEach(ev => $('date').addEventListener(ev, () => { err('edate',''); renderCal(); }));
+['input','change'].forEach(ev => $('date').addEventListener(ev, () => { err('edate',''); renderCal(); renderLax(); }));
 $('consent').addEventListener('change', () => { err('econsent',''); buzz(20); });
 $('back').addEventListener('click', () => { if(S.step > 1) show(S.step - 1); });
 $('next').addEventListener('click', () => {
