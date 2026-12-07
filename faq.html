@@ -89,6 +89,14 @@ mark{background:#FFE58A;border-radius:4px;padding:0 2px}
 .sos b{font-family:Kanit;font-weight:700;display:block;line-height:1.15}
 .sos span{font-size:.75em;opacity:.95}
 .sos .c{margin-left:auto;background:#fff;color:#C8102E;font-family:Kanit;font-weight:700;border-radius:14px;padding:8px 12px;white-space:nowrap}
+.vid{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 16px rgba(30,80,140,.1);margin:4px 0 16px}
+.vid .pl{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000 center/cover no-repeat;border:0;padding:0;cursor:pointer}
+.vid .pl::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(200,16,46,.92);color:#fff;font-size:34px;display:grid;place-items:center;padding-left:6px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vid .vcap{padding:12px 14px}
+.vid .vcap b{font-family:Kanit;font-weight:600;display:block;line-height:1.3}
+.vid .vcap span{display:block;font-size:.78em;color:#5B7590;margin-top:4px;line-height:1.45}
+.vid .vcap a{display:inline-block;margin-top:6px;font-size:.8em;font-weight:600;color:#1E6FD9;text-decoration:none}
 </style>
 </head>
 <body>
@@ -108,6 +116,10 @@ mark{background:#FFE58A;border-radius:4px;padding:0 2px}
   </div>
   <div class="pop" id="pop"></div>
 
+  <div class="vid" id="vid">
+    <button class="pl" type="button" aria-label="เล่นวิดีโอ" style="background-image:url('https://i.ytimg.com/vi/vcZ4exPHDug/hqdefault.jpg')"></button>
+    <div class="vcap"><b>🎬 ดูวิดีโอ: การส่องกล้องตรวจลำไส้ใหญ่</b><span>วิดีโอจากโรงพยาบาลพระราม 9 ช่วยให้เห็นภาพการส่องกล้อง รายละเอียดการเตรียมตัวบางอย่างอาจต่างจากโรงพยาบาลของเรา กรุณาทำตามคำแนะนำของพยาบาลเป็นหลัก</span><a href="https://www.youtube.com/watch?v=vcZ4exPHDug" target="_blank" rel="noopener">เปิดใน YouTube ›</a></div>
+  </div>
   <div id="home">
     <div class="lbl">เลือกหัวข้อที่สงสัย</div>
     <div class="cats" id="cats"></div>
@@ -343,6 +355,13 @@ $('ask').href = 'https://liff.line.me/2013028033-USswbbvv/ask.html';
 $('zoom').addEventListener('click', () => { const on = document.documentElement.classList.toggle('big'); $('zoom').setAttribute('aria-pressed', on); });
 $('speak').addEventListener('click', () => { talk = !talk; $('speak').setAttribute('aria-pressed', talk); if(talk) say('เปิดเสียงอ่านแล้วค่ะ แตะคำถามแล้วจะอ่านคำตอบให้ฟัง'); else if(window.speechSynthesis) speechSynthesis.cancel(); });
 if(location.hash){ const n = parseInt(location.hash.slice(2)); if(n >= 1 && n <= Q.length) openCat(Q[n-1][0], n-1); }
+</script>
+<script>
+(function(){ var v = document.getElementById('vid'); if(!v) return; var b = v.querySelector('.pl');
+  b.addEventListener('click', function(){ var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/vcZ4exPHDug?autoplay=1&rel=0&playsinline=1';
+    f.title = 'การส่องกล้องตรวจลำไส้ใหญ่'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    b.replaceWith(f); try{ speechSynthesis.cancel(); }catch(e){} }); })();
 </script>
 </body>
 </html>
