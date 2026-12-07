@@ -1,0 +1,224 @@
+
+/* ===================== v4: ตอบในแชทด้วยปุ่ม (postback) · เช็คสีอุจจาระ 18:00 · ติดตามหลังส่อง =====================
+ * ปุ่มในการ์ดส่งเป็น postback → webhook บันทึกแล้วตอบกลับในแชททันที ไม่เปิดหน้าเว็บ
+ */
+const ASK_URL = 'https://liff.line.me/2013028033-USswbbvv/ask.html';
+const PBTN_ = (label, data, color, disp) => ({ type: 'button', style: 'primary', height: 'md', color: color,
+  action: { type: 'postback', label: label, data: data, displayText: disp || label } });
+
+/* ---------- 1) เช็คสีอุจจาระ วันที่ 3 เวลา 18:00 ---------- */
+const STOOL = {
+  s1: ['สีน้ำตาล', 'ยังไม่พร้อม', 'stool1.jpg', '#C8102E'],
+  s2: ['ขุ่น มีกาก', 'ยังไม่พร้อม', 'stool2.jpg', '#E2602C'],
+  s3: ['เหลือง มีตะกอน', 'ใกล้พร้อม', 'stool3.jpg', '#B08900'],
+  s4: ['ใส / เหลืองใส', 'พร้อมตรวจ', 'stool4.jpg', '#16975A']
+};
+function flexStool_(r) {
+  const k = new Date(r[COL.ts]).getTime(), t = sign_(k, 1);
+  const cell = s => { const x = STOOL[s]; return { type: 'box', layout: 'vertical', flex: 1, cornerRadius: '16px', backgroundColor: '#FFFFFF', paddingAll: '6px',
+    action: { type: 'postback', label: x[0], data: ['ack', k, 1, s, t].join('|'), displayText: '🚽 ถ่ายออกมา: ' + x[0] },
+    contents: [ { type: 'image', url: PAGES + 'guide/' + x[2], size: 'full', aspectRatio: '1:1', aspectMode: 'cover' },
+      T_(x[0], { size: 'md', weight: 'bold', align: 'center', color: '#17324D', margin: 'sm' }),
+      T_(x[1], { size: 'sm', weight: 'bold', align: 'center', color: x[3] }) ] }; };
+  return { type: 'flex', altText: '🚽 18:00 น. ตอนนี้ถ่ายออกมาสีแบบไหน? แตะเลือกภาพ',
+    contents: { type: 'bubble', size: 'giga',
+      header: { type: 'box', layout: 'vertical', paddingAll: '18px', backgroundColor: '#16975A', contents: [
+        T_('🚽 เช็คตอน 18:00 น.', { size: 'md', weight: 'bold', color: '#FFFFFF' }),
+        T_('ตอนนี้ถ่ายออกมาสีแบบไหน?', { size: 'xl', weight: 'bold', color: '#FFFFFF', margin: 'sm' }),
+        T_('แตะภาพที่ใกล้เคียงที่สุด 1 ภาพ', { size: 'md', color: '#FFFFFF' }) ] },
+      body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '14px', backgroundColor: '#E6F6EC', contents: [
+        { type: 'box', layout: 'horizontal', spacing: 'md', contents: [cell('s1'), cell('s2')] },
+        { type: 'box', layout: 'horizontal', spacing: 'md', contents: [cell('s3'), cell('s4')] },
+        T_('🎯 เป้าหมาย: น้ำใส หรือเหลืองใส ไม่มีกาก', { size: 'md', weight: 'bold', color: '#14713F', margin: 'md' }) ] },
+      footer: { type: 'box', layout: 'vertical', spacing: 'sm', paddingAll: '12px', contents: [
+        BTN_('💬 ดูไม่ออก ถามพยาบาล', ASK_URL, '#06C755') ] } } };
+}
+function sendStool_(token) {
+  const sh = getSheet_(), rows = sh.getDataRange().getValues();
+  let sent = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[COL.uid] || !(r[COL.date] instanceof Date)) continue;
+    if (/ยกเลิก|เสร็จ|เลื่อน/.test(String(r[COL.status]))) continue;
+    if (daysUntil_(r[COL.date]) !== 1) continue;
+    const c = COL.d1, cur = String(r[c] || '');
+    if (cur.indexOf('สี') >= 0) continue;
+    const e = push_(token, r[COL.uid], flexStool_(r));
+    if (e) { sh.getRange(i + 1, COL.note + 1).setValue(e); continue; }
+    const stamp = 'เย็น(สี) ' + Utilities.formatDate(new Date(), TZ, 'd/M HH:mm');
+    sh.getRange(i + 1, c + 1).setValue(cur ? cur + ' | ' + stamp : stamp);
+    sent++;
+  }
+  console.log('ส่งการ์ดสีอุจจาระ ' + sent + ' ราย');
+}
+
+/* ---------- ตอบกลับหลังผู้ป่วยกดปุ่มเช็คอิน ---------- */
+function ackReply_(n, a) {
+  const card = (color, soft, icon, title, lines, btns) => ({ type: 'flex', altText: icon + ' ' + title, contents: { type: 'bubble', size: 'mega',
+    body: { type: 'box', layout: 'vertical', paddingAll: '18px', backgroundColor: soft, contents: [
+      T_(icon, { size: '3xl', align: 'center' }), T_(title, { size: 'xl', weight: 'bold', color: color, align: 'center', margin: 'md' }) ]
+      .concat(lines.map(s => T_(s, { size: 'md', color: '#17324D', margin: 'md', align: 'center' }))) },
+    footer: btns && btns.length ? { type: 'box', layout: 'vertical', spacing: 'sm', paddingAll: '12px', contents: btns } : undefined } });
+  const ask = BTN_('💬 ถามพยาบาล', ASK_URL, '#06C755'), sos = BTN_('📞 โทร 1669', 'tel:1669', '#C8102E');
+  if (a === 'yes') return card('#16975A', '#E6F6EC', '✅', 'บันทึกแล้ว เยี่ยมมากค่ะ', [n === 1 ? 'พรุ่งนี้เจอกันที่โรงพยาบาลนะคะ' : 'ทำต่อแบบนี้นะคะ พรุ่งนี้เช้าจะส่งคำแนะนำให้ค่ะ']);
+  if (a === 'no') return card('#C27400', '#FFF4DE', '📝', 'บันทึกแล้ว พยาบาลจะเห็นข้อมูลนี้', ['บอกพยาบาลได้เลยว่าติดตรงไหน'], [ask, MBTN_('📋 ดูคำแนะนำ', '📋 คำแนะนำการเตรียมตัว', '#1E6FD9')]);
+  if (a === 's4') return card('#16975A', '#E6F6EC', '🎉', 'พร้อมตรวจแล้วค่ะ', ['กินยาระบายให้ครบตามใบคู่มือ', '🌙 หลังเที่ยงคืน งดน้ำและอาหารทุกชนิด', 'พรุ่งนี้ให้ญาติพามานะคะ']);
+  if (a === 's3') return card('#B08900', '#FFF8DC', '👍', 'ใกล้พร้อมแล้วค่ะ', ['กินยาระบายต่อให้ครบตามใบคู่มือ', 'แล้วดูสีอีกครั้ง ควรเป็นน้ำใสหรือเหลืองใส'], [ask]);
+  return card('#C8102E', '#FFEAEE', '⏳', 'ยังไม่พร้อมค่ะ', ['กินยาระบายต่อตามเวลาในใบคู่มือ', 'ถ้ากินยาครบแล้วยังเป็นแบบนี้ ให้ถามพยาบาล', 'ห้ามซื้อยาระบายมากินเพิ่มเอง'], [ask]);
+}
+
+/* ---------- 2) ติดตามหลังส่อง: อาการ + ความพึงพอใจ ---------- */
+const FU_SHEET = 'ติดตามหลังส่อง';
+const FU_HEAD = ['รหัสลงทะเบียน', 'LINE userId', 'ชื่อผู้ป่วย', 'HN', 'วันส่องกล้อง', 'ส่งเมื่อ', 'อาการหลังส่อง', 'ระดับ', 'ตอบอาการเมื่อ',
+  'คำแนะนำชัดเจน (1-5)', 'ใช้งาน LINE ง่าย (1-5)', 'พึงพอใจโดยรวม (1-5)', 'ข้อเสนอแนะ', 'ประเมินเสร็จเมื่อ'];
+const FU = { key: 0, uid: 1, name: 2, hn: 3, date: 4, sent: 5, sym: 6, lvl: 7, symAt: 8, q1: 9, q2: 10, q3: 11, cmt: 12, doneAt: 13 };
+const FU_SYM = {
+  ok:    ['😊', 'สบายดี ไม่มีอาการผิดปกติ', 'ปกติ'],
+  bloat: ['🎈', 'ท้องอืด แน่นท้องเล็กน้อย', 'ปกติ'],
+  spot:  ['🩸', 'มีเลือดปนอุจจาระเล็กน้อย', 'เฝ้าระวัง'],
+  pain:  ['😖', 'ปวดท้องมาก ท้องแข็ง', 'ด่วน'],
+  fever: ['🌡️', 'มีไข้ หนาวสั่น', 'ด่วน'],
+  bleed: ['🩸', 'ถ่ายเป็นเลือดมาก หลายครั้ง', 'ด่วน'],
+  vomit: ['🤮', 'คลื่นไส้ อาเจียนมาก', 'ด่วน']
+};
+const FU_Q = { 1: 'คำแนะนำการเตรียมตัวผ่าน LINE ชัดเจน เข้าใจง่าย', 2: 'การแจ้งเตือนและการใช้งาน LINE สะดวก ง่าย', 3: 'ความพึงพอใจต่อการบริการโดยรวม' };
+const FU_SCALE = [[5, '😍', 'มากที่สุด', '#16975A'], [4, '😊', 'มาก', '#4CAF50'], [3, '😐', 'ปานกลาง', '#E0A100'], [2, '🙁', 'น้อย', '#E2602C'], [1, '😞', 'น้อยที่สุด', '#C8102E']];
+
+function fuSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(FU_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(FU_SHEET);
+    sh.appendRow(FU_HEAD);
+    sh.getRange(1, 1, 1, FU_HEAD.length).setFontWeight('bold').setBackground('#3B5BDB').setFontColor('#FFFFFF');
+    sh.setFrozenRows(1); sh.getRange('A:A').setNumberFormat('0'); sh.getRange('D:D').setNumberFormat('@');
+    sh.setConditionalFormatRules([SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$H2="ด่วน"')
+      .setBackground('#F7C1C1').setFontColor('#791F1F').setBold(true).setRanges([sh.getRange('A2:N2000')]).build()]);
+  }
+  return sh;
+}
+function fuRow_(sh, key) {
+  const v = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
+  for (let i = v.length - 1; i >= 1; i--) if (String(v[i][0]) === String(key)) return i + 1;
+  return 0;
+}
+function flexFuSym_(key, name) {
+  const t = sign_(key, 'F');
+  const opt = (k) => { const x = FU_SYM[k], red = x[2] === 'ด่วน';
+    return { type: 'box', layout: 'horizontal', spacing: 'md', paddingAll: '12px', cornerRadius: '14px', margin: 'sm',
+      backgroundColor: red ? '#FFEAEE' : x[2] === 'เฝ้าระวัง' ? '#FFF4DE' : '#E6F6EC',
+      action: { type: 'postback', label: x[1].slice(0, 20), data: ['fu', key, 'sym', k, t].join('|'), displayText: x[0] + ' ' + x[1] },
+      contents: [T_(x[0], { size: 'xl', flex: 0, gravity: 'center' }), T_(x[1], { size: 'md', weight: 'bold', color: '#17324D', flex: 1, gravity: 'center' })] }; };
+  return { type: 'flex', altText: '💙 หลังส่องกล้องเป็นอย่างไรบ้างคะ? แตะเลือกอาการ',
+    contents: { type: 'bubble', size: 'giga',
+      header: { type: 'box', layout: 'vertical', paddingAll: '18px', backgroundColor: '#3B5BDB', contents: [
+        T_('💙 ติดตามหลังส่องกล้อง', { size: 'md', weight: 'bold', color: '#FFFFFF' }),
+        T_('คุณ' + name + ' เป็นอย่างไรบ้างคะ?', { size: 'xl', weight: 'bold', color: '#FFFFFF', margin: 'sm' }),
+        T_('แตะอาการที่ตรงที่สุด (ถ้ามีหลายอย่าง เลือกอาการที่หนักที่สุด)', { size: 'sm', color: '#FFFFFF' }) ] },
+      body: { type: 'box', layout: 'vertical', paddingAll: '12px', contents: Object.keys(FU_SYM).map(opt) },
+      footer: { type: 'box', layout: 'vertical', paddingAll: '12px', contents: [
+        T_('🚑 หมดสติ หายใจลำบาก โทร 1669 ทันที', { size: 'sm', weight: 'bold', color: '#C8102E', align: 'center' }) ] } } };
+}
+function flexFuRate_(key, q) {
+  const t = sign_(key, 'F');
+  const opt = x => ({ type: 'box', layout: 'horizontal', spacing: 'md', paddingAll: '10px', cornerRadius: '14px', margin: 'sm', backgroundColor: '#F3F6FA',
+    action: { type: 'postback', label: x[2], data: ['fu', key, 'q' + q, x[0], t].join('|'), displayText: x[1] + ' ' + x[2] + ' (' + x[0] + ')' },
+    contents: [T_(x[1], { size: 'xxl', flex: 0, gravity: 'center' }), T_(x[2], { size: 'lg', weight: 'bold', color: x[3], flex: 1, gravity: 'center' }),
+      T_(String(x[0]), { size: 'xl', weight: 'bold', color: x[3], flex: 0, gravity: 'center' })] });
+  return { type: 'flex', altText: '⭐ แบบประเมินความพึงพอใจ ข้อ ' + q + '/3',
+    contents: { type: 'bubble', size: 'mega',
+      header: { type: 'box', layout: 'vertical', paddingAll: '16px', backgroundColor: '#7A4FE0', contents: [
+        T_('⭐ แบบประเมินความพึงพอใจ · ข้อ ' + q + '/3', { size: 'sm', weight: 'bold', color: '#FFFFFF' }),
+        T_(FU_Q[q], { size: 'lg', weight: 'bold', color: '#FFFFFF', margin: 'sm' }) ] },
+      body: { type: 'box', layout: 'vertical', paddingAll: '12px', contents: FU_SCALE.map(opt) } } };
+}
+function sendFollow_(token) {
+  const sh = getSheet_(), rows = sh.getDataRange().getValues(), fs = fuSheet_();
+  let sent = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[COL.uid] || !(r[COL.date] instanceof Date) || !(r[COL.ts] instanceof Date)) continue;
+    if (/ยกเลิก|เลื่อน/.test(String(r[COL.status]))) continue;
+    if (daysUntil_(r[COL.date]) !== -1) continue;
+    const key = r[COL.ts].getTime();
+    if (fuRow_(fs, key)) continue;
+    const e = push_(token, r[COL.uid], flexFuSym_(key, r[COL.name]));
+    if (e) { sh.getRange(i + 1, COL.note + 1).setValue(e); continue; }
+    fs.appendRow([key, r[COL.uid], r[COL.name], String(r[6] || ''), r[COL.date], new Date(), '', '', '', '', '', '', '', '']);
+    sent++;
+  }
+  console.log('ส่งติดตามหลังส่อง ' + sent + ' ราย');
+}
+function saveFollow_(key, kind, val, uid) {
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const fs = fuSheet_(), row = fuRow_(fs, key);
+    if (!row) return null;
+    const cur = fs.getRange(row, 1, 1, FU_HEAD.length).getValues()[0];
+    if (uid && cur[FU.uid] && cur[FU.uid] !== uid) return null;
+    if (kind === 'sym' && FU_SYM[val]) {
+      fs.getRange(row, FU.sym + 1, 1, 3).setValues([[FU_SYM[val][0] + ' ' + FU_SYM[val][1], FU_SYM[val][2], new Date()]]);
+    } else if (/^q[123]$/.test(kind) && /^[1-5]$/.test(val)) {
+      fs.getRange(row, FU[kind] + 1).setValue(Number(val));
+      if (kind === 'q3') fs.getRange(row, FU.doneAt + 1).setValue(new Date());
+    } else if (kind === 'cmt') {
+      fs.getRange(row, FU.cmt + 1).setValue(String(val).slice(0, 500).replace(/^[=+\-@]/, "'$&"));
+    } else return null;
+    return cur;
+  } finally { lock.releaseLock(); }
+}
+function fuSymReply_(val) {
+  const x = FU_SYM[val], lvl = x[2];
+  const sos = BTN_('📞 โทร 1669', 'tel:1669', '#C8102E'), ask = BTN_('💬 ถามพยาบาล', ASK_URL, '#06C755');
+  const msg = (color, soft, title, lines, btns) => ({ type: 'flex', altText: title, contents: { type: 'bubble', size: 'mega',
+    body: { type: 'box', layout: 'vertical', paddingAll: '18px', backgroundColor: soft, contents: [T_(title, { size: 'xl', weight: 'bold', color: color })]
+      .concat(lines.map(s => T_(s, { size: 'md', color: '#17324D', margin: 'md' }))) },
+    footer: { type: 'box', layout: 'vertical', spacing: 'sm', paddingAll: '12px', contents: btns } } });
+  if (lvl === 'ด่วน') return msg('#C8102E', '#FFEAEE', '🚨 ควรไปโรงพยาบาลทันที', ['อาการนี้อาจเป็นภาวะแทรกซ้อนหลังส่องกล้อง', 'ไปห้องฉุกเฉินโรงพยาบาลใกล้บ้าน หรือโทร 1669', 'พยาบาลจะเห็นข้อมูลนี้ในระบบค่ะ'], [sos, ask]);
+  if (lvl === 'เฝ้าระวัง') return msg('#C27400', '#FFF4DE', '👀 เฝ้าสังเกตอาการ', ['เลือดปนเล็กน้อยพบได้หลังตัดชิ้นเนื้อหรือติ่งเนื้อ', 'ถ้าเลือดออกต่อเนื่อง มากขึ้น หรือหน้ามืด ให้ไปโรงพยาบาลทันที'], [ask, sos]);
+  return msg('#16975A', '#E6F6EC', '😊 ดีใจด้วยค่ะ', [val === 'bloat' ? 'ท้องอืดเกิดจากลมที่ใช้ตอนส่องกล้อง มักดีขึ้นเอง' : 'พักผ่อนให้เพียงพอ กินอาหารอ่อน ย่อยง่ายก่อน', 'ถ้ามีไข้ ปวดท้องมาก หรือถ่ายเป็นเลือดมาก ให้ไปโรงพยาบาลทันที'], [ask]);
+}
+function onPostback_(token, ev) {
+  const p = String(ev.postback && ev.postback.data || '').split('|'), uid = ev.source && ev.source.userId;
+  if (p[0] === 'ack') {
+    const res = saveAck_({ k: p[1], d: p[2], a: p[3], t: p[4], uid: uid });
+    reply_(token, ev.replyToken, [res && res.ok ? ackReply_(Number(p[2]), p[3]) : { type: 'text', text: 'ขออภัยค่ะ บันทึกไม่สำเร็จ ลองกดใหม่อีกครั้ง หรือกด "ถามพยาบาล" ในเมนู' }]);
+  } else if (p[0] === 'fu') {
+    const key = p[1], kind = p[2], val = p[3];
+    if (sign_(key, 'F') !== p[4]) return;
+    const cur = saveFollow_(key, kind, val, uid);
+    if (!cur) { reply_(token, ev.replyToken, [{ type: 'text', text: 'ขออภัยค่ะ บันทึกไม่สำเร็จ' }]); return; }
+    if (kind === 'sym') {
+      const out = [fuSymReply_(val)];
+      if (FU_SYM[val][2] !== 'ด่วน' && !cur[FU.q1]) out.push(flexFuRate_(key, 1));
+      reply_(token, ev.replyToken, out);
+    } else if (kind === 'q1' || kind === 'q2') {
+      reply_(token, ev.replyToken, [flexFuRate_(key, Number(kind.slice(1)) + 1)]);
+    } else if (kind === 'q3') {
+      CacheService.getScriptCache().put('fb_' + uid, String(key), 1800);
+      reply_(token, ev.replyToken, [{ type: 'text', text: 'ขอบคุณมากค่ะ 💚 ประเมินครบแล้ว\n\nถ้ามีข้อเสนอแนะ พิมพ์ส่งมาในแชทนี้ได้เลยภายใน 30 นาที\nขอให้หายเป็นปกติเร็ว ๆ นะคะ' }]);
+    }
+  }
+}
+/** ข้อความอิสระหลังประเมินเสร็จ = ข้อเสนอแนะ */
+function onComment_(token, ev) {
+  const uid = ev.source && ev.source.userId, c = CacheService.getScriptCache(), key = uid && c.get('fb_' + uid);
+  if (!key) return false;
+  saveFollow_(key, 'cmt', String(ev.message.text || ''), uid);
+  c.remove('fb_' + uid);
+  reply_(token, ev.replyToken, [{ type: 'text', text: 'บันทึกข้อเสนอแนะแล้ว ขอบคุณค่ะ 🙏' }]);
+  return true;
+}
+/** รันครั้งเดียว: สร้างแผ่นงานติดตามหลังส่อง */
+function setupFollow() { fuSheet_(); }
+/** ตรวจรูปแบบการ์ดใหม่กับ LINE (ไม่ส่งจริง) */
+function validateV4() {
+  const token = PropertiesService.getScriptProperties().getProperty('LINE_TOKEN');
+  const r = new Array(23).fill(''); r[0] = new Date(); r[4] = 'ทดสอบ'; r[7] = new Date();
+  const list = { stool: flexStool_(r), ackYes: ackReply_(2, 'yes'), ackS1: ackReply_(1, 's1'), fuSym: flexFuSym_(123, 'ทดสอบ'), fuRate: flexFuRate_(123, 1), fuRed: fuSymReply_('pain'), even: flexEvening_(2, r), morn: msgMorning_(1, r) };
+  Object.keys(list).forEach(n => {
+    const res = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/validate/reply', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + token }, payload: JSON.stringify({ messages: [list[n]] }) });
+    console.log(n + ': ' + res.getResponseCode() + ' ' + res.getContentText().slice(0, 300));
+  });
+}
