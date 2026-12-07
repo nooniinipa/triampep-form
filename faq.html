@@ -159,7 +159,7 @@ let talk = false;
 const say = t => { if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'th-TH'; u.rate = .9; speechSynthesis.speak(u); };
 const buzz = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
 const cat = k => CATS.find(c => c.k === k);
-const lineAsk = t => 'https://line.me/R/oaMessage/' + encodeURIComponent(OA) + '/?' + encodeURIComponent(t);
+const lineAsk = t => 'https://liff.line.me/2013028033-USswbbvv/ask.html?q=' + encodeURIComponent(t);
 function el(t, c, x){ const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
 
 CATS.forEach(c => {

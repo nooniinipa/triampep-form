@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สอบถามพยาบาล | เตรียมเป๊ะ ส่องปั๊บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324D;--mut:#5B7590;--fs:19px}
+html.big{--fs:23px}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Sarabun,sans-serif;font-size:var(--fs);color:var(--ink);background:linear-gradient(180deg,#EAF4FF,#F7FBFF 40%,#fff);min-height:100vh;padding-bottom:30px}
+button,textarea,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+.hd{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #E1ECF7}
+.hd .lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#06C755,#3DDC84);display:grid;place-items:center;font-size:22px}
+.hd b{font-family:Kanit;font-weight:600;font-size:18px;display:block;line-height:1.1}
+.hd small{font-size:14px;color:var(--mut)}
+.hd .sp{flex:1}
+.ib{width:46px;height:46px;border-radius:14px;background:#EEF5FD;font-family:Kanit;font-weight:600;font-size:18px;display:grid;place-items:center}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px}
+.hours{display:flex;gap:12px;align-items:center;border-radius:22px;padding:14px 16px;background:var(--hb);color:var(--hc)}
+.hours .e{font-size:32px}
+.hours b{font-family:Kanit;font-weight:600;display:block;line-height:1.2}
+.hours span{font-size:.82em}
+.sos{display:flex;align-items:center;gap:12px;background:#C8102E;color:#fff;border-radius:22px;padding:14px 16px;margin-top:10px;text-decoration:none;box-shadow:0 8px 18px rgba(200,16,46,.25)}
+.sos .e{font-size:32px}
+.sos b{font-family:Kanit;font-weight:700;display:block;line-height:1.15}
+.sos span{font-size:.8em}
+.sos .c{margin-left:auto;background:#fff;color:#C8102E;font-family:Kanit;font-weight:700;border-radius:14px;padding:8px 12px;white-space:nowrap}
+h1{font-family:Kanit;font-weight:700;font-size:1.35em;margin:22px 2px 4px}
+.sub{color:var(--mut);margin:0 2px 12px;font-size:.9em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:20px;padding:8px 14px;background:#fff;border:2px solid #E1ECF7;font-weight:600;font-size:.85em}
+.chip[aria-pressed=true]{border-color:#06C755;background:#E8FAF0;color:#067A3A}
+textarea{width:100%;min-height:150px;margin-top:12px;border-radius:20px;border:2px solid #E1ECF7;padding:14px;line-height:1.5;resize:vertical;outline:0;background:#fff}
+textarea:focus,input:focus{border-color:#06C755}
+.cnt{text-align:right;font-size:.75em;color:var(--mut);margin-top:4px}
+label.ph{display:block;font-weight:600;font-size:.88em;margin:12px 2px 6px}
+input{width:100%;height:54px;border-radius:16px;border:2px solid #E1ECF7;padding:0 14px;outline:0;background:#fff}
+.warn{display:none;margin-top:12px;background:#FFE4E8;color:#8A0F25;border-radius:18px;padding:12px 14px;line-height:1.45}
+.warn.on{display:block;animation:sh .4s}
+.warn a{display:inline-block;margin-top:6px;background:#C8102E;color:#fff;font-family:Kanit;font-weight:700;border-radius:12px;padding:6px 14px;text-decoration:none}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.err{color:#C8102E;font-weight:600;min-height:22px;margin-top:8px;font-size:.88em}
+.send{width:100%;min-height:62px;border-radius:20px;background:#06C755;color:#fff;font-family:Kanit;font-weight:600;font-size:1.1em;margin-top:6px;box-shadow:0 8px 18px rgba(6,199,85,.25)}
+.send:disabled{opacity:.55}
+.done{display:none;text-align:center;background:#fff;border-radius:26px;padding:26px 18px;box-shadow:0 8px 24px rgba(30,80,140,.1);margin-top:18px}
+.done.on{display:block;animation:pop .35s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.done .big{width:96px;height:96px;border-radius:50%;background:#E8FAF0;display:grid;place-items:center;font-size:52px;margin:0 auto 10px}
+.done h2{font-family:Kanit;font-weight:700;font-size:1.3em}
+.done p{color:var(--mut);margin-top:6px;line-height:1.5}
+.lnk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:18px;background:#EEF5FD;color:#1E6FD9;font-family:Kanit;font-weight:600;text-decoration:none;margin-top:10px}
+/* popup */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(15,34,54,.5);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.ov.off{display:none}
+.pop{width:100%;max-width:560px;background:#fff;border-radius:28px 28px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:up .3s ease}
+@keyframes up{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.pop h2{font-family:Kanit;font-weight:700;font-size:1.3em;text-align:center}
+.pop .s{text-align:center;color:var(--mut);margin:4px 0 14px;font-size:.9em}
+.pop .go{width:100%;min-height:60px;border-radius:20px;background:#06C755;color:#fff;font-family:Kanit;font-weight:600;font-size:1.08em;margin-top:12px}
+.pop .tel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;background:#EEF5FD;color:#1E6FD9;font-family:Kanit;font-weight:600;text-decoration:none;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="lg">💬</div>
+  <div><b>สอบถามพยาบาล</b><small>เตรียมเป๊ะ ส่องปั๊บ</small></div>
+  <div class="sp"></div>
+  <button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button>
+</div>
+
+<div class="wrap">
+  <div class="hours" id="hours"></div>
+  <a class="sos" href="tel:1669"><span class="e">🚑</span><div><b>ฉุกเฉิน อย่ารอตอบ</b><span>หมดสติ หายใจลำบาก เจ็บหน้าอก ปวดท้องรุนแรง</span></div><span class="c">📞 1669</span></a>
+
+  <form id="f">
+    <h1>พิมพ์คำถามถึงพยาบาล</h1>
+    <p class="sub">เลือกหัวข้อ แล้วพิมพ์สิ่งที่สงสัย พยาบาลจะเห็นในระบบทันที</p>
+    <div class="chips" id="chips"></div>
+    <textarea id="t" maxlength="500" placeholder="เช่น เผลอกินผักไปเมื่อเช้า ต้องทำอย่างไรคะ"></textarea>
+    <div class="cnt"><span id="n">0</span>/500</div>
+    <div class="warn" id="w">⚠️ <b>อาการนี้อาจอันตราย</b> ไม่ต้องรอพยาบาลตอบ<br>ให้โทร 1669 หรือไปโรงพยาบาลทันที<br><a href="tel:1669">📞 โทร 1669</a></div>
+    <label class="ph" for="p">เบอร์ติดต่อกลับ (ถ้าต่างจากที่ลงทะเบียนไว้)</label>
+    <input id="p" type="tel" inputmode="numeric" maxlength="12" placeholder="ไม่ต้องใส่ก็ได้">
+    <div class="err" id="e"></div>
+    <button class="send" id="b" type="submit">📨 ส่งคำถามถึงพยาบาล</button>
+  </form>
+
+  <div class="done" id="ok">
+    <div class="big">✅</div>
+    <h2>ส่งถึงพยาบาลแล้วค่ะ</h2>
+    <p id="okt"></p>
+    <a class="lnk" href="faq.html">💬 ดูคำถามที่พบบ่อย</a>
+    <a class="lnk" href="check.html">🚦 เช็คอาการ</a>
+  </div>
+</div>
+
+<div class="ov off" id="ov"><div class="pop">
+  <h2>📞 ติดต่อสอบถาม</h2>
+  <p class="s">หน่วยงานห้องผ่าตัด รพ.พุทธชินราช พิษณุโลก</p>
+  <div class="hours" id="hours2"></div>
+  <a class="sos" href="tel:1669"><span class="e">🚑</span><div><b>ถ้าฉุกเฉิน โทร 1669 ทันที</b><span>ไม่ต้องรอพยาบาลตอบใน LINE</span></div><span class="c">📞 1669</span></a>
+  <a class="tel" id="ptel" href="#" hidden>☎️ โทรหาหน่วยงาน</a>
+  <button class="go" id="go">💬 พิมพ์คำถามถึงพยาบาล</button>
+</div></div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+/* ===== ตั้งค่า (แก้ได้) ===== */
+const LIFF_ID = '2013028033-USswbbvv';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
+const OFFICE = { days: [1,2,3,4,5], start: '08:30', end: '16:30', label: 'จันทร์–ศุกร์ 08:30–16:30 น.' };
+const UNIT_PHONE = '';   // ใส่เบอร์หน่วยงาน เช่น '055xxxxxx' แล้วปุ่ม "โทรหาหน่วยงาน" จะขึ้น
+/* ========================== */
+const TOPICS = ['🍚 อาหาร','🥤 ยาระบาย','💊 ยาประจำตัว','🤒 อาการ','📅 วันนัด','❓ อื่น ๆ'];
+const DANGER = /หมดสติ|เป็นลม|หายใจ(ไม่ออก|ลำบาก|ติด)|เจ็บหน้าอก|ชัก|ซึม|สับสน|ปวดท้อง(มาก|รุนแรง)|ท้องบวม|อาเจียน(ไม่หยุด|ตลอด)|เลือดออก|ถ่ายเป็นเลือด|ปากบวม|หน้าบวม/;
+const $ = id => document.getElementById(id);
+let topic = '', token = '', profile = null;
+const q = new URLSearchParams(location.search);
+
+function inHours(){
+  const n = new Date(), m = n.getHours()*60 + n.getMinutes(), t = s => { const [h,mm] = s.split(':').map(Number); return h*60+mm; };
+  return OFFICE.days.indexOf(n.getDay()) >= 0 && m >= t(OFFICE.start) && m < t(OFFICE.end);
+}
+function paintHours(id){
+  const box = $(id), on = inHours(); box.textContent = '';
+  box.style.setProperty('--hb', on ? '#E8FAF0' : '#FFF3D6'); box.style.setProperty('--hc', on ? '#067A3A' : '#7A4A00');
+  const e = document.createElement('span'); e.className = 'e'; e.textContent = on ? '🟢' : '🌙';
+  const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
+  b.textContent = on ? 'ตอนนี้อยู่ในเวลาทำการ' : 'ตอนนี้นอกเวลาทำการ';
+  s.textContent = on ? 'พยาบาลจะเห็นคำถามและติดต่อกลับโดยเร็ว (' + OFFICE.label + ')' : 'ส่งคำถามไว้ได้ พยาบาลจะตอบในเวลาทำการ ' + OFFICE.label;
+  d.append(b, s); box.append(e, d);
+}
+paintHours('hours'); paintHours('hours2');
+if(UNIT_PHONE){ $('ptel').hidden = false; $('ptel').href = 'tel:' + UNIT_PHONE.replace(/\D/g,''); $('ptel').textContent = '☎️ โทรหาหน่วยงาน ' + UNIT_PHONE; }
+
+TOPICS.forEach(t => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed','false');
+  c.addEventListener('click', () => { topic = t; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); }); $('chips').append(c); });
+if(q.get('q')) $('t').value = q.get('q');
+$('t').addEventListener('input', () => { const v = $('t').value; $('n').textContent = v.length; $('w').classList.toggle('on', DANGER.test(v)); $('e').textContent = ''; });
+$('t').dispatchEvent(new Event('input'));
+$('go').addEventListener('click', () => { $('ov').classList.add('off'); $('t').focus(); });
+$('ov').addEventListener('click', e => { if(e.target === $('ov')) $('ov').classList.add('off'); });
+$('zoom').addEventListener('click', () => document.documentElement.classList.toggle('big'));
+setTimeout(() => $('ov').classList.remove('off'), 250);   // เด้งช่องติดต่อเมื่อเปิดหน้า
+
+$('f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const text = $('t').value.trim(), phone = $('p').value.replace(/\D/g,'');
+  if(text.length < 3){ $('e').textContent = 'กรุณาพิมพ์คำถาม'; $('t').focus(); return; }
+  if(phone && !/^0\d{8,9}$/.test(phone)){ $('e').textContent = 'เบอร์โทรต้องเป็นตัวเลข 9-10 หลัก'; return; }
+  if(!token){ $('e').textContent = 'กรุณาเปิดหน้านี้จากเมนูในแชท LINE เตรียมเป๊ะ ส่องปั๊บ'; return; }
+  const b = $('b'); b.disabled = true; b.textContent = 'กำลังส่ง…';
+  try{
+    await fetch(GAS_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'ask', accessToken: token, topic: topic, text: text, phone: phone})});
+  }catch(e){ b.disabled = false; b.textContent = '📨 ส่งคำถามถึงพยาบาล'; $('e').textContent = 'ส่งไม่สำเร็จ ตรวจสัญญาณอินเทอร์เน็ต แล้วลองใหม่'; return; }
+  try{ if(liff.isInClient()) await liff.sendMessages([{type:'text', text:'❓ ถามพยาบาล' + (topic ? ' (' + topic.replace(/^\S+\s/,'') + ')' : '') + '\n' + text}]); }catch(e){}
+  $('f').style.display = 'none';
+  $('okt').textContent = inHours() ? 'พยาบาลจะติดต่อกลับโดยเร็ว ทางแชท LINE หรือโทรศัพท์' : 'ตอนนี้นอกเวลาทำการ พยาบาลจะตอบในเวลาทำการ ' + OFFICE.label + ' ถ้าอาการแย่ลง โทร 1669 ได้ทันที';
+  $('ok').classList.add('on'); window.scrollTo({top:0, behavior:'smooth'});
+});
+
+(async () => {
+  try{
+    await liff.init({liffId: LIFF_ID});
+    if(!liff.isLoggedIn()){ liff.login({redirectUri: location.href}); return; }
+    token = liff.getAccessToken() || '';
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

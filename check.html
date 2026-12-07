@@ -184,7 +184,7 @@ function open(s){
   const a = $('ra'); a.textContent = '';
   const add = (cls, html, href, fn) => { const el = document.createElement(href ? 'a' : 'button'); el.className = 'btn ' + cls; el.innerHTML = html; if(href) el.href = href; if(fn) el.addEventListener('click', fn); a.append(el); };
   if(s[0] === 'sos' || s[0] === 'red') add('b1669', '📞 โทร 1669', 'tel:1669');
-  if(s[0] === 'yel' || s[0] === 'grn') add('bline', '💬 แจ้งพยาบาลทาง LINE', 'https://line.me/R/oaMessage/' + encodeURIComponent(OA) + '/?' + encodeURIComponent('แจ้งอาการ: ' + s[2]));
+  if(s[0] === 'yel' || s[0] === 'grn') add('bline', '💬 ถามพยาบาล', 'https://liff.line.me/2013028033-USswbbvv/ask.html?q=' + encodeURIComponent('แจ้งอาการ: ' + s[2]));
   add('bsay', '🔊 ฟังเสียงอ่าน', null, () => { const was = talk; talk = true; say(lv.t + ' ' + lv.s + ' ' + s[3].join(' ')); talk = was; });
   add('bback', '‹ ดูอาการอื่น', null, close);
   $('rw').textContent = s[0] === 'grn' ? 'ถ้าอาการมากขึ้น หรือไม่ดีขึ้น ให้แจ้งพยาบาล' :
