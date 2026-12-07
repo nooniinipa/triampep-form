@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เช็คก่อนส่อง | เตรียมเป๊ะ ส่องปั๊บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324D;--mut:#5B7590;--g:#16A05A;--fs:19px}
+html.big{--fs:23px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{font-family:Sarabun,sans-serif;font-size:var(--fs);color:var(--ink);background:linear-gradient(180deg,#E8F7EF,#F5FBFF 35%,#fff);min-height:100vh;padding-bottom:120px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hd{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #E1ECF7;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .bg{stroke:#E3EEF7}.ring .fg{stroke:var(--g);transition:stroke-dashoffset .6s cubic-bezier(.2,.9,.3,1.2)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Kanit;font-weight:700;font-size:17px}
+.hd h1{font-family:Kanit;font-weight:700;font-size:1.05em;line-height:1.15}
+.hd p{font-size:.72em;color:var(--mut)}
+.hd .sp{flex:1}
+.ib{width:46px;height:46px;border-radius:14px;background:#EEF5FD;font-family:Kanit;font-weight:600;font-size:17px;display:grid;place-items:center}
+.wrap{max-width:560px;margin:0 auto;padding:10px 14px}
+.hint{display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;margin:6px 0 4px;box-shadow:0 2px 10px rgba(30,80,140,.06);font-size:.85em;color:var(--mut)}
+.grp{margin-top:18px}
+.grp h2{display:flex;align-items:center;gap:8px;font-family:Kanit;font-weight:600;font-size:1.05em;margin:0 4px 8px}
+.grp h2 .n{margin-left:auto;font-family:Sarabun;font-weight:700;font-size:.72em;color:var(--mut);background:#fff;border-radius:12px;padding:2px 10px}
+.it{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:20px;padding:14px;margin-bottom:10px;border:2.5px solid transparent;box-shadow:0 3px 12px rgba(30,80,140,.07);transition:transform .15s,background .3s,border-color .3s}
+.it:active{transform:scale(.98)}
+.it .em{width:52px;height:52px;flex:none;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:28px;transition:transform .3s}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-weight:700;line-height:1.3}
+.it .tx small{display:block;font-size:.76em;color:var(--mut);line-height:1.35;margin-top:2px}
+.ck{width:44px;height:44px;flex:none;border-radius:50%;border:3px solid #CFDCE9;display:grid;place-items:center;background:#fff;transition:all .25s}
+.ck svg{width:26px;height:26px}
+.ck path{stroke:#fff;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s .05s}
+.it.on{background:#F0FBF5;border-color:#7FD3A6}
+.it.on .ck{background:var(--g);border-color:var(--g);transform:scale(1.08)}
+.it.on .ck path{stroke-dashoffset:0}
+.it.on .em{transform:rotate(-8deg) scale(1.06)}
+.it.on .tx b{color:#14713F}
+.it.na{opacity:.75;background:#F5F7FA}
+.it.na .ck{background:#A9B8C8;border-color:#A9B8C8}
+.it.na .ck path{stroke-dashoffset:0}
+.opt{display:inline-block;margin-top:6px;font-size:.72em;font-weight:700;color:#5B7590;background:#EEF2F7;border:1.5px solid #D5DFEA;border-radius:12px;padding:4px 12px}
+.opt[aria-pressed=true]{background:#5B7590;color:#fff}
+.tag{display:inline-block;font-size:.66em;font-weight:700;color:#7A4A00;background:#FFF0C7;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%)}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.go{flex:1;min-height:60px;border-radius:20px;background:#C9D6E3;color:#fff;font-family:Kanit;font-weight:600;font-size:1.05em;transition:background .3s}
+.go.ready{background:linear-gradient(135deg,#16A05A,#2BC47A);box-shadow:0 8px 20px rgba(22,160,90,.3);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.02)}}
+.rs{width:60px;min-height:60px;border-radius:20px;background:#EEF2F7;font-size:22px}
+.sos{display:flex;align-items:center;gap:10px;background:#C8102E;color:#fff;border-radius:18px;padding:12px 14px;margin-top:20px;text-decoration:none;font-weight:700}
+.sos span{margin-left:auto;background:#fff;color:#C8102E;border-radius:12px;padding:6px 12px;font-family:Kanit}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(15,34,54,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.pop{background:#fff;border-radius:28px;padding:26px 20px;max-width:420px;width:100%;text-align:center;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.pop .big{font-size:72px;line-height:1}
+.pop h3{font-family:Kanit;font-weight:700;font-size:1.35em;margin-top:8px;color:#14713F}
+.pop p{color:var(--mut);margin-top:8px;line-height:1.5}
+.pop button{width:100%;min-height:58px;border-radius:18px;margin-top:12px;font-family:Kanit;font-weight:600}
+.pop .p1{background:#06C755;color:#fff}.pop .p2{background:#EEF2F7}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:40}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#17324D;color:#fff;border-radius:14px;padding:10px 16px;font-size:.85em;opacity:0;transition:opacity .3s;z-index:50}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="ring"><svg width="64" height="64"><circle class="bg" cx="32" cy="32" r="27" fill="none" stroke-width="7"/><circle class="fg" id="fg" cx="32" cy="32" r="27" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6"/></svg><b id="pc">0%</b></div>
+  <div><h1>✅ เช็คก่อนส่องกล้อง</h1><p id="cnt">แตะทีละข้อเมื่อทำแล้ว</p></div>
+  <div class="sp"></div>
+  <button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button>
+</div>
+<div class="wrap">
+  <div class="hint">👆 <span>แตะการ์ดเมื่อทำเรียบร้อยแล้ว ข้อที่ไม่เกี่ยวกับเรา แตะ "ไม่มี" ได้เลย</span></div>
+  <div id="list"></div>
+  <a class="sos" href="tel:1669">🚑 ปวดท้องมาก หน้ามืด หายใจลำบาก <span>📞 1669</span></a>
+</div>
+<div class="bar"><div class="in"><button class="rs" id="rs" aria-label="เริ่มใหม่">↺</button><button class="go" id="go">ยังเหลืออีก 13 ข้อ</button></div></div>
+<div class="ov" id="ov" hidden><div class="pop">
+  <div class="big">🎉</div><h3>พร้อมส่องกล้องแล้ว!</h3>
+  <p>เก่งมากค่ะ ทำครบทุกข้อแล้ว<br>พรุ่งนี้เจอกันที่โรงพยาบาลนะคะ 💚</p>
+  <button class="p1" id="tell">📨 แจ้งพยาบาลว่าพร้อมแล้ว</button>
+  <button class="p2" id="cls">ปิด</button>
+</div></div>
+<canvas id="cf"></canvas>
+<div class="toast" id="toast"></div>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+const LIFF_ID = '2013028033-USswbbvv';
+const G = [
+  {t:'อาหารและน้ำ', e:'🍽️', c:'#E08A00', s:'#FFF4DE', it:[
+    ['💧','วันที่ 3 ดื่มได้เฉพาะน้ำใส','น้ำเปล่า ซุปใส เกลือแร่สีอ่อน น้ำผลไม้ใส'],
+    ['🌙','งดน้ำและอาหารทุกชนิด หลังเที่ยงคืน','แปรงฟันได้ แต่ห้ามกลืนน้ำ']]},
+  {t:'ยา', e:'💊', c:'#7A4FE0', s:'#F1EAFF', it:[
+    ['🥤','กินยาระบายครบ ตามใบคู่มือ','ทุกวันและทุกเวลาที่พยาบาลติ๊กไว้'],
+    ['💉','งดยาและยาฉีดเบาหวาน เช้าวันส่อง','',1],
+    ['🩸','งดยาละลายลิ่มเลือด / ยาบำรุงเลือด','ตามวันที่พยาบาลติ๊กในใบคู่มือ',1]]},
+  {t:'ลำไส้', e:'🚽', c:'#16A05A', s:'#E6F6EC', it:[
+    ['✨','ถ่ายเป็นน้ำใส หรือเหลืองใส','ไม่มีกาก ถ้ายังขุ่นให้ถามพยาบาล']]},
+  {t:'ของที่ต้องนำมา', e:'🎒', c:'#1E6FD9', s:'#EAF3FF', it:[
+    ['🪪','บัตรประชาชน',''],
+    ['📄','ใบนัด และใบคู่มือการเตรียมตัว',''],
+    ['💊','ยาประจำตัวทุกชนิด','ใส่ถุงมาให้พยาบาลดู'],
+    ['🧻','ทิชชู เสื้อผ้าสำรอง','เผื่อปวดถ่ายระหว่างเดินทาง']]},
+  {t:'การเดินทาง', e:'🚗', c:'#D12B4B', s:'#FFEAEE', it:[
+    ['👨‍👩‍👧','ญาติ 1–2 คน มาด้วยและพากลับ','ห้ามขับรถกลับเองหลังได้ยานอนหลับ'],
+    ['👕','เสื้อผ้าหลวมสบาย ไม่ใส่เครื่องประดับ','ไม่พกของมีค่า'],
+    ['⏰','เผื่อเวลาเดินทาง มาตรงเวลานัด','']]}
+];
+const ITEMS = []; G.forEach((g,gi) => g.it.forEach((x,ii) => ITEMS.push({id:gi+'-'+ii, g:gi, x:x})));
+const KEY = 'tp_check_v1';
+let st = {}; try{ st = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+const $ = id => document.getElementById(id);
+let AC = null;
+function tick(up){
+  try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.value = up ? 880 : 440; o.type = 'sine'; g.gain.setValueAtTime(.0001, AC.currentTime); g.gain.exponentialRampToValueAtTime(.25, AC.currentTime + .01); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + .15);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + .16); }catch(e){}
+  try{ navigator.vibrate && navigator.vibrate(up ? 25 : 10); }catch(e){}
+}
+function el(t, c, s){ const e = document.createElement(t); if(c) e.className = c; if(s != null) e.textContent = s; return e; }
+function render(){
+  const L = $('list'); L.textContent = '';
+  G.forEach((g, gi) => {
+    const box = el('div','grp'), h = el('h2'); h.append(el('span', null, g.e), el('span', null, g.t));
+    const n = el('span','n'); n.id = 'n' + gi; h.append(n); box.append(h);
+    ITEMS.filter(i => i.g === gi).forEach(i => {
+      const b = el('button','it'); b.type = 'button'; b.style.setProperty('--soft', g.s); b.dataset.id = i.id;
+      const em = el('span','em', i.x[0]), tx = el('span','tx'), tb = el('b', null, i.x[1]);
+      if(i.x[3]) tb.append(el('span','tag','ถ้ามี'));
+      tx.append(tb); if(i.x[2]) tx.append(el('small', null, i.x[2]));
+      const ck = el('span','ck'); ck.innerHTML = '<svg viewBox="0 0 26 26"><path d="M6 13.5l4.5 4.5L20 8"/></svg>';
+      b.append(em, tx, ck);
+      if(i.x[3]){ const o = el('span','opt','ไม่มี / ไม่เกี่ยว'); o.setAttribute('role','button'); o.addEventListener('click', ev => { ev.stopPropagation(); st[i.id] = st[i.id] === 'na' ? 0 : 'na'; tick(!!st[i.id]); save(); paint(); }); tx.append(el('br'), o); }
+      b.addEventListener('click', () => { st[i.id] = st[i.id] === 1 ? 0 : 1; tick(st[i.id] === 1); save(); paint(); });
+      box.append(b);
+    });
+    L.append(box);
+  });
+  paint();
+}
+let wasDone = null;
+function paint(){
+  let done = 0;
+  document.querySelectorAll('.it').forEach(b => { const v = st[b.dataset.id]; b.classList.toggle('on', v === 1); b.classList.toggle('na', v === 'na');
+    const o = b.querySelector('.opt'); if(o) o.setAttribute('aria-pressed', v === 'na'); if(v) done++; });
+  G.forEach((g, gi) => { const its = ITEMS.filter(i => i.g === gi), d = its.filter(i => st[i.id]).length; $('n' + gi).textContent = d + '/' + its.length + (d === its.length ? ' ✓' : ''); });
+  const tot = ITEMS.length, pct = Math.round(done / tot * 100);
+  $('fg').style.strokeDashoffset = 169.6 * (1 - done / tot); $('pc').textContent = pct + '%';
+  $('cnt').textContent = 'ทำแล้ว ' + done + ' จาก ' + tot + ' ข้อ';
+  const all = done === tot; $('go').classList.toggle('ready', all);
+  $('go').textContent = all ? '🎉 พร้อมส่องกล้องแล้ว' : 'ยังเหลืออีก ' + (tot - done) + ' ข้อ';
+  if(all && wasDone === false){ celebrate(); }
+  wasDone = all;
+}
+function celebrate(){ $('ov').hidden = false; confetti(); try{ navigator.vibrate && navigator.vibrate([60,40,60,40,120]); }catch(e){} }
+function confetti(){
+  const c = $('cf'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#16A05A','#1E6FD9','#E08A00','#D12B4B','#7A4FE0','#FFC83D'];
+  const P = Array.from({length:140}, () => ({x:Math.random()*c.width, y:-20-Math.random()*c.height*.5, r:5+Math.random()*6, c:cols[Math.random()*cols.length|0], vy:2+Math.random()*3, vx:-1.5+Math.random()*3, a:Math.random()*6, va:-.2+Math.random()*.4}));
+  let t = 0; (function f(){ x.clearRect(0,0,c.width,c.height); P.forEach(p => { p.y += p.vy; p.x += p.vx; p.a += p.va; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); });
+    if(++t < 220) requestAnimationFrame(f); else x.clearRect(0,0,c.width,c.height); })();
+}
+function toast(s){ const t = $('toast'); t.textContent = s; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+$('go').addEventListener('click', () => { if($('go').classList.contains('ready')) celebrate(); else { const f = document.querySelector('.it:not(.on):not(.na)'); if(f){ f.scrollIntoView({behavior:'smooth', block:'center'}); f.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:400}); } } });
+$('rs').addEventListener('click', () => { if(confirm('ล้างเครื่องหมายทั้งหมด เริ่มใหม่?')){ st = {}; save(); wasDone = false; paint(); } });
+$('cls').addEventListener('click', () => $('ov').hidden = true);
+$('zoom').addEventListener('click', () => document.documentElement.classList.toggle('big'));
+$('tell').addEventListener('click', async () => {
+  try{ if(window.liff && liff.isInClient && liff.isInClient()){ await liff.sendMessages([{type:'text', text:'✅ เช็คก่อนส่องกล้องครบทุกข้อแล้ว พร้อมส่องกล้องค่ะ'}]); toast('ส่งถึงพยาบาลแล้ว 💚'); setTimeout(() => { try{ liff.closeWindow(); }catch(e){} }, 900); return; } }catch(e){}
+  toast('เปิดหน้านี้จากเมนูใน LINE เพื่อส่งข้อความ');
+});
+render(); wasDone = ITEMS.every(i => st[i.id]);
+(async () => { try{ await liff.init({liffId: LIFF_ID}); }catch(e){} })();
+</script>
+</body>
+</html>
