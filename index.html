@@ -251,48 +251,53 @@ function show(n){
 }
 
 
-/* ===== ยาระบาย (ตามคู่มือ รพ.พุทธชินราช) ===== */
+/* ===== ยาระบาย (ตามคู่มือ รพ.พุทธชินราช) — เลือกได้หลายวัน หลายเวลา ===== */
 const LAX = [
   {k:'MOM', n:'ยา MOM', e:'🍶', d:'30 ซีซี (2 ช้อนโต๊ะ) ก่อนนอน', c:'#7A4FE0', b:'#F1EAFF'},
-  {k:'SWIFF', n:'ยา Swiff', e:'🧴', d:'45 ซีซี (3 ช้อนโต๊ะ) แล้วดื่มน้ำตาม 1–2 ลิตร', c:'#E2602C', b:'#FFEDE4', times:[['06','06.00 น.'],['18','18.00 น.']], multi:true},
-  {k:'PEG', n:'ยา PEG (ผงชง)', e:'🥤', d:'1 ซอง ผสมน้ำ 2 ลิตร', c:'#12A5A0', b:'#E4F7F6', times:[['14','14.00 น.','ดื่มให้หมดภายใน 16.00'],['16','16.00 น.','ดื่มให้หมดภายใน 18.00']]}
+  {k:'SWIFF', n:'ยา Swiff', e:'🧴', d:'45 ซีซี (3 ช้อนโต๊ะ) แล้วดื่มน้ำตาม 1–2 ลิตร', c:'#E2602C', b:'#FFEDE4', times:[['06','06.00 น.'],['18','18.00 น.']]},
+  {k:'PEG', n:'ยา PEG (ผงชง)', e:'🥤', d:'1 ซอง ผสมน้ำ 2 ลิตร', c:'#12A5A0', b:'#E4F7F6', times:[['14','14.00 น.','หมดภายใน 16.00'],['16','16.00 น.','หมดภายใน 18.00']]}
 ];
 const DOW = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'], MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const OFFS = [-3,-2,-1];
 function offDate(off){ const v = $('date').value; if(!v) return null; const d = parse(v); d.setDate(d.getDate() + off); return d; }
-function offLabel(off){ const d = offDate(off); return d ? DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MS[d.getMonth()] : ''; }
+function offLabel(off){ const d = offDate(off); return d ? DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MS[d.getMonth()] : 'ก่อนนัด ' + (-off) + ' วัน'; }
+/* S.lax = { MOM: { '-3': [] }, SWIFF: { '-2': ['18'], '-1': ['06'] }, ... } */
 function laxText(){
   if(S.laxNone) return 'ยังไม่ได้รับยา / ไม่แน่ใจ';
-  return LAX.filter(x => S.lax[x.k]).map(x => { const v = S.lax[x.k]; return x.n + ' ' + (v.d != null ? offLabel(v.d) : '?') + (v.t && v.t.length ? ' เวลา ' + v.t.map(t => t + '.00').join(', ') + ' น.' : ''); }).join(' | ');
+  return LAX.filter(x => S.lax[x.k]).map(x => x.n + ' ' + OFFS.filter(o => S.lax[x.k][o]).map(o => offLabel(o) + (S.lax[x.k][o].length ? ' ' + S.lax[x.k][o].map(t => t + '.00').join(', ') + ' น.' : '')).join(' / ')).join(' | ');
 }
 function laxCode(){
   if(S.laxNone) return 'NONE';
-  return LAX.filter(x => S.lax[x.k]).map(x => { const v = S.lax[x.k]; return x.k + ':' + v.d + (v.t && v.t.length ? '@' + v.t.join(',') : ''); }).join(';');
+  const out = [];
+  LAX.forEach(x => { const v = S.lax[x.k]; if(!v) return; OFFS.forEach(o => { if(v[o]) out.push(x.k + ':' + o + (v[o].length ? '@' + v[o].join(',') : '')); }); });
+  return out.join(';');
 }
+function el2(t, c, txt){ const e = document.createElement(t); if(c) e.className = c; if(txt != null) e.textContent = txt; return e; }
 function renderLax(){
   const box = $('laxbox'); box.textContent = '';
   LAX.forEach(x => {
-    const v = S.lax[x.k], w = document.createElement('div'); w.className = 'lx' + (v ? ' on' : ''); w.style.setProperty('--lc', x.c); w.style.setProperty('--lb', x.b);
-    const h = document.createElement('button'); h.type = 'button'; h.className = 'lh'; h.setAttribute('aria-pressed', !!v);
+    const v = S.lax[x.k], w = el2('div', 'lx' + (v ? ' on' : '')); w.style.setProperty('--lc', x.c); w.style.setProperty('--lb', x.b);
+    const h = el2('button', 'lh'); h.type = 'button'; h.setAttribute('aria-pressed', !!v);
     h.innerHTML = '<span class="pic"></span><span><b></b><small></small></span><span class="bx">✓</span>';
     h.querySelector('.pic').textContent = x.e; h.querySelector('b').textContent = x.n; h.querySelector('small').textContent = x.d;
-    h.addEventListener('click', () => { buzz(20); S.laxNone = false; if(S.lax[x.k]) delete S.lax[x.k]; else S.lax[x.k] = {d:null, t:[]}; err('elax',''); renderLax(); });
+    h.addEventListener('click', () => { buzz(20); S.laxNone = false; if(S.lax[x.k]) delete S.lax[x.k]; else S.lax[x.k] = {}; err('elax',''); renderLax(); });
     w.append(h);
-    const dd = document.createElement('div'); dd.className = 'ld';
-    const q1 = document.createElement('div'); q1.className = 'q'; q1.textContent = '📅 กินวันไหน (ตามวันที่ในใบคู่มือ)'; dd.append(q1);
-    const s1 = document.createElement('div'); s1.className = 'seg';
-    [-3,-2,-1].forEach(off => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', !!v && v.d === off);
-      b.textContent = $('date').value ? offLabel(off) : 'ก่อนนัด ' + (-off) + ' วัน'; const sm = document.createElement('small'); sm.textContent = 'ก่อนนัด ' + (-off) + ' วัน'; if($('date').value) b.append(sm);
-      b.addEventListener('click', () => { buzz(15); S.lax[x.k].d = off; err('elax',''); renderLax(); }); s1.append(b); });
+    const dd = el2('div', 'ld');
+    dd.append(el2('div', 'q', '📅 กินวันไหน (เลือกได้หลายวัน)'));
+    const s1 = el2('div', 'seg');
+    OFFS.forEach(off => { const on = !!v && !!v[off]; const b = el2('button', null, offLabel(off)); b.type = 'button'; b.setAttribute('aria-pressed', on);
+      if($('date').value) b.append(el2('small', null, 'ก่อนนัด ' + (-off) + ' วัน'));
+      b.addEventListener('click', () => { buzz(15); const o = S.lax[x.k]; if(o[off]) delete o[off]; else o[off] = []; err('elax',''); renderLax(); }); s1.append(b); });
     dd.append(s1);
-    if(x.times){
-      const q2 = document.createElement('div'); q2.className = 'q'; q2.textContent = '⏰ เวลาที่พยาบาลติ๊กไว้' + (x.multi ? ' (เลือกได้มากกว่า 1)' : ''); dd.append(q2);
-      const s2 = document.createElement('div'); s2.className = 'seg';
-      x.times.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', !!v && v.t.indexOf(t[0]) >= 0); b.textContent = t[1];
-        if(t[2]){ const sm = document.createElement('small'); sm.textContent = t[2]; b.append(sm); }
-        b.addEventListener('click', () => { buzz(15); const a = S.lax[x.k].t; if(x.multi){ const i = a.indexOf(t[0]); if(i >= 0) a.splice(i,1); else a.push(t[0]); a.sort(); } else S.lax[x.k].t = [t[0]]; err('elax',''); renderLax(); });
+    if(x.times && v) OFFS.filter(off => v[off]).forEach(off => {
+      dd.append(el2('div', 'q', '⏰ ' + offLabel(off) + ' เวลาไหน (เลือกได้ 2 เวลา)'));
+      const s2 = el2('div', 'seg');
+      x.times.forEach(t => { const b = el2('button', null, t[1]); b.type = 'button'; b.setAttribute('aria-pressed', v[off].indexOf(t[0]) >= 0);
+        if(t[2]) b.append(el2('small', null, t[2]));
+        b.addEventListener('click', () => { buzz(15); const a = v[off], i = a.indexOf(t[0]); if(i >= 0) a.splice(i, 1); else { a.push(t[0]); a.sort(); } err('elax',''); renderLax(); });
         s2.append(b); });
       dd.append(s2);
-    }
+    });
     w.append(dd); box.append(w);
   });
   $('laxnone').setAttribute('aria-pressed', S.laxNone);
@@ -300,11 +305,11 @@ function renderLax(){
 $('laxnone').addEventListener('click', () => { buzz(20); S.laxNone = !S.laxNone; if(S.laxNone) S.lax = {}; err('elax',''); renderLax(); });
 function checkLax(){
   if(S.laxNone) return '';
-  const ks = Object.keys(S.lax);
-  if(!ks.length) return 'กรุณาเลือกยาระบายที่ได้รับ หรือแตะ "ยังไม่ได้รับยา / ไม่แน่ใจ"';
+  if(!Object.keys(S.lax).length) return 'กรุณาเลือกยาระบายที่ได้รับ หรือแตะ "ยังไม่ได้รับยา / ไม่แน่ใจ"';
   for(const x of LAX){ const v = S.lax[x.k]; if(!v) continue;
-    if(v.d == null) return 'กรุณาเลือกวันที่กิน' + x.n;
-    if(x.times && !v.t.length) return 'กรุณาเลือกเวลากิน' + x.n; }
+    const ds = OFFS.filter(o => v[o]);
+    if(!ds.length) return 'กรุณาเลือกวันที่กิน' + x.n;
+    if(x.times) for(const o of ds) if(!v[o].length) return 'กรุณาเลือกเวลากิน' + x.n + ' ของ' + offLabel(o); }
   return '';
 }
 renderLax();
