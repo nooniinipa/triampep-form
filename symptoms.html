@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>อาการผิดปกติ | เตรียมเป๊ะ ส่องปั๊บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324D;--mut:#5B7590;--bl:#1E6FD9;--gr:#16975A;--rd:#C8102E;--fs:19px}
+html.big{--fs:23px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Sarabun,sans-serif;font-size:var(--fs);color:var(--ink);background:linear-gradient(180deg,#E6F2FF,#F5FAFF 30%,#fff);min-height:100vh;padding-bottom:110px;line-height:1.5}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+.hd{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #E1ECF7}
+.hr{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}
+.lg{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1E6FD9,#53A3FF);display:grid;place-items:center;font-size:23px;flex:none}
+.hd b{font-family:Kanit;font-weight:600;font-size:18px;display:block;line-height:1.1}
+.hd small{font-size:14px;color:var(--mut)}
+.sp{flex:1}
+.ib{width:46px;height:46px;border-radius:14px;background:#EEF5FD;font-family:Kanit;font-weight:600;font-size:18px;display:grid;place-items:center;flex:none}
+.pg{height:5px;background:#E6EEF7}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E6FD9,#16975A)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:15px;font-weight:700;background:#EEF5FD;color:#24507F;border-radius:20px;padding:7px 13px;white-space:nowrap}
+.nav a.on{background:var(--bl);color:#fff}
+.nav a.red{background:#FFE5E9;color:var(--rd)}.nav a.red.on{background:var(--rd);color:#fff}
+.wrap{max-width:580px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#1E6FD9,#3C8EF0 60%,#5FB1FF);color:#fff;border-radius:26px;padding:20px 18px;box-shadow:0 10px 26px rgba(30,111,217,.25);position:relative;overflow:hidden}
+.hero::after{content:"🩺";position:absolute;right:-6px;bottom:-14px;font-size:96px;opacity:.18}
+.hero small{font-weight:700;opacity:.9}
+.hero h1{font-family:Kanit;font-weight:700;font-size:1.45em;line-height:1.2;margin-top:4px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{background:#fff;border-radius:20px;padding:14px 12px;box-shadow:0 3px 12px rgba(23,50,77,.07);display:flex;flex-direction:column;gap:2px}
+.tile .e{font-size:34px;line-height:1.1}
+.tile b{font-family:Kanit;font-weight:600;font-size:1em;line-height:1.25;margin-top:4px}
+.tile span{font-size:.78em;color:var(--mut);line-height:1.35}
+.alarm{margin-top:12px;background:var(--rd);color:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(200,16,46,.28)}
+.alarm .t{font-family:Kanit;font-weight:700;font-size:1.05em;line-height:1.3}
+.alarm .s{font-size:.85em;opacity:.95}
+.alarm a{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#fff;color:var(--rd);border-radius:16px;height:56px;font-family:Kanit;font-weight:700;font-size:1.15em;text-decoration:none}
+.sec{margin-top:22px;scroll-margin-top:130px;background:#fff;border-radius:24px;padding:18px 16px;box-shadow:0 4px 16px rgba(23,50,77,.07)}
+.sec h2{display:flex;align-items:center;gap:10px;font-family:Kanit;font-weight:700;font-size:1.15em;line-height:1.25;margin-bottom:12px}
+.sec h2 .n{width:40px;height:40px;border-radius:13px;background:var(--c,#EAF3FF);display:grid;place-items:center;font-size:22px;flex:none}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.l li{display:flex;gap:10px;align-items:flex-start;background:#F5F9FE;border-radius:14px;padding:10px 12px}
+ul.l li::before{content:attr(data-i);flex:none;font-size:1.05em;line-height:1.45}
+ul.l li.no{background:#FFF2F4}
+.box{margin-top:14px;border-radius:18px;padding:14px;background:#FFF6E0;border:2px solid #FFD98A}
+.box h3{font-family:Kanit;font-weight:600;font-size:1em;color:#7A4A00;line-height:1.3;margin-bottom:10px}
+.ban{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ban div{background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:.85em;line-height:1.3;position:relative}
+.ban div .e{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;font-size:30px;position:relative}
+.ban div .e::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border:4px solid var(--rd);border-radius:50%;background:linear-gradient(45deg,transparent 46%,var(--rd) 46%,var(--rd) 54%,transparent 54%);opacity:.85}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.col{border-radius:18px;padding:12px}
+.col h3{font-family:Kanit;font-weight:600;font-size:.95em;margin-bottom:8px}
+.col.ok{background:#E9F8EF}.col.ok h3{color:#0B6B3C}
+.col.ng{background:#FFEDEF}.col.ng h3{color:var(--rd)}
+.col p{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.9em;padding:4px 0}
+.col p span{font-size:1.4em;width:32px;text-align:center}
+.note{margin-top:12px;font-size:.85em;color:#24507F;background:#EAF3FF;border-radius:14px;padding:10px 12px}
+.sym{display:flex;flex-direction:column;gap:8px}
+.sym div{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center;background:#F2FAF5;border-radius:16px;padding:10px 12px}
+.sym .e{grid-row:span 2;font-size:30px;text-align:center}
+.sym b{line-height:1.3}
+.sym span{font-size:.85em;color:#2E5D45;line-height:1.35}
+.red{display:flex;flex-direction:column;gap:8px}
+.red div{display:grid;grid-template-columns:48px 1fr;gap:2px 10px;align-items:center;background:#FFF0F2;border:2px solid #FFC9D1;border-radius:16px;padding:10px 12px}
+.red .e{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:26px}
+.red b{color:#9E0B24;line-height:1.3}
+.red span{font-size:.85em;color:#5A2A33;line-height:1.35}
+.warn{margin-top:12px;background:#9E0B24;color:#fff;border-radius:18px;padding:14px}
+.warn b{font-family:Kanit;font-size:1.05em}
+.warn p{font-size:.85em;margin-top:4px;opacity:.95}
+.warn a{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:#fff;color:var(--rd);border-radius:14px;height:54px;font-family:Kanit;font-weight:700;font-size:1.1em;text-decoration:none}
+.d14{display:flex;align-items:center;gap:12px;margin-top:12px;background:linear-gradient(135deg,#FFF6E0,#FFE9C2);border-radius:18px;padding:12px 14px}
+.d14 .big{font-family:Kanit;font-weight:700;font-size:2.1em;color:#C27400;line-height:1}
+.d14 .big small{display:block;font-size:.4em;text-align:center}
+.d14 p{font-size:.88em;color:#5C3A00;line-height:1.4}
+.ft{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #E1ECF7;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.ft .in{max-width:580px;margin:0 auto;display:flex;gap:10px}
+.ft a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:58px;border-radius:18px;font-family:Kanit;font-weight:600;font-size:1.02em;text-decoration:none;color:#fff}
+.ft .ask{background:linear-gradient(135deg,#06C755,#2BDC7A)}
+.ft .call{background:var(--rd);flex:.75}
+.top{display:block;margin:22px auto 0;background:#EEF5FD;color:#24507F;border-radius:16px;padding:10px 18px;font-weight:700;font-size:.9em}
+</style>
+<style>
+.steps{display:flex;flex-direction:column;gap:8px}
+.steps div{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;align-items:center;background:var(--s,#F1EAFF);border-radius:14px;padding:10px 12px}
+.steps i{grid-row:span 2;font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--c,#7A4FE0);color:#fff;display:grid;place-items:center;font-family:Kanit;font-weight:700}
+.steps b{line-height:1.3}.steps span{font-size:.85em;color:#4A6078;line-height:1.35}
+.drug{margin-top:16px;border-radius:18px;padding:14px;background:#fff;border:2px solid var(--s)}
+.drug h3{font-family:Kanit;font-weight:700;font-size:1.05em;color:var(--c);margin-bottom:10px}
+.stool{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.stool figure{text-align:center;font-size:.72em;font-weight:700}
+.stool img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
+.vid{display:block;position:relative;border-radius:18px;overflow:hidden;margin-top:4px}
+.vid img{width:100%;display:block}
+.vid::after{content:"▶";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(200,16,46,.92);color:#fff;font-size:28px;display:grid;place-items:center}
+.go2{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;height:56px;border-radius:16px;background:var(--bl);color:#fff;font-family:Kanit;font-weight:600;text-decoration:none}
+.lvls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.lvls a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border-radius:20px;padding:14px 12px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.lvls a b{font-family:Kanit;font-weight:700;font-size:1.05em;line-height:1.2}
+.lvls a span{font-size:.78em;opacity:.95;line-height:1.3}
+.lv{display:flex;flex-direction:column;gap:8px}
+.lv div{display:grid;grid-template-columns:48px 1fr;gap:2px 10px;align-items:center;background:var(--s);border:2px solid var(--b);border-radius:16px;padding:10px 12px}
+.lv .e{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:26px}
+.lv b{color:var(--t);line-height:1.3}.lv span{font-size:.85em;color:#33475B;line-height:1.35}
+h2 small{display:block;margin-top:2px}
+ul.l li small{display:block;font-size:.82em;color:var(--mut);line-height:1.35;margin-top:2px}
+.hero.rd{background:linear-gradient(135deg,#C8102E,#E2453F 60%,#F0795A)}
+.hero.rd::after{content:"🚦"}
+.hero.gr{background:linear-gradient(135deg,#0E9AA0,#16975A 70%,#3CC17E)}
+.hero.gr::after{content:"📋"}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hr"><div class="lg">🚦</div><div><b>อาการผิดปกติ</b><small>ระหว่างเตรียมลำไส้ · เตรียมเป๊ะ ส่องปั๊บ</small></div><div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button></div>
+  <div class="pg"><i id="pg"></i></div>
+  <nav class="nav" id="nav"><a href="#s0">สรุป</a><a href="#sos" class="red">🚑 1669</a><a href="#red" class="red">🔴 อาการหนัก</a><a href="#yel">🟡 แจ้งพยาบาล</a><a href="#grn">🟢 พบบ่อย</a></nav>
+</header>
+<main class="wrap">
+
+  <section id="s0" style="scroll-margin-top:130px">
+    <div class="hero rd"><small>เตรียมเป๊ะ ส่องปั๊บ</small><h1>อาการผิดปกติ<br>ระหว่างเตรียมลำไส้</h1></div>
+    <p style="margin:12px 4px 0;font-weight:700">แตะระดับอาการเพื่อดูวิธีปฏิบัติ</p>
+    <div class="lvls"><a href="#sos" style="background:#9E0B24"><b>🚑 โทร 1669 ทันที</b><span>ไม่ต้องรอพยาบาลตอบ</span></a><a href="#red" style="background:#D12B4B"><b>🔴 อาการหนัก</b><span>หยุดยาระบาย ไปโรงพยาบาลทันที</span></a><a href="#yel" style="background:#E08A00"><b>🟡 ควรแจ้งพยาบาล</b><span>ติดต่อพยาบาลเพื่อรับคำแนะนำ</span></a><a href="#grn" style="background:#16975A"><b>🟢 พบบ่อย ไม่อันตราย</b><span>ดูแลตัวเองได้ ถ้าแย่ลงให้ติดต่อ</span></a></div>
+    <div class="note" style="margin-top:14px">💡 ไม่แน่ใจว่าอยู่ระดับไหน ให้ทำตามระดับที่ <b>หนักกว่า</b> ไว้ก่อน</div>
+  </section>
+<section class="sec" id="sos" style="border:3px solid #FFC9D1"><h2><span class="n" style="--c:#FFF0F2">🚑</span><span style="color:#9E0B24">โทร 1669 ทันที<br><small style="font-family:Sarabun;font-weight:600;font-size:.72em;color:var(--mut)">ไม่ต้องรอพยาบาลตอบ</small></span></h2><div class="lv" style="--s:#FFF0F2;--b:#FFC9D1;--t:#9E0B24"><div><span class="e">😵</span><b>หน้ามืดมาก เป็นลม หมดสติ</b><span>👉 โทร 1669 ทันที · ให้นอนราบ ญาติอยู่ใกล้ ๆ</span></div><div><span class="e">🫁</span><b>เจ็บหน้าอก หายใจลำบาก</b><span>👉 โทร 1669 ทันที · หยุดดื่มยาระบาย</span></div><div><span class="e">😶</span><b>ปากบวม หน้าบวม หายใจติดขัด</b><span>👉 อาจแพ้ยา · หยุดดื่มยาระบาย · โทร 1669 ทันที</span></div><div><span class="e">😪</span><b>ซึมลง สับสน หรือชัก</b><span>👉 โทร 1669 ทันที · ญาติอยู่ใกล้ ๆ ตลอด</span></div></div><a class="go2" href="tel:1669" style="background:#C8102E">🚑 โทร 1669 ทันที</a></section>
+<section class="sec" id="red" style="border:3px solid #FFC9D1"><h2><span class="n" style="--c:#FFF0F2">🔴</span><span style="color:#9E0B24">อาการหนัก<br><small style="font-family:Sarabun;font-weight:600;font-size:.72em;color:var(--mut)">หยุดยาระบาย ไปโรงพยาบาลทันที</small></span></h2><div class="lv" style="--s:#FFF0F2;--b:#FFC9D1;--t:#9E0B24"><div><span class="e">😣</span><b>ปวดท้องรุนแรง</b><span>👉 หยุดดื่มยาระบาย · ไปโรงพยาบาลทันที</span></div><div><span class="e">🎈</span><b>ท้องบวมแข็ง ไม่ถ่าย ไม่ผายลม</b><span>👉 หยุดดื่มยาระบาย · ไปโรงพยาบาลทันที</span></div><div><span class="e">🤮</span><b>อาเจียนไม่หยุด ดื่มน้ำไม่ได้</b><span>👉 หยุดดื่มยาระบาย · ไปโรงพยาบาลทันที</span></div><div><span class="e">🩸</span><b>ถ่ายเป็นเลือดจำนวนมาก</b><span>👉 ไปโรงพยาบาลทันที</span></div></div><a class="go2" href="tel:1669" style="background:#C8102E">🚑 โทร 1669 ทันที</a></section>
+<section class="sec" id="yel" style="border:3px solid #FFD98A"><h2><span class="n" style="--c:#FFF6E0">🟡</span><span style="color:#7A4A00">ควรแจ้งพยาบาล<br><small style="font-family:Sarabun;font-weight:600;font-size:.72em;color:var(--mut)">ติดต่อพยาบาลเพื่อรับคำแนะนำ</small></span></h2><div class="lv" style="--s:#FFF6E0;--b:#FFD98A;--t:#7A4A00"><div><span class="e">🤢</span><b>คลื่นไส้ อาเจียน จนดื่มยาไม่ได้</b><span>👉 พักดื่มยาก่อน · ติดต่อพยาบาล</span></div><div><span class="e">⏰</span><b>กินยาระบายแล้ว ไม่ถ่ายตามเวลา</b><span>👉 ติดต่อพยาบาล · ห้ามเพิ่มยาระบายเอง</span></div><div><span class="e">💩</span><b>กินยาครบแล้ว ยังถ่ายมีกาก</b><span>👉 ติดต่อพยาบาล เพื่อรับคำแนะนำเพิ่ม</span></div><div><span class="e">💫</span><b>เวียนศีรษะ หน้ามืดเล็กน้อย</b><span>👉 นั่งหรือนอนพัก · ให้ญาติอยู่ใกล้ ๆ · ถ้าไม่ดีขึ้น ติดต่อโรงพยาบาล</span></div><div><span class="e">💧</span><b>ปากแห้ง กระหายน้ำ ปัสสาวะน้อย</b><span>👉 อาจขาดน้ำ · ติดต่อพยาบาล</span></div><div><span class="e">🫨</span><b>มือสั่น เหงื่อออก ใจสั่น (ผู้ป่วยเบาหวาน)</b><span>👉 ตรวจน้ำตาลถ้าทำได้ · ทำตามแผนแก้น้ำตาลต่ำ · ติดต่อทีมรักษา</span></div></div><a class="go2" href="https://liff.line.me/2013028033-USswbbvv/ask.html" style="background:#06C755">💬 ถามพยาบาล</a></section>
+<section class="sec" id="grn" style="border:3px solid #BFE8D0"><h2><span class="n" style="--c:#F2FAF5">🟢</span><span style="color:#0B6B3C">พบบ่อย ไม่อันตราย<br><small style="font-family:Sarabun;font-weight:600;font-size:.72em;color:var(--mut)">ดูแลตัวเองได้ ถ้าแย่ลงให้ติดต่อ</small></span></h2><div class="lv" style="--s:#F2FAF5;--b:#BFE8D0;--t:#0B6B3C"><div><span class="e">🚽</span><b>ถ่ายบ่อย ถ่ายเป็นน้ำ</b><span>👉 อยู่ใกล้ห้องน้ำ · ดื่มน้ำใสตามแผนที่กำหนด</span></div><div><span class="e">😖</span><b>ปวดบิดท้องเล็กน้อย</b><span>👉 นั่งพัก ผ่อนคลาย</span></div><div><span class="e">🫃</span><b>ท้องอืดเล็กน้อย</b><span>👉 ค่อย ๆ เดิน หรือขยับร่างกาย</span></div><div><span class="e">🥴</span><b>คลื่นไส้เล็กน้อย</b><span>👉 พักดื่มยาสักครู่ · ดีขึ้นแล้วค่อย ๆ ดื่มต่อ</span></div><div><span class="e">🔥</span><b>แสบร้อนบริเวณก้น</b><span>👉 ล้างด้วยน้ำสะอาด · ซับเบา ๆ ไม่ถูแรง</span></div><div><span class="e">🥱</span><b>หิว หรืออ่อนเพลียเล็กน้อย</b><span>👉 ดื่มน้ำหวานใสตามแผน ถ้าไม่มีข้อห้าม และยังไม่ถึงเวลางดน้ำ</span></div></div><a class="go2" href="https://liff.line.me/2013028033-USswbbvv/ask.html" style="background:#06C755">💬 ถามพยาบาล</a></section>
+
+  <button class="top" id="top">⬆️ กลับไปด้านบน</button>
+</main>
+<div class="ft"><div class="in"><a class="ask" href="https://liff.line.me/2013028033-USswbbvv/ask.html">💬 ถามพยาบาล</a><a class="call" href="tel:1669">🚑 1669</a></div></div>
+<script>
+const $ = id => document.getElementById(id);
+$('zoom').addEventListener('click', () => document.documentElement.classList.toggle('big'));
+$('top').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+const links = [...document.querySelectorAll('#nav a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  $('pg').style.width = Math.min(100, p * 100) + '%';
+  let cur = 0; secs.forEach((s, i) => { if(s.getBoundingClientRect().top < 170) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  const a = links[cur], n = $('nav'); if(a.offsetLeft < n.scrollLeft || a.offsetLeft + a.offsetWidth > n.scrollLeft + n.clientWidth) n.scrollTo({left: a.offsetLeft - 14, behavior: 'smooth'});
+}
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+if(location.hash === '#sos') document.getElementById('s6').scrollIntoView();
+</script>
+</body>
+</html>
