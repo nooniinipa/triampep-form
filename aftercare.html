@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คำแนะนำหลังส่องกล้อง | เตรียมเป๊ะ ส่องปั๊บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324D;--mut:#5B7590;--bl:#1E6FD9;--gr:#16975A;--rd:#C8102E;--fs:19px}
+html.big{--fs:23px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Sarabun,sans-serif;font-size:var(--fs);color:var(--ink);background:linear-gradient(180deg,#E6F2FF,#F5FAFF 30%,#fff);min-height:100vh;padding-bottom:110px;line-height:1.5}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+.hd{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #E1ECF7}
+.hr{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}
+.lg{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1E6FD9,#53A3FF);display:grid;place-items:center;font-size:23px;flex:none}
+.hd b{font-family:Kanit;font-weight:600;font-size:18px;display:block;line-height:1.1}
+.hd small{font-size:14px;color:var(--mut)}
+.sp{flex:1}
+.ib{width:46px;height:46px;border-radius:14px;background:#EEF5FD;font-family:Kanit;font-weight:600;font-size:18px;display:grid;place-items:center;flex:none}
+.pg{height:5px;background:#E6EEF7}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E6FD9,#16975A)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:15px;font-weight:700;background:#EEF5FD;color:#24507F;border-radius:20px;padding:7px 13px;white-space:nowrap}
+.nav a.on{background:var(--bl);color:#fff}
+.nav a.red{background:#FFE5E9;color:var(--rd)}.nav a.red.on{background:var(--rd);color:#fff}
+.wrap{max-width:580px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#1E6FD9,#3C8EF0 60%,#5FB1FF);color:#fff;border-radius:26px;padding:20px 18px;box-shadow:0 10px 26px rgba(30,111,217,.25);position:relative;overflow:hidden}
+.hero::after{content:"🩺";position:absolute;right:-6px;bottom:-14px;font-size:96px;opacity:.18}
+.hero small{font-weight:700;opacity:.9}
+.hero h1{font-family:Kanit;font-weight:700;font-size:1.45em;line-height:1.2;margin-top:4px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{background:#fff;border-radius:20px;padding:14px 12px;box-shadow:0 3px 12px rgba(23,50,77,.07);display:flex;flex-direction:column;gap:2px}
+.tile .e{font-size:34px;line-height:1.1}
+.tile b{font-family:Kanit;font-weight:600;font-size:1em;line-height:1.25;margin-top:4px}
+.tile span{font-size:.78em;color:var(--mut);line-height:1.35}
+.alarm{margin-top:12px;background:var(--rd);color:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(200,16,46,.28)}
+.alarm .t{font-family:Kanit;font-weight:700;font-size:1.05em;line-height:1.3}
+.alarm .s{font-size:.85em;opacity:.95}
+.alarm a{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#fff;color:var(--rd);border-radius:16px;height:56px;font-family:Kanit;font-weight:700;font-size:1.15em;text-decoration:none}
+.sec{margin-top:22px;scroll-margin-top:130px;background:#fff;border-radius:24px;padding:18px 16px;box-shadow:0 4px 16px rgba(23,50,77,.07)}
+.sec h2{display:flex;align-items:center;gap:10px;font-family:Kanit;font-weight:700;font-size:1.15em;line-height:1.25;margin-bottom:12px}
+.sec h2 .n{width:40px;height:40px;border-radius:13px;background:var(--c,#EAF3FF);display:grid;place-items:center;font-size:22px;flex:none}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.l li{display:flex;gap:10px;align-items:flex-start;background:#F5F9FE;border-radius:14px;padding:10px 12px}
+ul.l li::before{content:attr(data-i);flex:none;font-size:1.05em;line-height:1.45}
+ul.l li.no{background:#FFF2F4}
+.box{margin-top:14px;border-radius:18px;padding:14px;background:#FFF6E0;border:2px solid #FFD98A}
+.box h3{font-family:Kanit;font-weight:600;font-size:1em;color:#7A4A00;line-height:1.3;margin-bottom:10px}
+.ban{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ban div{background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:.85em;line-height:1.3;position:relative}
+.ban div .e{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;font-size:30px;position:relative}
+.ban div .e::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border:4px solid var(--rd);border-radius:50%;background:linear-gradient(45deg,transparent 46%,var(--rd) 46%,var(--rd) 54%,transparent 54%);opacity:.85}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.col{border-radius:18px;padding:12px}
+.col h3{font-family:Kanit;font-weight:600;font-size:.95em;margin-bottom:8px}
+.col.ok{background:#E9F8EF}.col.ok h3{color:#0B6B3C}
+.col.ng{background:#FFEDEF}.col.ng h3{color:var(--rd)}
+.col p{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.9em;padding:4px 0}
+.col p span{font-size:1.4em;width:32px;text-align:center}
+.note{margin-top:12px;font-size:.85em;color:#24507F;background:#EAF3FF;border-radius:14px;padding:10px 12px}
+.sym{display:flex;flex-direction:column;gap:8px}
+.sym div{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:center;background:#F2FAF5;border-radius:16px;padding:10px 12px}
+.sym .e{grid-row:span 2;font-size:30px;text-align:center}
+.sym b{line-height:1.3}
+.sym span{font-size:.85em;color:#2E5D45;line-height:1.35}
+.red{display:flex;flex-direction:column;gap:8px}
+.red div{display:grid;grid-template-columns:48px 1fr;gap:2px 10px;align-items:center;background:#FFF0F2;border:2px solid #FFC9D1;border-radius:16px;padding:10px 12px}
+.red .e{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:26px}
+.red b{color:#9E0B24;line-height:1.3}
+.red span{font-size:.85em;color:#5A2A33;line-height:1.35}
+.warn{margin-top:12px;background:#9E0B24;color:#fff;border-radius:18px;padding:14px}
+.warn b{font-family:Kanit;font-size:1.05em}
+.warn p{font-size:.85em;margin-top:4px;opacity:.95}
+.warn a{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:#fff;color:var(--rd);border-radius:14px;height:54px;font-family:Kanit;font-weight:700;font-size:1.1em;text-decoration:none}
+.d14{display:flex;align-items:center;gap:12px;margin-top:12px;background:linear-gradient(135deg,#FFF6E0,#FFE9C2);border-radius:18px;padding:12px 14px}
+.d14 .big{font-family:Kanit;font-weight:700;font-size:2.1em;color:#C27400;line-height:1}
+.d14 .big small{display:block;font-size:.4em;text-align:center}
+.d14 p{font-size:.88em;color:#5C3A00;line-height:1.4}
+.ft{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #E1ECF7;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.ft .in{max-width:580px;margin:0 auto;display:flex;gap:10px}
+.ft a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:58px;border-radius:18px;font-family:Kanit;font-weight:600;font-size:1.02em;text-decoration:none;color:#fff}
+.ft .ask{background:linear-gradient(135deg,#06C755,#2BDC7A)}
+.ft .call{background:var(--rd);flex:.75}
+.top{display:block;margin:22px auto 0;background:#EEF5FD;color:#24507F;border-radius:16px;padding:10px 18px;font-weight:700;font-size:.9em}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hr"><div class="lg">🏠</div><div><b>คำแนะนำหลังส่องกล้อง</b><small>ลำไส้ใหญ่ · เตรียมเป๊ะ ส่องปั๊บ</small></div><div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button></div>
+  <div class="pg"><i id="pg"></i></div>
+  <nav class="nav" id="nav">
+    <a href="#s0">สรุป</a><a href="#s1">😴 พักผ่อน</a><a href="#s2">🍚 อาหาร</a><a href="#s3">💊 ยา</a><a href="#s4">🚶 กิจกรรม</a><a href="#s5">🙂 อาการทั่วไป</a><a href="#s6" class="red">🚨 อาการอันตราย</a><a href="#s7">✂️ ตัดติ่งเนื้อ</a><a href="#s8">📅 นัด</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="s0" style="scroll-margin-top:130px">
+    <div class="hero"><small>เตรียมเป๊ะ ส่องปั๊บ</small><h1>ส่องกล้องเสร็จแล้ว<br>ดูแลตัวเองอย่างไร?</h1></div>
+    <div class="sum">
+      <div class="tile"><span class="e">😴</span><b>พักผ่อน</b><span>พักให้เพียงพอ มีญาติคอยดูแล</span></div>
+      <div class="tile"><span class="e">🥣</span><b>กินอาหารอ่อน</b><span>เริ่มกินเมื่อพยาบาลอนุญาต</span></div>
+      <div class="tile"><span class="e">💧</span><b>ดื่มน้ำ</b><span>ดื่มให้เพียงพอ หากไม่มีข้อห้าม</span></div>
+      <div class="tile"><span class="e">💊</span><b>กินยาตามแพทย์สั่ง</b><span>ไม่หยุดหรือปรับยาเอง</span></div>
+      <div class="tile"><span class="e">🚗</span><b>งดขับรถ 24 ชม.</b><span>กรณีได้ยานอนหลับหรือยาระงับความรู้สึก</span></div>
+      <div class="tile"><span class="e">📅</span><b>มาตามนัด</b><span>ฟังผลการตรวจและติดตามการรักษา</span></div>
+    </div>
+    <div class="alarm"><div class="t">ปวดท้องมาก • ถ่ายเป็นเลือดมาก • มีไข้</div><div class="s">รีบไปโรงพยาบาลทันที ไม่ต้องรอวันนัด</div><a href="tel:1669">🚑 โทร 1669</a></div>
+  </section>
+
+  <section class="sec" id="s1"><h2><span class="n">😴</span>1. การพักผ่อนและการเดินทางกลับบ้าน</h2>
+    <ul class="l">
+      <li data-i="🛏️">พักผ่อนให้เพียงพอในวันส่องกล้อง</li>
+      <li data-i="👨‍👩‍👧">ควรมีญาติหรือผู้ดูแลพากลับบ้าน</li>
+      <li data-i="🧍">ลุกขึ้นนั่งหรือยืนช้า ๆ ป้องกันหน้ามืดและหกล้ม</li>
+      <li data-i="🕐">ถ้าได้ยานอนหลับหรือยาระงับความรู้สึก ควรมีญาติอยู่ดูแลใน 24 ชั่วโมงแรก</li>
+    </ul>
+    <div class="box"><h3>⏰ ภายใน 24 ชั่วโมง หลังได้ยานอนหลับหรือยาระงับความรู้สึก ห้าม…</h3>
+      <div class="ban"><div><span class="e">🛵</span>ขับรถ หรือขี่จักรยานยนต์</div><div><span class="e">🍺</span>ดื่มเครื่องดื่มแอลกอฮอล์</div><div><span class="e">⚙️</span>ใช้เครื่องจักร หรืออุปกรณ์อันตราย</div><div><span class="e">✍️</span>เซ็นเอกสารสำคัญ หรือตัดสินใจเรื่องสำคัญ</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s2"><h2><span class="n" style="--c:#E9F8EF">🍚</span>2. การกินอาหารและเครื่องดื่ม</h2>
+    <ul class="l">
+      <li data-i="💧">เริ่มดื่มน้ำเมื่อรู้สึกตัวดีและพยาบาลอนุญาต</li>
+      <li data-i="🥣">เริ่มกินอาหารอ่อน ย่อยง่าย</li>
+      <li data-i="🥄">กินทีละน้อย ไม่กินจนอิ่มเกินไป</li>
+      <li data-i="🚰">ดื่มน้ำให้เพียงพอ หากไม่มีข้อจำกัดจากโรคประจำตัว</li>
+      <li data-i="🌶️" class="no">วันแรกเลี่ยงอาหารรสจัด อาหารมัน และอาหารที่ทำให้ท้องอืด</li>
+    </ul>
+    <div class="two">
+      <div class="col ok"><h3>✅ แนะนำ</h3><p><span>🍚</span>ข้าวต้ม โจ๊ก</p><p><span>🥚</span>ไข่ตุ๋น</p><p><span>🐟</span>ปลานึ่ง</p><p><span>🍲</span>แกงจืด</p><p><span>💧</span>น้ำเปล่า</p></div>
+      <div class="col ng"><h3>🚫 เลี่ยงวันแรก</h3><p><span>🌶️</span>อาหารรสจัด</p><p><span>🍟</span>ของทอด ของมัน</p><p><span>🥤</span>น้ำอัดลม</p><p><span>🍺</span>แอลกอฮอล์</p></div>
+    </div>
+    <div class="note">✂️ ถ้าตัดติ่งเนื้อหรือได้รับการรักษาเพิ่มเติม ให้กินอาหารตามคำแนะนำเฉพาะของแพทย์</div>
+  </section>
+
+  <section class="sec" id="s3"><h2><span class="n" style="--c:#F1ECFF">💊</span>3. การกินยาประจำตัว</h2>
+    <ul class="l">
+      <li data-i="✅">กินยาประจำตัวตามคำสั่งแพทย์</li>
+      <li data-i="🩸">ผู้ป่วยเบาหวาน ตรวจระดับน้ำตาลตามแผนการรักษา</li>
+      <li data-i="❓">กินยาป้องกันเลือดแข็งตัว เช่น แอสไพริน วาร์ฟาริน ให้ถามแพทย์ว่าจะเริ่มกินอีกครั้งเมื่อใด</li>
+      <li data-i="🚫" class="no">ไม่หยุดยา เพิ่มยา หรือปรับขนาดยาเอง</li>
+      <li data-i="🚫" class="no">ไม่ซื้อยาระบายมากินเองหลังส่องกล้อง</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s4"><h2><span class="n" style="--c:#E6F6FF">🚶</span>4. การทำกิจกรรมประจำวัน</h2>
+    <ul class="l">
+      <li data-i="🚶">เดินเบา ๆ ภายในบ้านได้</li>
+      <li data-i="🏋️" class="no">เลี่ยงการออกกำลังกายหนักในวันแรก</li>
+      <li data-i="📦" class="no">ไม่ยกของหนักหรือทำงานออกแรงมาก ถ้าตัดติ่งเนื้อ ให้ทำตามระยะเวลาที่แพทย์กำหนด</li>
+      <li data-i="🌤️">กลับไปทำกิจกรรมตามปกติเมื่อร่างกายพร้อม</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s5"><h2><span class="n" style="--c:#E9F8EF">🙂</span>5. อาการทั่วไป ดูแลเองได้</h2>
+    <div class="sym">
+      <div><span class="e">🎈</span><b>ท้องอืด แน่นท้องเล็กน้อย</b><span>เดินเบา ๆ ช่วยระบายลม</span></div>
+      <div><span class="e">💨</span><b>ผายลมบ่อย</b><span>ผายลมได้ตามปกติ</span></div>
+      <div><span class="e">😣</span><b>ปวดบิดท้องเล็กน้อย</b><span>นั่งพักหรือนอนพัก</span></div>
+      <div><span class="e">😪</span><b>ง่วงซึมเล็กน้อยจากยา</b><span>พักผ่อน ให้ญาติคอยดูแล</span></div>
+      <div><span class="e">🚽</span><b>ยังไม่ถ่ายอุจจาระ</b><span>อาจเพราะลำไส้เพิ่งได้รับการทำความสะอาด</span></div>
+      <div><span class="e">🩸</span><b>เลือดติดอุจจาระเล็กน้อย หลังตัดติ่งเนื้อ</b><span>สังเกตอาการ และทำตามคำแนะนำของแพทย์</span></div>
+    </div>
+    <div class="note">⏳ ท้องอืดและปวดบิดเล็กน้อยมักค่อย ๆ ดีขึ้นใน 24 ชั่วโมง ถ้าไม่ดีขึ้นหรือรุนแรงขึ้น ให้ติดต่อโรงพยาบาล</div>
+  </section>
+
+  <section class="sec" id="s6" style="border:3px solid #FFC9D1"><h2><span class="n" style="--c:#FFE5E9">🚨</span><span style="color:#9E0B24">6. อาการอันตราย รีบไปโรงพยาบาลทันที</span></h2>
+    <div class="red">
+      <div><span class="e">😫</span><b>ปวดท้องรุนแรง</b><span>ปวดมากขึ้นเรื่อย ๆ หรือไม่หายแม้นอนพัก</span></div>
+      <div><span class="e">🫃</span><b>ท้องบวมแข็งผิดปกติ</b><span>ท้องโตขึ้น กดเจ็บมาก หรือท้องอืดร่วมกับปวดท้องรุนแรง</span></div>
+      <div><span class="e">🩸</span><b>ถ่ายเป็นเลือดผิดปกติ</b><span>เลือดมาก มีลิ่มเลือด เลือดไม่หยุด หรือถ่ายดำเหมือนยางมะตอย</span></div>
+      <div><span class="e">🌡️</span><b>มีไข้หรือหนาวสั่น</b><span>ไข้ตั้งแต่ 38 องศาเซลเซียสขึ้นไป</span></div>
+      <div><span class="e">🤮</span><b>อาเจียนผิดปกติ</b><span>อาเจียนต่อเนื่อง ดื่มน้ำไม่ได้ หรืออาเจียนเป็นเลือด</span></div>
+      <div><span class="e">😵</span><b>หน้ามืด เป็นลม หมดสติ</b><span>อ่อนเพลียมาก ใจสั่น เหงื่อออก ตัวเย็น</span></div>
+      <div><span class="e">🫁</span><b>เจ็บหน้าอก หายใจลำบาก</b><span>หอบเหนื่อย หายใจไม่ออก หรือปลุกไม่ตื่น</span></div>
+    </div>
+    <div class="warn"><b>อย่ารอดูอาการเอง</b><p>อาการเหล่านี้อาจเป็นสัญญาณของภาวะแทรกซ้อน เช่น เลือดออกหรือลำไส้ทะลุ ไม่ต้องรอวันนัด ไม่ต้องรอพยาบาลตอบ LINE</p>
+      <p>📄 นำเอกสารผลการส่องกล้องและรายการยาประจำตัวไปด้วย ถ้าทำได้โดยไม่ทำให้การรักษาล่าช้า</p><a href="tel:1669">🚑 เหตุฉุกเฉิน โทร 1669</a></div>
+  </section>
+
+  <section class="sec" id="s7"><h2><span class="n" style="--c:#FFF3D6">✂️</span>7. ถ้าตัดติ่งเนื้อหรือเก็บชิ้นเนื้อ</h2>
+    <ul class="l">
+      <li data-i="🥣">กินอาหารตามที่แพทย์แนะนำ</li>
+      <li data-i="📦" class="no">เลี่ยงยกของหนักและออกกำลังกายหนัก ตามระยะเวลาที่กำหนด</li>
+      <li data-i="💊">กินยาตามคำสั่งแพทย์</li>
+      <li data-i="👀">สังเกตเลือดออกทางทวารหนัก</li>
+      <li data-i="👀">สังเกตปวดท้อง มีไข้ หรือท้องบวมผิดปกติ</li>
+      <li data-i="📅">มาฟังผลชิ้นเนื้อตามวันนัด</li>
+    </ul>
+    <div class="d14"><div class="big">14<small>วัน</small></div><p><b>ระวังเลือดออกภายหลัง</b> อาจเกิดได้แม้กลับบ้านไปแล้วหลายวัน โดยเฉพาะช่วง 14 วันแรก</p></div>
+  </section>
+
+  <section class="sec" id="s8"><h2><span class="n">📅</span>8. การมาตรวจตามนัด</h2>
+    <ul class="l">
+      <li data-i="🗂️">เก็บใบนัดและเอกสารผลการส่องกล้องไว้ให้เรียบร้อย</li>
+      <li data-i="👩‍⚕️">มาพบแพทย์ตามวันนัด เพื่อฟังผลการตรวจ ผลชิ้นเนื้อ และวางแผนการรักษาหรือตรวจติดตามครั้งต่อไป</li>
+    </ul>
+  </section>
+  <button class="top" id="top">⬆️ กลับไปด้านบน</button>
+</main>
+
+<div class="ft"><div class="in"><a class="ask" href="https://liff.line.me/2013028033-USswbbvv/ask.html">💬 ถามพยาบาล</a><a class="call" href="tel:1669">🚑 1669</a></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+$('zoom').addEventListener('click', () => document.documentElement.classList.toggle('big'));
+$('top').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+const links = [...document.querySelectorAll('#nav a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  $('pg').style.width = Math.min(100, p * 100) + '%';
+  let cur = 0; secs.forEach((s, i) => { if(s.getBoundingClientRect().top < 170) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  const a = links[cur], n = $('nav'); if(a.offsetLeft < n.scrollLeft || a.offsetLeft + a.offsetWidth > n.scrollLeft + n.clientWidth) n.scrollTo({left: a.offsetLeft - 14, behavior: 'smooth'});
+}
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+if(location.hash === '#sos') document.getElementById('s6').scrollIntoView();
+</script>
+</body>
+</html>
