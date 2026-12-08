@@ -14,6 +14,8 @@ EXTRA = """<style>
 .stool img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
 .vid{display:block;position:relative;border-radius:18px;overflow:hidden;margin-top:4px}
 .vid img{width:100%;display:block}
+button.vid{width:100%;padding:0;border:0;cursor:pointer}
+#s10 iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;margin-top:4px;background:#000}
 .vid::after{content:"▶";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(200,16,46,.92);color:#fff;font-size:28px;display:grid;place-items:center}
 .go2{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;height:56px;border-radius:16px;background:var(--bl);color:#fff;font-family:Kanit;font-weight:600;text-decoration:none}
 .lvls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -120,8 +122,9 @@ prep = f"""
   + '<div><span class="e">🤮</span><b>อาเจียนมาก ดื่มยาไม่ได้</b><span>หยุดดื่มยา แล้วติดต่อพยาบาล</span></div>'
   + '<div><span class="e">😵</span><b>หน้ามืด เป็นลม หายใจลำบาก</b><span>ให้ญาติโทร 1669 ทันที</span></div></div>'
   + '<a class="go2" href="symptoms.html">🚦 ดูอาการทั้งหมด</a>', '#FFE5E9', ' style="border:3px solid #FFC9D1"')}
-{sec('s10', '', '🎬', 'วิดีโอการส่องกล้องตรวจลำไส้ใหญ่', '<a class="vid" href="https://www.youtube.com/watch?v=vcZ4exPHDug"><img src="https://i.ytimg.com/vi/vcZ4exPHDug/hqdefault.jpg" alt="วิดีโอ" loading="lazy"></a>'
-  + '<p style="font-size:.85em;color:var(--mut);margin-top:8px">วิดีโอจาก รพ.พระราม 9 ช่วยให้เห็นภาพการส่องกล้อง การเตรียมตัวให้ทำตามคำแนะนำของพยาบาลเป็นหลัก</p>', '#FFE5E9')}
+{sec('s10', '', '🎬', 'วิดีโอการส่องกล้องตรวจลำไส้ใหญ่', '<button class="vid" id="vid" type="button" aria-label="เล่นวิดีโอ"><img src="https://i.ytimg.com/vi/vcZ4exPHDug/hqdefault.jpg" alt="วิดีโอ" loading="lazy"></button>'
+  + '<script>document.getElementById("vid").addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/vcZ4exPHDug?autoplay=1&rel=0&playsinline=1&modestbranding=1";f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";f.allowFullscreen=true;f.title="วิดีโอการส่องกล้อง";this.replaceWith(f);});</script>'
+  + '<p style="font-size:.85em;color:var(--mut);margin-top:8px">วิดีโอจาก รพ.พระราม 9 ช่วยให้เห็นภาพการส่องกล้อง การเตรียมตัวให้ทำตามคำแนะนำของพยาบาลเป็นหลัก · แตะภาพเพื่อเล่นในหน้านี้</p>', '#FFE5E9')}
 """
 open('/home/claude/triampep-form/prep.html', 'w').write(page('คำแนะนำก่อนส่องกล้อง', '📋', 'เตรียมลำไส้ · เตรียมเป๊ะ ส่องปั๊บ', prep_nav, prep))
 
