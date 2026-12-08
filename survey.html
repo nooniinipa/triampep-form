@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แบบประเมินความพึงพอใจ | เตรียมเป๊ะ ส่องปั๊บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324D;--mut:#5B7590;--pu:#7A4FE0;--gr:#16975A;--fs:19px}
+html.big{--fs:23px}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Sarabun,sans-serif;font-size:var(--fs);color:var(--ink);background:linear-gradient(180deg,#F1ECFF,#F8F6FF 35%,#fff);min-height:100vh;padding-bottom:120px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+.hd{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #E7E0FA;padding:10px 14px}
+.hr{display:flex;align-items:center;gap:10px}
+.lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7A4FE0,#A685FF);display:grid;place-items:center;font-size:22px}
+.hd b{font-family:Kanit;font-weight:600;font-size:18px;display:block;line-height:1.1}
+.hd small{font-size:14px;color:var(--mut)}
+.sp{flex:1}
+.ib{width:46px;height:46px;border-radius:14px;background:#F1ECFF;font-family:Kanit;font-weight:600;font-size:18px;display:grid;place-items:center}
+.bar{height:10px;border-radius:6px;background:#EEE8FB;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7A4FE0,#16975A);border-radius:6px;transition:width .35s}
+.pc{font-size:14px;color:var(--mut);margin-top:4px;text-align:right}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+.intro{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 18px rgba(122,79,224,.10)}
+.intro h1{font-family:Kanit;font-weight:700;font-size:1.3em;line-height:1.25}
+.intro p{color:var(--mut);font-size:.88em;margin-top:6px}
+.sec{margin-top:18px}
+.sec h2{font-family:Kanit;font-weight:600;font-size:1.05em;color:var(--pu);display:flex;align-items:center;gap:8px;margin:0 4px 8px}
+.sec h2 span{background:var(--pu);color:#fff;border-radius:10px;min-width:30px;height:30px;display:grid;place-items:center;font-size:.85em}
+.card{background:#fff;border-radius:20px;padding:14px;margin-top:10px;border:2px solid transparent;box-shadow:0 3px 12px rgba(23,50,77,.06);transition:border-color .2s}
+.card.done{border-color:#BFE8D0}
+.card.err{border-color:#E2602C;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qt{font-weight:700;line-height:1.4;display:flex;gap:8px}
+.qt .n{color:var(--pu);flex:none}
+.qt .ck{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #C9D3DE;display:grid;place-items:center;font-size:16px;color:#fff;transition:.2s}
+.card.done .qt .ck{background:var(--gr);border-color:var(--gr)}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.sc button{height:62px;border-radius:16px;background:#F4F1FC;border:2px solid #E4DCF8;font-family:Kanit;font-weight:700;font-size:1.25em;color:#6A5A8C;position:relative;transition:transform .12s,background .2s}
+.sc button:active{transform:scale(.93)}
+.sc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.sc button[aria-pressed=true]::after{content:"✓";position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--c);font-size:15px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.lb{display:flex;justify-content:space-between;font-size:.72em;color:var(--mut);margin-top:6px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.who button{border-radius:18px;padding:14px 8px;background:#F4F1FC;border:2px solid #E4DCF8;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.who button .e{font-size:34px}
+.who button[aria-pressed=true]{background:#EAF8F0;border-color:var(--gr);color:#0B6B3C}
+.who button[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:15px}
+.age{display:flex;align-items:center;gap:10px;margin-top:12px}
+.age input{width:120px;height:58px;border-radius:16px;border:2px solid #E4DCF8;text-align:center;font-family:Kanit;font-weight:700;font-size:1.3em;outline:0;background:#fff}
+.age input:focus{border-color:var(--pu)}
+textarea{width:100%;min-height:110px;margin-top:10px;border-radius:16px;border:2px solid #E4DCF8;padding:12px;line-height:1.5;outline:0;resize:vertical}
+textarea:focus{border-color:var(--pu)}
+.ft{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #E7E0FA;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.ft .in{max-width:560px;margin:0 auto}
+.go{width:100%;height:62px;border-radius:20px;background:linear-gradient(135deg,#7A4FE0,#9A75F0);color:#fff;font-family:Kanit;font-weight:600;font-size:1.1em;box-shadow:0 8px 18px rgba(122,79,224,.3)}
+.go.ready{background:linear-gradient(135deg,#16975A,#2BBF73);box-shadow:0 8px 18px rgba(22,151,90,.3)}
+.go:disabled{opacity:.6}
+.e{color:#C8102E;font-size:.85em;text-align:center;margin-top:6px;min-height:1em}
+.ok{display:none;text-align:center;padding:40px 18px}
+.ok.on{display:block}
+.ok .big{font-size:76px;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ok h1{font-family:Kanit;font-weight:700;font-size:1.4em;margin-top:8px}
+.ok p{color:var(--mut);margin-top:8px}
+.ok .cl{margin-top:22px;height:56px;border-radius:18px;background:#06C755;color:#fff;font-family:Kanit;font-weight:600;padding:0 26px}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hr">
+  <div class="lg">📝</div><div><b>แบบประเมินความพึงพอใจ</b><small>LINE OA เตรียมเป๊ะ ส่องปั๊บ</small></div>
+  <div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button>
+</div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0/12</div></header>
+
+<main class="wrap" id="main">
+  <section class="intro">
+    <h1>ช่วยประเมินการใช้งาน LINE OA สักนิดนะคะ 💜</h1>
+    <p>มี 10 ข้อ ใช้เวลาประมาณ 2 นาที · แตะตัวเลข 1–5 (1 = น้อยที่สุด, 5 = มากที่สุด) · ส่งได้ครั้งเดียว</p>
+  </section>
+
+  <section class="sec"><h2><span>👤</span>ข้อมูลผู้ตอบ</h2>
+    <div class="card" id="c-who"><div class="qt"><span>ผู้ตอบแบบประเมิน</span><span class="ck">✓</span></div>
+      <div class="who" id="who">
+        <button type="button" data-v="ผู้ป่วย" aria-pressed="false"><span class="e">🧑‍🦳</span>ผู้ป่วย</button>
+        <button type="button" data-v="ญาติหรือผู้ดูแล" aria-pressed="false"><span class="e">🤝</span>ญาติหรือผู้ดูแล</button>
+      </div></div>
+    <div class="card" id="c-age"><div class="qt"><span>อายุ (ปี) <small style="font-weight:400;color:var(--mut)">ของผู้ตอบ</small></span><span class="ck">✓</span></div>
+      <div class="age"><input id="age" type="number" inputmode="numeric" min="10" max="110" placeholder="เช่น 65" aria-label="อายุ (ปี)"><span>ปี</span></div></div>
+  </section>
+  <div id="qs"></div>
+  <section class="sec"><h2><span>💬</span>ข้อเสนอแนะ (ถ้ามี)</h2>
+    <div class="card"><textarea id="cmt" maxlength="500" placeholder="อยากให้ปรับปรุงอะไร พิมพ์ได้เลยค่ะ (ไม่บังคับ)"></textarea></div>
+  </section>
+</main>
+
+<div class="ok" id="ok"><div class="big">💚</div><h1>ขอบคุณมากค่ะ</h1><p id="okt">ส่งแบบประเมินเรียบร้อยแล้ว<br>ขอให้หายเป็นปกติเร็ว ๆ นะคะ</p><button class="cl" id="cl">กลับไปที่แชท</button></div>
+
+<div class="ft" id="ft"><div class="in"><button class="go" id="go">📨 ส่งแบบประเมิน</button><div class="e" id="e"></div></div></div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+const LIFF_ID = '2013028033-USswbbvv';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
+const SECS = [
+  ['ด้านเนื้อหาและข้อมูล', ['คำแนะนำการเตรียมตัวอ่านแล้วเข้าใจง่าย', 'ข้อมูลและคำแนะนำตรงกับสิ่งที่ท่านต้องการทราบ']],
+  ['ด้านรูปแบบและการใช้งาน', ['ตัวหนังสือและภาพประกอบอ่านง่าย มองเห็นชัดเจน', 'เมนูต่าง ๆ ใช้งานง่าย หาข้อมูลได้สะดวก']],
+  ['ด้านการแจ้งเตือนและติดตาม', ['การแจ้งเตือนช่วยให้ท่านไม่ลืมเตรียมตัว', 'สามารถสอบถามหรือขอคำแนะนำได้สะดวก']],
+  ['ด้านประโยชน์ที่ได้รับ', ['ช่วยให้ท่านเตรียมตัวก่อนส่องกล้องได้ถูกต้อง', 'ช่วยให้ท่านมั่นใจและคลายความกังวลก่อนส่องกล้อง']],
+  ['ด้านความพึงพอใจโดยรวม', ['ท่านพึงพอใจต่อการใช้งาน LINE OA นี้โดยรวม', 'ท่านยินดีแนะนำ LINE OA นี้ให้แก่ผู้ป่วยรายอื่น']]
+];
+const COL = ['', '#C8102E', '#E2602C', '#E0A100', '#4CAF50', '#16975A'];
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_survey_v1';
+const S = { who: '', age: '', a: Array(10).fill(0) };
+let token = '', n = 0;
+
+function el(t, c, x){ const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
+function beep(){ try{ const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .07); }catch(e){} }
+SECS.forEach((s, si) => {
+  const sec = el('section', 'sec'), h = el('h2'); h.append(el('span', null, String(si + 1)), s[0]); sec.append(h);
+  s[1].forEach(q => {
+    const i = n++, c = el('div', 'card'); c.id = 'c' + i;
+    const qt = el('div', 'qt'); qt.append(el('span', 'n', (i + 1) + '.'), el('span', null, q), el('span', 'ck', '✓')); c.append(qt);
+    const sc = el('div', 'sc');
+    for(let v = 1; v <= 5; v++){ const b = el('button', null, String(v)); b.type = 'button'; b.style.setProperty('--c', COL[v]); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' คะแนน ' + v);
+      b.addEventListener('click', () => { S.a[i] = v; sc.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err'); beep(); if(navigator.vibrate) navigator.vibrate(15); prog();
+        const nx = $('c' + (i + 1)); if(nx && !S.a[i + 1]) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); });
+      sc.append(b); }
+    const lb = el('div', 'lb'); lb.append(el('span', null, 'น้อยที่สุด'), el('span', null, 'มากที่สุด'));
+    c.append(sc, lb); sec.append(c);
+  });
+  $('qs').append(sec);
+});
+document.querySelectorAll('#who button').forEach(b => b.addEventListener('click', () => {
+  S.who = b.dataset.v; document.querySelectorAll('#who button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('c-who').classList.add('done'); $('c-who').classList.remove('err'); beep(); prog(); }));
+$('age').addEventListener('input', () => { const v = Number($('age').value); S.age = v >= 10 && v <= 110 ? v : ''; $('c-age').classList.toggle('done', !!S.age); if(S.age) $('c-age').classList.remove('err'); prog(); });
+function prog(){
+  const d = (S.who ? 1 : 0) + (S.age ? 1 : 0) + S.a.filter(Boolean).length;
+  $('pb').style.width = (d / 12 * 100) + '%'; $('pt').textContent = 'ตอบแล้ว ' + d + '/12';
+  $('go').classList.toggle('ready', d === 12); $('go').textContent = d === 12 ? '📨 ส่งแบบประเมิน' : '📨 ส่งแบบประเมิน (เหลือ ' + (12 - d) + ' ข้อ)';
+}
+prog();
+$('zoom').addEventListener('click', () => document.documentElement.classList.toggle('big'));
+$('cl').addEventListener('click', () => { try{ liff.closeWindow(); }catch(e){} });
+
+function done(msg){ $('main').hidden = true; $('ft').hidden = true; if(msg) $('okt').textContent = msg; $('ok').classList.add('on'); window.scrollTo(0, 0); }
+try{ if(localStorage.getItem(KEY + (P.get('k') || ''))) done('ท่านส่งแบบประเมินนี้ไปแล้ว ขอบคุณค่ะ 💜'); }catch(e){}
+
+$('go').addEventListener('click', async () => {
+  $('e').textContent = '';
+  const miss = [];
+  if(!S.who) miss.push('c-who'); if(!S.age) miss.push('c-age');
+  S.a.forEach((v, i) => { if(!v) miss.push('c' + i); });
+  if(miss.length){ miss.forEach(id => $(id).classList.add('err')); $(miss[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); $('e').textContent = 'ยังตอบไม่ครบ เหลือ ' + miss.length + ' ข้อ (กรอบสีส้ม)'; return; }
+  if(!token){ $('e').textContent = 'กรุณาเปิดหน้านี้จากแชท LINE เตรียมเป๊ะ ส่องปั๊บ'; return; }
+  const b = $('go'); b.disabled = true; b.textContent = 'กำลังส่ง…';
+  const body = JSON.stringify({ action: 'survey', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', who: S.who, age: S.age, a: S.a, cmt: $('cmt').value.trim() });
+  let res = null;
+  try{ const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = await r.json(); }
+  catch(e){ try{ await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = { ok: true }; }catch(e2){} }
+  if(!res){ b.disabled = false; prog(); $('e').textContent = 'ส่งไม่สำเร็จ ตรวจสัญญาณอินเทอร์เน็ต แล้วลองใหม่'; return; }
+  if(!res.ok && res.error !== 'done'){ b.disabled = false; prog(); $('e').textContent = 'ส่งไม่สำเร็จ (' + res.error + ') ลองใหม่อีกครั้ง'; return; }
+  try{ localStorage.setItem(KEY + (P.get('k') || ''), '1'); }catch(e){}
+  if(res.error === 'done'){ done('ท่านส่งแบบประเมินนี้ไปแล้ว ขอบคุณค่ะ 💜'); return; }
+  try{ if(liff.isInClient()) await liff.sendMessages([{ type: 'text', text: '✅ ส่งแบบประเมินความพึงพอใจแล้ว' }]); }catch(e){}
+  done();
+});
+
+(async () => {
+  try{
+    await liff.init({ liffId: LIFF_ID });
+    if(!liff.isLoggedIn()){ liff.login({ redirectUri: location.href }); return; }
+    token = liff.getAccessToken() || '';
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
