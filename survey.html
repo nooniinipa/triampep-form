@@ -69,18 +69,30 @@ textarea:focus{border-color:var(--pu)}
 .ok h1{font-family:Kanit;font-weight:700;font-size:1.4em;margin-top:8px}
 .ok p{color:var(--mut);margin-top:8px}
 .ok .cl{margin-top:22px;height:56px;border-radius:18px;background:#06C755;color:#fff;font-family:Kanit;font-weight:600;padding:0 26px}
+.defn{margin-top:10px;background:#EAF3FF;color:#0B3E78;border-radius:14px;padding:10px 12px;font-size:.85em;line-height:1.45}
+.legend{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.78em;color:#33475B}
+.legend b{grid-column:1/-1;font-size:1.05em;color:var(--ink)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{font-style:normal;flex:none;width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;font-family:Kanit;font-weight:700;display:grid;place-items:center;font-size:.85em}
+.sc7{grid-template-columns:repeat(7,1fr);gap:5px}
+.sc7 button{height:54px;font-size:1.05em;border-radius:12px}
+.na{margin-top:8px;height:38px;padding:0 14px;border-radius:12px;background:#F4F6F8;border:2px solid #DDE3EA;color:#5B7590;font-weight:700;font-size:.8em;position:relative}
+.na[aria-pressed=true]{background:#6A7D93;border-color:#6A7D93;color:#fff}
+.sc button[aria-pressed=true]::after{top:-7px;right:-5px;width:20px;height:20px;font-size:12px}
 </style>
 </head>
 <body>
 <header class="hd"><div class="hr">
   <div class="lg">📝</div><div><b>แบบประเมินความพึงพอใจ</b><small>LINE OA เตรียมเป๊ะ ส่องปั๊บ</small></div>
   <div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button>
-</div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0/12</div></header>
+</div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0/23</div></header>
 
 <main class="wrap" id="main">
   <section class="intro">
-    <h1>ช่วยประเมินการใช้งาน LINE OA สักนิดนะคะ 💜</h1>
-    <p>มี 10 ข้อ ใช้เวลาประมาณ 2 นาที · แตะตัวเลข 1–5 (1 = น้อยที่สุด, 5 = มากที่สุด) · ส่งได้ครั้งเดียว</p>
+    <h1>แบบสอบถามคุณภาพการใช้งาน LINE OA 💜</h1>
+    <p>21 ข้อ ใช้เวลาประมาณ 5 นาที · ส่งได้ครั้งเดียว</p>
+    <div class="defn">📱 คำว่า <b>"ระบบการแพทย์ทางไกล"</b> ในแบบสอบถามนี้ หมายถึง <b>LINE OA เตรียมเป๊ะ ส่องปั๊บ</b> (ข้อความเตือน คำแนะนำ และการถามพยาบาลทางไลน์)</div>
+    <div class="legend"><b>ระดับความเห็น</b><span><i style="--c:#C8102E">1</i>ไม่เห็นด้วยอย่างยิ่ง</span><span><i style="--c:#D9472B">2</i>ไม่เห็นด้วย</span><span><i style="--c:#E07B28">3</i>ไม่ค่อยเห็นด้วย</span><span><i style="--c:#9AA8B8">4</i>เฉย ๆ</span><span><i style="--c:#7BBF4A">5</i>ค่อนข้างเห็นด้วย</span><span><i style="--c:#3FA85A">6</i>เห็นด้วย</span><span><i style="--c:#16975A">7</i>เห็นด้วยอย่างยิ่ง</span><span><i style="--c:#6A7D93;font-size:.7em">–</i>ไม่ตอบ (ข้อนั้นไม่เกี่ยวกับท่าน)</span></div>
   </section>
 
   <section class="sec"><h2><span>👤</span>ข้อมูลผู้ตอบ</h2>
@@ -106,42 +118,56 @@ textarea:focus{border-color:var(--pu)}
 <script>
 const LIFF_ID = '2013028033-USswbbvv';
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
-const SECS = [
-  ['ด้านเนื้อหาและข้อมูล', ['คำแนะนำการเตรียมตัวอ่านแล้วเข้าใจง่าย', 'ข้อมูลและคำแนะนำตรงกับสิ่งที่ท่านต้องการทราบ']],
-  ['ด้านรูปแบบและการใช้งาน', ['ตัวหนังสือและภาพประกอบอ่านง่าย มองเห็นชัดเจน', 'เมนูต่าง ๆ ใช้งานง่าย หาข้อมูลได้สะดวก']],
-  ['ด้านการแจ้งเตือนและติดตาม', ['การแจ้งเตือนช่วยให้ท่านไม่ลืมเตรียมตัว', 'สามารถสอบถามหรือขอคำแนะนำได้สะดวก']],
-  ['ด้านประโยชน์ที่ได้รับ', ['ช่วยให้ท่านเตรียมตัวก่อนส่องกล้องได้ถูกต้อง', 'ช่วยให้ท่านมั่นใจและคลายความกังวลก่อนส่องกล้อง']],
-  ['ด้านความพึงพอใจโดยรวม', ['ท่านพึงพอใจต่อการใช้งาน LINE OA นี้โดยรวม', 'ท่านยินดีแนะนำ LINE OA นี้ให้แก่ผู้ป่วยรายอื่น']]
-];
-const COL = ['', '#C8102E', '#E2602C', '#E0A100', '#4CAF50', '#16975A'];
-const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_survey_v1';
-const S = { who: '', age: '', a: Array(10).fill(0) };
+// T-TUQ ฉบับภาษาไทย (Hirunwiwatkul et al., 2023; CC BY 4.0) — คงถ้อยคำตามต้นฉบับ
+const TQ = ['ระบบการแพทย์ทางไกลช่วยเพิ่มโอกาสของฉันในเข้าถึงการตรวจติดตาม',
+'ระบบการแพทย์ทางไกลช่วยฉันประหยัดเวลาในการเดินทางมาตรวจติดตาม',
+'ระบบการแพทย์ทางไกลสามารถตอบสนองความต้องการของฉันในการดูแลสุขภาพ',
+'การใช้งานระบบการแพทย์ทางไกลไม่ซับซ้อน',
+'เป็นเรื่องง่ายในการเรียนรู้วิธีการใช้งานระบบการแพทย์ทางไกล',
+'ฉันเชื่อว่าฉันสามารถใช้ระบบการแพทย์ทางไกลได้อย่างมีประสิทธิภาพและรวดเร็ว',
+'วิธีการที่ฉันใช้งานตอบโต้กับระบบการแพทย์ทางไกลเป็นที่น่าพอใจ',
+'ฉันชอบใช้งานระบบการแพทย์ทางไกล',
+'ระบบการแพทย์ทางไกลไม่ซับซ้อนและเข้าใจได้ง่าย',
+'ระบบการแพทย์ทางไกลสามารถปฏิบัติการได้ตามความต้องการของฉันได้ทุกอย่าง',
+'ฉันสามารถพูดคุย สอบถามข้อสงสัยและปัญหาต่างๆกับแพทย์ผ่านทางระบบการแพทย์ทางไกลได้อย่างสะดวกใจ',
+'ฉันสามารถได้ยินเสียงแพทย์อย่างชัดเจนตลอดการตรวจติดตามผ่านทางระบบการแพทย์ทางไกล',
+'ฉันรู้สึกว่าฉันสามารถแสดงออกผ่านทางระบบการแพทย์ทางไกลได้อย่างมีประสิทธิภาพ',
+'ฉันสามารถมองเห็นแพทย์ได้ชัดเจนตลอดการตรวจติดตามผ่านทางระบบการแพทย์ทางไกลเช่นเดียวกับการมาตรวจติดตามที่โรงพยาบาล',
+'ฉันคิดว่าการตรวจติดตามผ่านทางระบบการแพทย์ทางไกล เหมือนกับการมาตรวจติดตามที่โรงพยาบาล',
+'เมื่อฉันเกิดปัญหาระหว่างการใช้งานระบบการแพทย์ทางไกล ฉันสามารถแก้ไขได้โดยง่ายและรวดเร็ว',
+'เมื่อเกิดปัญหา ระบบการแพทย์ทางไกลมีข้อความช่วยเหลือที่ชัดเจนในการแก้ไขปัญหาที่เกิดขึ้นให้กลับมาใช้ได้ตามปกติ',
+'ฉันรู้สึกสบายใจที่จะสื่อสารกับแพทย์ผ่านทางระบบการแพทย์ทางไกล',
+'การรับบริการทางการแพทย์ผ่านทางระบบการแพทย์ทางไกลเป็นช่องทางที่ยอมรับได้ในการรับบริการทางการแพทย์',
+'ในการตรวจติดตามครั้งต่อไป ฉันจะยังคงตรวจติดตามผ่านทางระบบการแพทย์ทางไกล',
+'โดยรวมฉันรู้สึกพึงพอใจกับระบบการแพทย์ทางไกล'];
+const COL = ['', '#C8102E', '#D9472B', '#E07B28', '#9AA8B8', '#7BBF4A', '#3FA85A', '#16975A'];
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_tuq_v1';
+const S = { who: '', age: '', a: Array(21).fill(0) };   // 0 = ยังไม่ตอบ, -1 = ไม่ตอบ (N/A), 1–7
 let token = '', n = 0;
 
 function el(t, c, x){ const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
 function beep(){ try{ const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .07); }catch(e){} }
-SECS.forEach((s, si) => {
-  const sec = el('section', 'sec'), h = el('h2'); h.append(el('span', null, String(si + 1)), s[0]); sec.append(h);
-  s[1].forEach(q => {
+{ const sec = el('section', 'sec'), h = el('h2'); h.append(el('span', null, '📝'), 'แบบสอบถามคุณภาพในการใช้งาน (21 ข้อ)'); sec.append(h);
+  TQ.forEach(q => {
     const i = n++, c = el('div', 'card'); c.id = 'c' + i;
     const qt = el('div', 'qt'); qt.append(el('span', 'n', (i + 1) + '.'), el('span', null, q), el('span', 'ck', '✓')); c.append(qt);
-    const sc = el('div', 'sc');
-    for(let v = 1; v <= 5; v++){ const b = el('button', null, String(v)); b.type = 'button'; b.style.setProperty('--c', COL[v]); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' คะแนน ' + v);
-      b.addEventListener('click', () => { S.a[i] = v; sc.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err'); beep(); if(navigator.vibrate) navigator.vibrate(15); prog();
-        const nx = $('c' + (i + 1)); if(nx && !S.a[i + 1]) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); });
-      sc.append(b); }
-    const lb = el('div', 'lb'); lb.append(el('span', null, 'น้อยที่สุด'), el('span', null, 'มากที่สุด'));
-    c.append(sc, lb); sec.append(c);
+    const sc = el('div', 'sc sc7'), all = [];
+    const pick = (v, b) => { S.a[i] = v; all.forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err'); beep(); if(navigator.vibrate) navigator.vibrate(15); prog();
+      const nx = $('c' + (i + 1)); if(nx && !S.a[i + 1]) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); };
+    for(let v = 1; v <= 7; v++){ const b = el('button', null, String(v)); b.type = 'button'; b.style.setProperty('--c', COL[v]); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' ระดับ ' + v);
+      b.addEventListener('click', () => pick(v, b)); sc.append(b); all.push(b); }
+    const lb = el('div', 'lb'); lb.append(el('span', null, '← ไม่เห็นด้วย'), el('span', null, 'เห็นด้วย →'));
+    const na = el('button', 'na', 'ไม่ตอบ'); na.type = 'button'; na.setAttribute('aria-pressed', 'false'); na.style.setProperty('--c', '#6A7D93'); na.addEventListener('click', () => pick(-1, na)); all.push(na);
+    c.append(sc, lb, na); sec.append(c);
   });
-  $('qs').append(sec);
-});
+  $('qs').append(sec); }
 document.querySelectorAll('#who button').forEach(b => b.addEventListener('click', () => {
   S.who = b.dataset.v; document.querySelectorAll('#who button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('c-who').classList.add('done'); $('c-who').classList.remove('err'); beep(); prog(); }));
 $('age').addEventListener('input', () => { const v = Number($('age').value); S.age = v >= 10 && v <= 110 ? v : ''; $('c-age').classList.toggle('done', !!S.age); if(S.age) $('c-age').classList.remove('err'); prog(); });
 function prog(){
   const d = (S.who ? 1 : 0) + (S.age ? 1 : 0) + S.a.filter(Boolean).length;
-  $('pb').style.width = (d / 12 * 100) + '%'; $('pt').textContent = 'ตอบแล้ว ' + d + '/12';
-  $('go').classList.toggle('ready', d === 12); $('go').textContent = d === 12 ? '📨 ส่งแบบประเมิน' : '📨 ส่งแบบประเมิน (เหลือ ' + (12 - d) + ' ข้อ)';
+  $('pb').style.width = (d / 23 * 100) + '%'; $('pt').textContent = 'ตอบแล้ว ' + d + '/23';
+  $('go').classList.toggle('ready', d === 23); $('go').textContent = d === 23 ? '📨 ส่งแบบประเมิน' : '📨 ส่งแบบประเมิน (เหลือ ' + (23 - d) + ' ข้อ)';
 }
 prog();
 $('zoom').addEventListener('click', () => document.documentElement.classList.toggle('big'));
@@ -158,7 +184,7 @@ $('go').addEventListener('click', async () => {
   if(miss.length){ miss.forEach(id => $(id).classList.add('err')); $(miss[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); $('e').textContent = 'ยังตอบไม่ครบ เหลือ ' + miss.length + ' ข้อ (กรอบสีส้ม)'; return; }
   if(!token){ $('e').textContent = 'กรุณาเปิดหน้านี้จากแชท LINE เตรียมเป๊ะ ส่องปั๊บ'; return; }
   const b = $('go'); b.disabled = true; b.textContent = 'กำลังส่ง…';
-  const body = JSON.stringify({ action: 'survey', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', who: S.who, age: S.age, a: S.a, cmt: $('cmt').value.trim() });
+  const body = JSON.stringify({ action: 'survey', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', who: S.who, age: S.age, a: S.a.map(v => v < 0 ? 0 : v), form: 'TTUQ', cmt: $('cmt').value.trim() });
   let res = null;
   try{ const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = await r.json(); }
   catch(e){ try{ await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = { ok: true }; }catch(e2){} }
