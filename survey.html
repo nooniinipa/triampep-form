@@ -41,7 +41,7 @@ button{border:0;background:none;cursor:pointer}
 .qt .ck{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #C9D3DE;display:grid;place-items:center;font-size:16px;color:#fff;transition:.2s}
 .card.done .qt .ck{background:var(--gr);border-color:var(--gr)}
 .sc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
-.sc button{height:62px;border-radius:16px;background:#F4F1FC;border:2px solid #E4DCF8;font-family:Kanit;font-weight:700;font-size:1.25em;color:#6A5A8C;position:relative;transition:transform .12s,background .2s}
+.sc button{height:58px;border-radius:16px;background:#F4F1FC;border:2px solid #E4DCF8;font-family:Kanit;font-weight:700;font-size:1.25em;color:#6A5A8C;position:relative;transition:transform .12s,background .2s}
 .sc button:active{transform:scale(.93)}
 .sc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
 .sc button[aria-pressed=true]::after{content:"✓";position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--c);font-size:15px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
@@ -79,34 +79,57 @@ textarea:focus{border-color:var(--pu)}
 .na{margin-top:8px;height:38px;padding:0 14px;border-radius:12px;background:#F4F6F8;border:2px solid #DDE3EA;color:#5B7590;font-weight:700;font-size:.8em;position:relative}
 .na[aria-pressed=true]{background:#6A7D93;border-color:#6A7D93;color:#fff}
 .sc button[aria-pressed=true]::after{top:-7px;right:-5px;width:20px;height:20px;font-size:12px}
+.who.c3{grid-template-columns:repeat(3,1fr)}
+.who.c3 button .e{font-size:28px}
+.who button{font-size:.92em}
+.part{margin:22px 4px 0;font-family:Kanit;font-weight:700;font-size:1.08em;color:#fff;background:linear-gradient(135deg,#7A4FE0,#9A75F0);border-radius:14px;padding:8px 14px}
+.lb5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-size:.62em;color:var(--mut);text-align:center;margin-top:4px;line-height:1.2}
 </style>
 </head>
 <body>
 <header class="hd"><div class="hr">
-  <div class="lg">📝</div><div><b>แบบประเมินความพึงพอใจ</b><small>LINE OA เตรียมเป๊ะ ส่องปั๊บ</small></div>
+  <div class="lg">📝</div><div><b>แบบประเมินความพึงพอใจ</b><small>ต่อนวัตกรรมทางการพยาบาล</small></div>
   <div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button>
-</div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0/23</div></header>
+</div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0/14</div></header>
 
 <main class="wrap" id="main">
   <section class="intro">
-    <h1>แบบสอบถามคุณภาพการใช้งาน LINE OA 💜</h1>
-    <p>21 ข้อ ใช้เวลาประมาณ 5 นาที · ส่งได้ครั้งเดียว</p>
-    <div class="defn">📱 คำว่า <b>"ระบบการแพทย์ทางไกล"</b> ในแบบสอบถามนี้ หมายถึง <b>LINE OA เตรียมเป๊ะ ส่องปั๊บ</b> (ข้อความเตือน คำแนะนำ และการถามพยาบาลทางไลน์)</div>
-    <div class="legend"><b>ระดับความเห็น</b><span><i style="--c:#C8102E">1</i>ไม่เห็นด้วยอย่างยิ่ง</span><span><i style="--c:#D9472B">2</i>ไม่เห็นด้วย</span><span><i style="--c:#E07B28">3</i>ไม่ค่อยเห็นด้วย</span><span><i style="--c:#9AA8B8">4</i>เฉย ๆ</span><span><i style="--c:#7BBF4A">5</i>ค่อนข้างเห็นด้วย</span><span><i style="--c:#3FA85A">6</i>เห็นด้วย</span><span><i style="--c:#16975A">7</i>เห็นด้วยอย่างยิ่ง</span><span><i style="--c:#6A7D93;font-size:.7em">–</i>ไม่ตอบ (ข้อนั้นไม่เกี่ยวกับท่าน)</span></div>
+    <h1>แบบประเมินความพึงพอใจต่อนวัตกรรมทางการพยาบาล 💜</h1>
+    <p>นวัตกรรม: LINE OA เตรียมเป๊ะ ส่องปั๊บ · 3 ส่วน ใช้เวลาประมาณ 3 นาที · ส่งได้ครั้งเดียว</p>
+    <div class="legend"><b>ระดับความพึงพอใจ (ส่วนที่ 2)</b><span><i style="--c:#16975A">5</i>มากที่สุด</span><span><i style="--c:#7BBF4A">4</i>มาก</span><span><i style="--c:#E0A100">3</i>ปานกลาง</span><span><i style="--c:#E07B28">2</i>น้อย</span><span><i style="--c:#C8102E">1</i>น้อยที่สุด</span></div>
   </section>
 
-  <section class="sec"><h2><span>👤</span>ข้อมูลผู้ตอบ</h2>
-    <div class="card" id="c-who"><div class="qt"><span>ผู้ตอบแบบประเมิน</span><span class="ck">✓</span></div>
-      <div class="who" id="who">
-        <button type="button" data-v="ผู้ป่วย" aria-pressed="false"><span class="e">🧑‍🦳</span>ผู้ป่วย</button>
-        <button type="button" data-v="ญาติหรือผู้ดูแล" aria-pressed="false"><span class="e">🤝</span>ญาติหรือผู้ดูแล</button>
+  <div class="part">ส่วนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบประเมิน</div>
+  <section class="sec">
+    <div class="card" id="c-sex"><div class="qt"><span>1. เพศ</span><span class="ck">✓</span></div>
+      <div class="who c3" data-k="sex">
+        <button type="button" data-v="ชาย" aria-pressed="false"><span class="e">👨</span>ชาย</button>
+        <button type="button" data-v="หญิง" aria-pressed="false"><span class="e">👩</span>หญิง</button>
+        <button type="button" data-v="ไม่ประสงค์ระบุ" aria-pressed="false"><span class="e">🙂</span>ไม่ระบุ</button>
       </div></div>
-    <div class="card" id="c-age"><div class="qt"><span>อายุ (ปี) <small style="font-weight:400;color:var(--mut)">ของผู้ตอบ</small></span><span class="ck">✓</span></div>
+    <div class="card" id="c-age"><div class="qt"><span>2. อายุ (ปี)</span><span class="ck">✓</span></div>
       <div class="age"><input id="age" type="number" inputmode="numeric" min="10" max="110" placeholder="เช่น 65" aria-label="อายุ (ปี)"><span>ปี</span></div></div>
+    <div class="card" id="c-st"><div class="qt"><span>3. สถานภาพ</span><span class="ck">✓</span></div>
+      <div class="who" data-k="st">
+        <button type="button" data-v="ผู้ป่วย" aria-pressed="false"><span class="e">🧑‍🦳</span>ผู้ป่วย</button>
+        <button type="button" data-v="ผู้ดูแล" aria-pressed="false"><span class="e">🤝</span>ผู้ดูแล</button>
+        <button type="button" data-v="นักศึกษาพยาบาล" aria-pressed="false"><span class="e">🎓</span>นักศึกษาพยาบาล</button>
+        <button type="button" data-v="พยาบาลวิชาชีพ" aria-pressed="false"><span class="e">👩‍⚕️</span>พยาบาลวิชาชีพ</button>
+      </div></div>
+    <div class="card" id="c-ex"><div class="qt"><span>4. ประสบการณ์ในการใช้นวัตกรรมหรือสื่อประเภทนี้มาก่อน</span><span class="ck">✓</span></div>
+      <div class="who" data-k="ex">
+        <button type="button" data-v="เคย" aria-pressed="false"><span class="e">👍</span>เคยใช้</button>
+        <button type="button" data-v="ไม่เคย" aria-pressed="false"><span class="e">🆕</span>ไม่เคยใช้</button>
+      </div></div>
   </section>
+
+  <div class="part">ส่วนที่ 2 ความพึงพอใจต่อนวัตกรรม</div>
   <div id="qs"></div>
-  <section class="sec"><h2><span>💬</span>ข้อเสนอแนะ (ถ้ามี)</h2>
-    <div class="card"><textarea id="cmt" maxlength="500" placeholder="อยากให้ปรับปรุงอะไร พิมพ์ได้เลยค่ะ (ไม่บังคับ)"></textarea></div>
+
+  <div class="part">ส่วนที่ 3 ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</div>
+  <section class="sec">
+    <div class="card"><div class="qt"><span>จุดเด่นของนวัตกรรมที่ท่านชื่นชอบ</span></div><textarea id="good" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
+    <div class="card"><div class="qt"><span>ปัญหา อุปสรรค หรือข้อเสนอแนะเพื่อการพัฒนานวัตกรรมในครั้งต่อไป</span></div><textarea id="sug" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
   </section>
 </main>
 
@@ -118,56 +141,41 @@ textarea:focus{border-color:var(--pu)}
 <script>
 const LIFF_ID = '2013028033-USswbbvv';
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
-// T-TUQ ฉบับภาษาไทย (Hirunwiwatkul et al., 2023; CC BY 4.0) — คงถ้อยคำตามต้นฉบับ
-const TQ = ['ระบบการแพทย์ทางไกลช่วยเพิ่มโอกาสของฉันในเข้าถึงการตรวจติดตาม',
-'ระบบการแพทย์ทางไกลช่วยฉันประหยัดเวลาในการเดินทางมาตรวจติดตาม',
-'ระบบการแพทย์ทางไกลสามารถตอบสนองความต้องการของฉันในการดูแลสุขภาพ',
-'การใช้งานระบบการแพทย์ทางไกลไม่ซับซ้อน',
-'เป็นเรื่องง่ายในการเรียนรู้วิธีการใช้งานระบบการแพทย์ทางไกล',
-'ฉันเชื่อว่าฉันสามารถใช้ระบบการแพทย์ทางไกลได้อย่างมีประสิทธิภาพและรวดเร็ว',
-'วิธีการที่ฉันใช้งานตอบโต้กับระบบการแพทย์ทางไกลเป็นที่น่าพอใจ',
-'ฉันชอบใช้งานระบบการแพทย์ทางไกล',
-'ระบบการแพทย์ทางไกลไม่ซับซ้อนและเข้าใจได้ง่าย',
-'ระบบการแพทย์ทางไกลสามารถปฏิบัติการได้ตามความต้องการของฉันได้ทุกอย่าง',
-'ฉันสามารถพูดคุย สอบถามข้อสงสัยและปัญหาต่างๆกับแพทย์ผ่านทางระบบการแพทย์ทางไกลได้อย่างสะดวกใจ',
-'ฉันสามารถได้ยินเสียงแพทย์อย่างชัดเจนตลอดการตรวจติดตามผ่านทางระบบการแพทย์ทางไกล',
-'ฉันรู้สึกว่าฉันสามารถแสดงออกผ่านทางระบบการแพทย์ทางไกลได้อย่างมีประสิทธิภาพ',
-'ฉันสามารถมองเห็นแพทย์ได้ชัดเจนตลอดการตรวจติดตามผ่านทางระบบการแพทย์ทางไกลเช่นเดียวกับการมาตรวจติดตามที่โรงพยาบาล',
-'ฉันคิดว่าการตรวจติดตามผ่านทางระบบการแพทย์ทางไกล เหมือนกับการมาตรวจติดตามที่โรงพยาบาล',
-'เมื่อฉันเกิดปัญหาระหว่างการใช้งานระบบการแพทย์ทางไกล ฉันสามารถแก้ไขได้โดยง่ายและรวดเร็ว',
-'เมื่อเกิดปัญหา ระบบการแพทย์ทางไกลมีข้อความช่วยเหลือที่ชัดเจนในการแก้ไขปัญหาที่เกิดขึ้นให้กลับมาใช้ได้ตามปกติ',
-'ฉันรู้สึกสบายใจที่จะสื่อสารกับแพทย์ผ่านทางระบบการแพทย์ทางไกล',
-'การรับบริการทางการแพทย์ผ่านทางระบบการแพทย์ทางไกลเป็นช่องทางที่ยอมรับได้ในการรับบริการทางการแพทย์',
-'ในการตรวจติดตามครั้งต่อไป ฉันจะยังคงตรวจติดตามผ่านทางระบบการแพทย์ทางไกล',
-'โดยรวมฉันรู้สึกพึงพอใจกับระบบการแพทย์ทางไกล'];
-const COL = ['', '#C8102E', '#D9472B', '#E07B28', '#9AA8B8', '#7BBF4A', '#3FA85A', '#16975A'];
-const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_tuq_v1';
-const S = { who: '', age: '', a: Array(21).fill(0) };   // 0 = ยังไม่ตอบ, -1 = ไม่ตอบ (N/A), 1–7
+const SECS = [
+ ['ด้านเนื้อหาและความถูกต้องทางวิชาการ', ['เนื้อหาสาระของนวัตกรรมมีความถูกต้อง ชัดเจน และเชื่อถือได้', 'ภาษาที่ใช้เข้าใจง่าย เหมาะสมกับกลุ่มเป้าหมาย', 'ข้อมูลมีความทันสมัยและสอดคล้องกับปัญหาสุขภาพ/การดูแล']],
+ ['ด้านรูปแบบและการออกแบบ', ['รูปแบบของนวัตกรรมมีความสวยงาม น่าสนใจ และดึงดูดใจ', 'ขนาดตัวอักษร สีสัน ภาพประกอบ หรือเสียง (ถ้ามี) มีความชัดเจนเหมาะสม', 'วัสดุอุปกรณ์ที่ใช้มีความแข็งแรง ทนทาน และปลอดภัยต่อการใช้งาน']],
+ ['ด้านการนำไปใช้ประโยชน์', ['ขั้นตอนการใช้งานไม่ซับซ้อน สะดวก และเข้าถึงได้ง่าย', 'นวัตกรรมช่วยเพิ่มความรู้ ความเข้าใจ หรือทักษะในการดูแลตนเอง/ผู้ป่วยได้จริง', 'สามารถนำไปประยุกต์ใช้ในชีวิตประจำวันหรือการปฏิบัติงานได้จริง', 'ความพึงพอใจในภาพรวมที่มีต่อนวัตกรรมนี้']]];
+const COL = ['', '#C8102E', '#E07B28', '#E0A100', '#7BBF4A', '#16975A'];
+const LBL = ['', 'น้อยที่สุด', 'น้อย', 'ปานกลาง', 'มาก', 'มากที่สุด'];
+const TOTAL = 14;
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_ni_v1';
+const S = { sex: '', age: '', st: '', ex: '', a: Array(10).fill(0) };
 let token = '', n = 0;
 
 function el(t, c, x){ const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
 function beep(){ try{ const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .07); }catch(e){} }
-{ const sec = el('section', 'sec'), h = el('h2'); h.append(el('span', null, '📝'), 'แบบสอบถามคุณภาพในการใช้งาน (21 ข้อ)'); sec.append(h);
-  TQ.forEach(q => {
+SECS.forEach((sx, si) => {
+  const sec = el('section', 'sec'), h = el('h2'); h.append(el('span', null, String(si + 1)), sx[0]); sec.append(h);
+  sx[1].forEach(q => {
     const i = n++, c = el('div', 'card'); c.id = 'c' + i;
     const qt = el('div', 'qt'); qt.append(el('span', 'n', (i + 1) + '.'), el('span', null, q), el('span', 'ck', '✓')); c.append(qt);
-    const sc = el('div', 'sc sc7'), all = [];
-    const pick = (v, b) => { S.a[i] = v; all.forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err'); beep(); if(navigator.vibrate) navigator.vibrate(15); prog();
-      const nx = $('c' + (i + 1)); if(nx && !S.a[i + 1]) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); };
-    for(let v = 1; v <= 7; v++){ const b = el('button', null, String(v)); b.type = 'button'; b.style.setProperty('--c', COL[v]); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' ระดับ ' + v);
-      b.addEventListener('click', () => pick(v, b)); sc.append(b); all.push(b); }
-    const lb = el('div', 'lb'); lb.append(el('span', null, '← ไม่เห็นด้วย'), el('span', null, 'เห็นด้วย →'));
-    const na = el('button', 'na', 'ไม่ตอบ'); na.type = 'button'; na.setAttribute('aria-pressed', 'false'); na.style.setProperty('--c', '#6A7D93'); na.addEventListener('click', () => pick(-1, na)); all.push(na);
-    c.append(sc, lb, na); sec.append(c);
+    const sc = el('div', 'sc'), all = [], lb = el('div', 'lb5');
+    for(let v = 1; v <= 5; v++){ const b = el('button', null, String(v)); b.type = 'button'; b.style.setProperty('--c', COL[v]); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' ' + LBL[v]);
+      b.addEventListener('click', () => { S.a[i] = v; all.forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err'); beep(); if(navigator.vibrate) navigator.vibrate(15); prog();
+        const nx = $('c' + (i + 1)); if(nx && !S.a[i + 1]) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); });
+      sc.append(b); all.push(b); lb.append(el('span', null, LBL[v])); }
+    c.append(sc, lb); sec.append(c);
   });
-  $('qs').append(sec); }
-document.querySelectorAll('#who button').forEach(b => b.addEventListener('click', () => {
-  S.who = b.dataset.v; document.querySelectorAll('#who button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('c-who').classList.add('done'); $('c-who').classList.remove('err'); beep(); prog(); }));
+  $('qs').append(sec);
+});
+document.querySelectorAll('.who').forEach(g => g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  const k = g.dataset.k; S[k] = b.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('c-' + k).classList.add('done'); $('c-' + k).classList.remove('err'); beep(); prog(); })));
 $('age').addEventListener('input', () => { const v = Number($('age').value); S.age = v >= 10 && v <= 110 ? v : ''; $('c-age').classList.toggle('done', !!S.age); if(S.age) $('c-age').classList.remove('err'); prog(); });
 function prog(){
-  const d = (S.who ? 1 : 0) + (S.age ? 1 : 0) + S.a.filter(Boolean).length;
-  $('pb').style.width = (d / 23 * 100) + '%'; $('pt').textContent = 'ตอบแล้ว ' + d + '/23';
-  $('go').classList.toggle('ready', d === 23); $('go').textContent = d === 23 ? '📨 ส่งแบบประเมิน' : '📨 ส่งแบบประเมิน (เหลือ ' + (23 - d) + ' ข้อ)';
+  const d = ['sex', 'age', 'st', 'ex'].filter(k => S[k]).length + S.a.filter(Boolean).length;
+  $('pb').style.width = (d / TOTAL * 100) + '%'; $('pt').textContent = 'ตอบแล้ว ' + d + '/' + TOTAL;
+  $('go').classList.toggle('ready', d === TOTAL); $('go').textContent = d === TOTAL ? '📨 ส่งแบบประเมิน' : '📨 ส่งแบบประเมิน (เหลือ ' + (TOTAL - d) + ' ข้อ)';
 }
 prog();
 $('zoom').addEventListener('click', () => document.documentElement.classList.toggle('big'));
@@ -179,12 +187,12 @@ try{ if(localStorage.getItem(KEY + (P.get('k') || ''))) done('ท่านส่
 $('go').addEventListener('click', async () => {
   $('e').textContent = '';
   const miss = [];
-  if(!S.who) miss.push('c-who'); if(!S.age) miss.push('c-age');
+  ['sex', 'age', 'st', 'ex'].forEach(k => { if(!S[k]) miss.push('c-' + k); });
   S.a.forEach((v, i) => { if(!v) miss.push('c' + i); });
   if(miss.length){ miss.forEach(id => $(id).classList.add('err')); $(miss[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); $('e').textContent = 'ยังตอบไม่ครบ เหลือ ' + miss.length + ' ข้อ (กรอบสีส้ม)'; return; }
   if(!token){ $('e').textContent = 'กรุณาเปิดหน้านี้จากแชท LINE เตรียมเป๊ะ ส่องปั๊บ'; return; }
   const b = $('go'); b.disabled = true; b.textContent = 'กำลังส่ง…';
-  const body = JSON.stringify({ action: 'survey', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', who: S.who, age: S.age, a: S.a.map(v => v < 0 ? 0 : v), form: 'TTUQ', cmt: $('cmt').value.trim() });
+  const body = JSON.stringify({ action: 'survey', form: 'NI10', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', sex: S.sex, age: S.age, st: S.st, ex: S.ex, a: S.a, good: $('good').value.trim(), sug: $('sug').value.trim() });
   let res = null;
   try{ const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = await r.json(); }
   catch(e){ try{ await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = { ok: true }; }catch(e2){} }
