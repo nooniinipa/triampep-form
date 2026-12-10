@@ -86,6 +86,13 @@ ul.l li.no{background:#FFF2F4}
 .ft .ask{background:linear-gradient(135deg,#06C755,#2BDC7A)}
 .ft .call{background:var(--rd);flex:.75}
 .top{display:block;margin:22px auto 0;background:#EEF5FD;color:#24507F;border-radius:16px;padding:10px 18px;font-weight:700;font-size:.9em}
+.ct{display:grid;gap:10px}
+.ct .g{background:#F6F9FC;border-radius:18px;padding:12px 14px}
+.ct .g b{display:block;font-family:Kanit;font-weight:600;font-size:.95em}
+.ct .g small{display:block;color:#5B7590;font-size:.8em;margin-bottom:8px}
+.ct a{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:16px;margin-top:6px;background:#E6F6EC;color:#0B6B3C;font-family:Kanit;font-weight:600;font-size:1.05em;text-decoration:none}
+.ct a.ln{background:linear-gradient(135deg,#06C755,#2BDC7A);color:#fff}
+.ct a.em{background:#C8102E;color:#fff}
 </style>
 </head>
 <body>
@@ -93,7 +100,7 @@ ul.l li.no{background:#FFF2F4}
   <div class="hr"><div class="lg">🏠</div><div><b>คำแนะนำหลังส่องกล้อง</b><small>ลำไส้ใหญ่ · เตรียมเป๊ะ ส่องปั๊บ</small></div><div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button></div>
   <div class="pg"><i id="pg"></i></div>
   <nav class="nav" id="nav">
-    <a href="#s0">สรุป</a><a href="#s1">😴 พักผ่อน</a><a href="#s2">🍚 อาหาร</a><a href="#s3">💊 ยา</a><a href="#s4">🚶 กิจกรรม</a><a href="#s5">🙂 อาการทั่วไป</a><a href="#s6" class="red">🚨 อาการอันตราย</a><a href="#s7">✂️ ตัดติ่งเนื้อ</a><a href="#s8">📅 นัด</a>
+    <a href="#s0">สรุป</a><a href="#s1">😴 พักผ่อน</a><a href="#s2">🍚 อาหาร</a><a href="#s3">💊 ยา</a><a href="#s4">🚶 กิจกรรม</a><a href="#s5">🙂 อาการทั่วไป</a><a href="#s6" class="red">🚨 อาการอันตราย</a><a href="#s7">✂️ ตัดติ่งเนื้อ</a><a href="#s8">📅 นัด</a><a href="#s9">☎️ ติดต่อกลับ</a>
   </nav>
 </header>
 
@@ -200,6 +207,16 @@ ul.l li.no{background:#FFF2F4}
       <li data-i="🗂️">เก็บใบนัดและเอกสารผลการส่องกล้องไว้ให้เรียบร้อย</li>
       <li data-i="👩‍⚕️">มาพบแพทย์ตามวันนัด เพื่อฟังผลการตรวจ ผลชิ้นเนื้อ และวางแผนการรักษาหรือตรวจติดตามครั้งต่อไป</li>
     </ul>
+  </section>
+  <section class="sec" id="s9"><h2><span class="n" style="--c:#E9F8EF">☎️</span>9. ช่องทางการติดต่อกลับ</h2>
+    <p style="font-size:.9em;color:#5B7590;margin-bottom:10px">มีข้อสงสัยหรืออาการไม่แน่ใจ ติดต่อพยาบาลได้ตามช่องทางนี้</p>
+    <div class="ct">
+      <div class="g"><b>💬 ถามพยาบาลทาง LINE</b><small>พิมพ์คำถาม พยาบาลตอบกลับในแชท</small><a class="ln" href="https://liff.line.me/2013028033-USswbbvv/ask.html">💬 ถามพยาบาล</a></div>
+      <div class="g"><b>🕗 ในเวลาราชการ</b><small>จันทร์–ศุกร์ 08:30–16:30 น.</small><a href="tel:055270300,14412">☎️ 055-270300 ต่อ 14412</a></div>
+      <div class="g"><b>🌙 นอกเวลาราชการ / วันหยุด</b><small>ก่อน 08:30 น. หลัง 16:30 น. และวันหยุดราชการ</small><a href="tel:055270300,19304">☎️ 055-270300 ต่อ 19304</a><a href="tel:055270300,19307">☎️ 055-270300 ต่อ 19307</a></div>
+      <div class="g"><b>📱 โทรศัพท์มือถือ</b><small>ศูนย์ผ่าตัดแบบวันเดียวกลับ</small><a href="tel:0832109854">📱 083-210-9854</a></div>
+      <div class="g" style="background:#FFF0F2"><b>🚨 อาการอันตราย / ฉุกเฉิน</b><small>ปวดท้องมาก ถ่ายเป็นเลือดมาก มีไข้ หน้ามืด</small><a class="em" href="tel:1669">🚑 โทร 1669</a></div>
+    </div>
   </section>
   <button class="top" id="top">⬆️ กลับไปด้านบน</button>
 </main>
