@@ -84,52 +84,46 @@ textarea:focus{border-color:var(--pu)}
 .who button{font-size:.92em}
 .part{margin:22px 4px 0;font-family:Kanit;font-weight:700;font-size:1.08em;color:#fff;background:linear-gradient(135deg,#7A4FE0,#9A75F0);border-radius:14px;padding:8px 14px}
 .lb5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-size:.62em;color:var(--mut);text-align:center;margin-top:4px;line-height:1.2}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt.one{grid-template-columns:1fr}
+.opt button{min-height:52px;border-radius:14px;padding:8px 10px 8px 42px;background:#F4F1FC;border:2px solid #E4DCF8;font-weight:700;font-size:.9em;text-align:left;position:relative;line-height:1.3}
+.opt button::before{content:"";position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-12px;border-radius:50%;border:2.5px solid #B9AEDB;background:#fff}
+.opt button[aria-pressed=true]{background:#EAF8F0;border-color:var(--gr);color:#0B6B3C}
+.opt button[aria-pressed=true]::before{border-color:var(--gr);background:radial-gradient(circle,var(--gr) 45%,#fff 50%)}
+.oth{display:none;width:100%;height:50px;margin-top:8px;border-radius:14px;border:2px solid #E4DCF8;padding:0 12px;outline:0}
+.oth.on{display:block}
+.sub{margin:16px 6px 0;font-family:Kanit;font-weight:600;color:#4B3A8C;font-size:1em}
+.hint{font-size:.8em;color:var(--mut);margin:6px 6px 0;line-height:1.4}
 </style>
 </head>
 <body>
 <header class="hd"><div class="hr">
-  <div class="lg">📝</div><div><b>แบบประเมินความพึงพอใจ</b><small>ต่อนวัตกรรมทางการพยาบาล</small></div>
+  <div class="lg">📝</div><div><b>แบบประเมินนวัตกรรม</b><small>LINE OA เตรียมเป๊ะ ส่องปั๊บ</small></div>
   <div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button>
-</div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0/14</div></header>
+</div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0</div></header>
 
 <main class="wrap" id="main">
   <section class="intro">
-    <h1>แบบประเมินความพึงพอใจต่อนวัตกรรมทางการพยาบาล 💜</h1>
-    <p>นวัตกรรม: LINE OA เตรียมเป๊ะ ส่องปั๊บ · 3 ส่วน ใช้เวลาประมาณ 3 นาที · ส่งได้ครั้งเดียว</p>
-    <div class="legend"><b>ระดับความพึงพอใจ (ส่วนที่ 2)</b><span><i style="--c:#16975A">5</i>มากที่สุด</span><span><i style="--c:#7BBF4A">4</i>มาก</span><span><i style="--c:#E0A100">3</i>ปานกลาง</span><span><i style="--c:#E07B28">2</i>น้อย</span><span><i style="--c:#C8102E">1</i>น้อยที่สุด</span></div>
+    <h1>แบบประเมินประสิทธิผล ประโยชน์ และความพึงพอใจต่อนวัตกรรม 💜</h1>
+    <p>นวัตกรรม LINE OA "เตรียมเป๊ะ ส่องปั๊บ" สำหรับการเตรียมลำไส้ก่อนส่องกล้องลำไส้ใหญ่ · มี 5 ส่วน ใช้เวลาประมาณ 8–10 นาที · ส่งได้ครั้งเดียว · ญาติช่วยอ่านและตอบได้</p>
+    <div class="legend"><b>การให้คะแนน (ส่วนที่ 2–4)</b><span><i style="--c:#16975A">5</i>มากที่สุด</span><span><i style="--c:#7BBF4A">4</i>มาก</span><span><i style="--c:#E0A100">3</i>ปานกลาง</span><span><i style="--c:#E07B28">2</i>น้อย</span><span><i style="--c:#C8102E">1</i>น้อยที่สุด</span></div>
   </section>
 
-  <div class="part">ส่วนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบประเมิน</div>
-  <section class="sec">
-    <div class="card" id="c-sex"><div class="qt"><span>1. เพศ</span><span class="ck">✓</span></div>
-      <div class="who c3" data-k="sex">
-        <button type="button" data-v="ชาย" aria-pressed="false"><span class="e">👨</span>ชาย</button>
-        <button type="button" data-v="หญิง" aria-pressed="false"><span class="e">👩</span>หญิง</button>
-        <button type="button" data-v="ไม่ประสงค์ระบุ" aria-pressed="false"><span class="e">🙂</span>ไม่ระบุ</button>
-      </div></div>
-    <div class="card" id="c-age"><div class="qt"><span>2. อายุ (ปี)</span><span class="ck">✓</span></div>
-      <div class="age"><input id="age" type="number" inputmode="numeric" min="10" max="110" placeholder="เช่น 65" aria-label="อายุ (ปี)"><span>ปี</span></div></div>
-    <div class="card" id="c-st"><div class="qt"><span>3. สถานภาพ</span><span class="ck">✓</span></div>
-      <div class="who" data-k="st">
-        <button type="button" data-v="ผู้ป่วย" aria-pressed="false"><span class="e">🧑‍🦳</span>ผู้ป่วย</button>
-        <button type="button" data-v="ผู้ดูแล" aria-pressed="false"><span class="e">🤝</span>ผู้ดูแล</button>
-        <button type="button" data-v="นักศึกษาพยาบาล" aria-pressed="false"><span class="e">🎓</span>นักศึกษาพยาบาล</button>
-        <button type="button" data-v="พยาบาลวิชาชีพ" aria-pressed="false"><span class="e">👩‍⚕️</span>พยาบาลวิชาชีพ</button>
-      </div></div>
-    <div class="card" id="c-ex"><div class="qt"><span>4. ประสบการณ์ในการใช้นวัตกรรมหรือสื่อประเภทนี้มาก่อน</span><span class="ck">✓</span></div>
-      <div class="who" data-k="ex">
-        <button type="button" data-v="เคย" aria-pressed="false"><span class="e">👍</span>เคยใช้</button>
-        <button type="button" data-v="ไม่เคย" aria-pressed="false"><span class="e">🆕</span>ไม่เคยใช้</button>
-      </div></div>
-  </section>
+  <div class="part">ส่วนที่ 1 ข้อมูลทั่วไป</div>
+  <section class="sec" id="demo"></section>
 
-  <div class="part">ส่วนที่ 2 ความพึงพอใจต่อนวัตกรรม</div>
-  <div id="qs"></div>
+  <div class="part">ส่วนที่ 2 ประสิทธิผลในการใช้งานนวัตกรรม</div>
+  <div id="p2"></div>
+  <div class="part">ส่วนที่ 3 ประโยชน์ของนวัตกรรม</div>
+  <div id="p3"></div>
+  <div class="part">ส่วนที่ 4 ความพึงพอใจต่อนวัตกรรม</div>
+  <div id="p4"></div>
 
-  <div class="part">ส่วนที่ 3 ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</div>
+  <div class="part">ส่วนที่ 5 ข้อเสนอแนะ (ไม่บังคับ)</div>
   <section class="sec">
-    <div class="card"><div class="qt"><span>จุดเด่นของนวัตกรรมที่ท่านชื่นชอบ</span></div><textarea id="good" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
-    <div class="card"><div class="qt"><span>ปัญหา อุปสรรค หรือข้อเสนอแนะเพื่อการพัฒนานวัตกรรมในครั้งต่อไป</span></div><textarea id="sug" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
+    <div class="card"><div class="qt"><span>1. ปัญหาในการใช้นวัตกรรมนี้</span></div><textarea id="prob" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
+    <div class="card"><div class="qt"><span>2. สิ่งที่ดีของนวัตกรรม</span></div><textarea id="good" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
+    <div class="card"><div class="qt"><span>3. ข้อปรับปรุงของนวัตกรรม</span></div><textarea id="imp" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
   </section>
 </main>
 
@@ -141,39 +135,114 @@ textarea:focus{border-color:var(--pu)}
 <script>
 const LIFF_ID = '2013028033-USswbbvv';
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
-const SECS = [
- ['ด้านเนื้อหาและความถูกต้องทางวิชาการ', ['เนื้อหาสาระของนวัตกรรมมีความถูกต้อง ชัดเจน และเชื่อถือได้', 'ภาษาที่ใช้เข้าใจง่าย เหมาะสมกับกลุ่มเป้าหมาย', 'ข้อมูลมีความทันสมัยและสอดคล้องกับปัญหาสุขภาพ/การดูแล']],
- ['ด้านรูปแบบและการออกแบบ', ['รูปแบบของนวัตกรรมมีความสวยงาม น่าสนใจ และดึงดูดใจ', 'ขนาดตัวอักษร สีสัน ภาพประกอบ หรือเสียง (ถ้ามี) มีความชัดเจนเหมาะสม', 'วัสดุอุปกรณ์ที่ใช้มีความแข็งแรง ทนทาน และปลอดภัยต่อการใช้งาน']],
- ['ด้านการนำไปใช้ประโยชน์', ['ขั้นตอนการใช้งานไม่ซับซ้อน สะดวก และเข้าถึงได้ง่าย', 'นวัตกรรมช่วยเพิ่มความรู้ ความเข้าใจ หรือทักษะในการดูแลตนเอง/ผู้ป่วยได้จริง', 'สามารถนำไปประยุกต์ใช้ในชีวิตประจำวันหรือการปฏิบัติงานได้จริง', 'ความพึงพอใจในภาพรวมที่มีต่อนวัตกรรมนี้']]];
+// ส่วนที่ 1 ข้อมูลทั่วไป  (oth = มีช่องระบุเมื่อเลือกตัวเลือกสุดท้าย)
+const DEMO = [
+ {k:'who', t:'ผู้ตอบแบบประเมิน', o:['ผู้ป่วย','ญาติ/ผู้ดูแล']},
+ {k:'sex', t:'เพศ', o:['ชาย','หญิง']},
+ {k:'age', t:'อายุ (ปี)', age:1},
+ {k:'mar', t:'สถานภาพ', o:['คู่','โสด','หม้าย','หย่า','แยกกันอยู่']},
+ {k:'edu', t:'การศึกษา', o:['ประถมศึกษา','มัธยมศึกษาตอนต้น','มัธยมศึกษาตอนปลาย','อนุปริญญาหรือเทียบเท่า','ปริญญาตรี','สูงกว่าปริญญาตรี','อื่น ๆ'], oth:1},
+ {k:'occ', t:'อาชีพ', o:['ค้าขาย','รับจ้าง','ราชการ','พนักงาน','เกษตรกร','ไม่ได้ประกอบอาชีพ/เกษียณ','อื่น ๆ'], oth:1},
+ {k:'rel', t:'นับถือศาสนา', o:['พุทธ','อิสลาม','คริสต์','อื่น ๆ'], oth:1},
+ {k:'inc', t:'รายได้ต่อเดือน', o:['น้อยกว่า 5,000 บาท','5,000–10,000 บาท','10,001–20,000 บาท','20,001–30,000 บาท','30,001–40,000 บาท','มากกว่า 40,000 บาท']},
+ {k:'colo', t:'ท่าน (ผู้ป่วย) เคยส่องกล้องลำไส้ใหญ่มาก่อนหรือไม่', o:['เคย','ไม่เคย']},
+ {k:'lexp', t:'ท่านเคยใช้ LINE OA หรือสื่อออนไลน์ของโรงพยาบาลมาก่อนหรือไม่', o:['เคย','ไม่เคย']},
+ {k:'user', t:'ในครั้งนี้ ใครเป็นผู้ใช้งาน LINE OA', o:['ผู้ป่วยใช้เอง','ญาติช่วยใช้','ใช้ร่วมกัน'], one:1}
+];
+const P2 = [['', [
+ 'LINE OA ช่วยให้ท่านเข้าใจขั้นตอนการเตรียมลำไส้ชัดเจนมากขึ้น',
+ 'ข้อความแจ้งเตือนช่วยให้ท่านเตรียมตัวได้ตรงวันและเวลา',
+ 'คำแนะนำเรื่องอาหารแต่ละวันช่วยให้ท่านเลือกอาหารได้ถูกต้อง',
+ 'คำแนะนำวิธีรับประทานยาระบายช่วยให้ท่านรับประทานยาได้ถูกต้องตามขนาดและเวลา',
+ 'ภาพเทียบสีอุจจาระช่วยให้ท่านประเมินความพร้อมของลำไส้ได้ด้วยตนเอง',
+ 'วิดีโอสอนการใช้งานช่วยให้ท่านหรือญาติใช้ LINE OA ได้ด้วยตนเอง',
+ 'เมนูถามพยาบาลช่วยให้ท่านได้รับคำแนะนำเมื่อมีปัญหา',
+ 'ข้อมูลอาการผิดปกติช่วยให้ท่านรู้ว่าเมื่อใดต้องติดต่อโรงพยาบาล',
+ 'การติดตามอาการหลังส่องกล้องช่วยให้ท่านดูแลตนเองหลังตรวจได้ถูกต้อง',
+ 'LINE OA ช่วยให้ท่านมั่นใจในการเตรียมลำไส้ด้วยตนเองที่บ้าน']]];
+const P3 = [['', [
+ 'ช่วยให้ท่านทบทวนคำแนะนำได้ทุกที่ ทุกเวลา',
+ 'ช่วยให้ท่านเข้าใจคำแนะนำได้ดีกว่าการฟังหรืออ่านแผ่นพับเพียงอย่างเดียว',
+ 'ช่วยลดความผิดพลาดในการเตรียมลำไส้ เช่น ลืมงดอาหาร หรือรับประทานยาผิดเวลา',
+ 'ช่วยลดความกังวลก่อนการส่องกล้อง',
+ 'ช่วยประหยัดเวลาและค่าใช้จ่ายในการเดินทางมาสอบถามที่โรงพยาบาล',
+ 'ช่วยให้ญาติหรือผู้ดูแลมีส่วนร่วมในการเตรียมตัว',
+ 'ช่วยให้ติดต่อสื่อสารกับพยาบาลได้สะดวกขึ้น',
+ 'ช่วยให้ท่านเห็นความสำคัญของการเตรียมลำไส้ให้สะอาด',
+ 'มีประโยชน์และปลอดภัยต่อการใช้งาน ข้อมูลส่วนตัวได้รับการปกป้อง',
+ 'ท่านจะแนะนำให้ผู้อื่นที่ต้องส่องกล้องใช้ LINE OA นี้']]];
+const P4 = [
+ ['ด้านที่ 1 ลักษณะของนวัตกรรม', [
+ 'ขนาดตัวอักษรอ่านง่าย ชัดเจน',
+ 'ภาพประกอบและสีสันสวยงาม สื่อความหมายชัดเจน',
+ 'ภาษาที่ใช้เข้าใจง่าย เหมาะกับผู้ใหญ่และผู้สูงอายุ',
+ 'เนื้อหาถูกต้อง ครบถ้วน น่าเชื่อถือ',
+ 'วิดีโอมีภาพและเสียงชัดเจน ความยาวเหมาะสม']],
+ ['ด้านที่ 2 การใช้งาน', [
+ 'เพิ่มเพื่อนและลงทะเบียนได้ง่าย',
+ 'วิธีใช้งานง่าย ไม่ยุ่งยาก',
+ 'เมนูเรียงลำดับเข้าใจง่าย หาข้อมูลได้รวดเร็ว',
+ 'ตอบข้อความเช็กความพร้อมได้สะดวกด้วยการแตะปุ่ม',
+ 'ได้รับข้อความแจ้งเตือนตรงวันและเวลา',
+ 'ส่งคำถามถึงพยาบาลได้สะดวก',
+ 'ได้รับคำตอบจากพยาบาลรวดเร็ว',
+ 'ใช้งานบนโทรศัพท์ได้ทันทีโดยไม่ต้องติดตั้งแอปเพิ่ม',
+ 'ญาติสามารถช่วยใช้งานแทนได้สะดวก',
+ 'ความพึงพอใจในภาพรวมต่อ LINE OA เตรียมเป๊ะ ส่องปั๊บ']]];
 const COL = ['', '#C8102E', '#E07B28', '#E0A100', '#7BBF4A', '#16975A'];
 const LBL = ['', 'น้อยที่สุด', 'น้อย', 'ปานกลาง', 'มาก', 'มากที่สุด'];
-const TOTAL = 14;
-const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_ni_v1';
-const S = { sex: '', age: '', st: '', ex: '', a: Array(10).fill(0) };
+const NI = 35, TOTAL = DEMO.length + NI;
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_v35_';
+const G = {}, OTH = {}, A = Array(NI).fill(0);
 let token = '', n = 0;
 
 function el(t, c, x){ const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
 function beep(){ try{ const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .07); }catch(e){} }
-SECS.forEach((sx, si) => {
-  const sec = el('section', 'sec'), h = el('h2'); h.append(el('span', null, String(si + 1)), sx[0]); sec.append(h);
-  sx[1].forEach(q => {
-    const i = n++, c = el('div', 'card'); c.id = 'c' + i;
-    const qt = el('div', 'qt'); qt.append(el('span', 'n', (i + 1) + '.'), el('span', null, q), el('span', 'ck', '✓')); c.append(qt);
-    const sc = el('div', 'sc'), all = [], lb = el('div', 'lb5');
-    for(let v = 1; v <= 5; v++){ const b = el('button', null, String(v)); b.type = 'button'; b.style.setProperty('--c', COL[v]); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' ' + LBL[v]);
-      b.addEventListener('click', () => { S.a[i] = v; all.forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err'); beep(); if(navigator.vibrate) navigator.vibrate(15); prog();
-        const nx = $('c' + (i + 1)); if(nx && !S.a[i + 1]) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); });
-      sc.append(b); all.push(b); lb.append(el('span', null, LBL[v])); }
-    c.append(sc, lb); sec.append(c);
-  });
-  $('qs').append(sec);
+
+// ส่วนที่ 1
+DEMO.forEach((q, i) => {
+  const c = el('div', 'card'); c.id = 'c-' + q.k;
+  const qt = el('div', 'qt'); qt.append(el('span', 'n', (i + 1) + '.'), el('span', null, q.t), el('span', 'ck', '✓')); c.append(qt);
+  if(q.age){
+    const w = el('div', 'age'), inp = el('input'); inp.type = 'number'; inp.inputMode = 'numeric'; inp.min = 10; inp.max = 110; inp.placeholder = 'เช่น 65'; inp.id = 'age'; inp.setAttribute('aria-label', 'อายุ (ปี)');
+    inp.addEventListener('input', () => { const v = Number(inp.value); G.age = v >= 10 && v <= 110 ? v : ''; c.classList.toggle('done', !!G.age); if(G.age) c.classList.remove('err'); prog(); });
+    w.append(inp, el('span', null, 'ปี')); c.append(w);
+  } else {
+    const g = el('div', 'opt' + (q.one ? ' one' : '')), bs = [];
+    let ot = null;
+    if(q.oth){ ot = el('input', 'oth'); ot.placeholder = 'โปรดระบุ'; ot.maxLength = 60; ot.addEventListener('input', () => { OTH[q.k] = ot.value.trim(); }); }
+    q.o.forEach((o, j) => { const b = el('button', null, o); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => { G[q.k] = o; bs.forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err');
+        if(ot){ const on = q.oth && j === q.o.length - 1; ot.classList.toggle('on', on); if(on) ot.focus(); else { ot.value = ''; OTH[q.k] = ''; } } beep(); prog(); });
+      g.append(b); bs.push(b); });
+    c.append(g); if(ot) c.append(ot);
+  }
+  $('demo').append(c);
 });
-document.querySelectorAll('.who').forEach(g => g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-  const k = g.dataset.k; S[k] = b.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('c-' + k).classList.add('done'); $('c-' + k).classList.remove('err'); beep(); prog(); })));
-$('age').addEventListener('input', () => { const v = Number($('age').value); S.age = v >= 10 && v <= 110 ? v : ''; $('c-age').classList.toggle('done', !!S.age); if(S.age) $('c-age').classList.remove('err'); prog(); });
+
+// ส่วนที่ 2–4
+function likert(box, groups){
+  groups.forEach(gr => {
+    const sec = el('section', 'sec'); if(gr[0]) sec.append(el('div', 'sub', gr[0]));
+    gr[1].forEach(q => {
+      const i = n++, c = el('div', 'card'); c.id = 'c' + i;
+      const qt = el('div', 'qt'); qt.append(el('span', 'n', (i + 1) + '.'), el('span', null, q), el('span', 'ck', '✓')); c.append(qt);
+      const sc = el('div', 'sc'), all = [], lb = el('div', 'lb5');
+      for(let v = 1; v <= 5; v++){ const b = el('button', null, String(v)); b.type = 'button'; b.style.setProperty('--c', COL[v]); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + ' ' + LBL[v]);
+        b.addEventListener('click', () => { A[i] = v; all.forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err'); beep(); if(navigator.vibrate) navigator.vibrate(15); prog();
+          const nx = $('c' + (i + 1)); if(nx && !A[i + 1]) setTimeout(() => nx.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); });
+        sc.append(b); all.push(b); lb.append(el('span', null, LBL[v])); }
+      c.append(sc, lb); sec.append(c);
+    });
+    box.append(sec);
+  });
+}
+likert($('p2'), P2); likert($('p3'), P3); likert($('p4'), P4);
+// แสดงเลขข้อเริ่ม 1 ใหม่ในแต่ละส่วน
+[[0, 10], [10, 20], [20, 25], [25, 35]].forEach(r => { for(let i = r[0]; i < r[1]; i++) $('c' + i).querySelector('.n').textContent = (i - r[0] + 1) + '.'; });
+
 function prog(){
-  const d = ['sex', 'age', 'st', 'ex'].filter(k => S[k]).length + S.a.filter(Boolean).length;
+  const d = DEMO.filter(q => G[q.k]).length + A.filter(Boolean).length;
   $('pb').style.width = (d / TOTAL * 100) + '%'; $('pt').textContent = 'ตอบแล้ว ' + d + '/' + TOTAL;
   $('go').classList.toggle('ready', d === TOTAL); $('go').textContent = d === TOTAL ? '📨 ส่งแบบประเมิน' : '📨 ส่งแบบประเมิน (เหลือ ' + (TOTAL - d) + ' ข้อ)';
 }
@@ -187,12 +256,13 @@ try{ if(localStorage.getItem(KEY + (P.get('k') || ''))) done('ท่านส่
 $('go').addEventListener('click', async () => {
   $('e').textContent = '';
   const miss = [];
-  ['sex', 'age', 'st', 'ex'].forEach(k => { if(!S[k]) miss.push('c-' + k); });
-  S.a.forEach((v, i) => { if(!v) miss.push('c' + i); });
+  DEMO.forEach(q => { if(!G[q.k]) miss.push('c-' + q.k); });
+  A.forEach((v, i) => { if(!v) miss.push('c' + i); });
   if(miss.length){ miss.forEach(id => $(id).classList.add('err')); $(miss[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); $('e').textContent = 'ยังตอบไม่ครบ เหลือ ' + miss.length + ' ข้อ (กรอบสีส้ม)'; return; }
   if(!token){ $('e').textContent = 'กรุณาเปิดหน้านี้จากแชท LINE เตรียมเป๊ะ ส่องปั๊บ'; return; }
   const b = $('go'); b.disabled = true; b.textContent = 'กำลังส่ง…';
-  const body = JSON.stringify({ action: 'survey', form: 'NI10', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', sex: S.sex, age: S.age, st: S.st, ex: S.ex, a: S.a, good: $('good').value.trim(), sug: $('sug').value.trim() });
+  const g = Object.assign({}, G); ['edu', 'occ', 'rel'].forEach(k => { if(/^อื่น/.test(g[k]) && OTH[k]) g[k] = 'อื่น ๆ: ' + OTH[k]; });
+  const body = JSON.stringify({ action: 'survey', form: 'V35', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', g: g, a: A, prob: $('prob').value.trim(), good: $('good').value.trim(), imp: $('imp').value.trim() });
   let res = null;
   try{ const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = await r.json(); }
   catch(e){ try{ await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = { ok: true }; }catch(e2){} }
