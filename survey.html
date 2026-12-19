@@ -94,18 +94,22 @@ textarea:focus{border-color:var(--pu)}
 .oth.on{display:block}
 .sub{margin:16px 6px 0;font-family:Kanit;font-weight:600;color:#4B3A8C;font-size:1em}
 .hint{font-size:.8em;color:var(--mut);margin:6px 6px 0;line-height:1.4}
+.opt .oth{grid-column:1/-1}
+.opt.multi button::before{border-radius:6px}
+.opt.multi button[aria-pressed=true]::before{background:var(--gr);border-color:var(--gr)}
+.opt.multi button[aria-pressed=true]::after{content:"";position:absolute;left:19px;top:50%;width:6px;height:11px;margin-top:-10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
 </style>
 </head>
 <body>
 <header class="hd"><div class="hr">
-  <div class="lg">📝</div><div><b>แบบประเมินนวัตกรรม</b><small>LINE OA เตรียมเป๊ะ ส่องปั๊บ</small></div>
+  <div class="lg">📝</div><div><b>แบบประเมินความพึงพอใจ</b><small>LINE OA เตรียมเป๊ะ ส่องปั๊บ</small></div>
   <div class="sp"></div><button class="ib" id="zoom" aria-label="ขยายตัวอักษร">ก+</button>
 </div><div class="bar"><i id="pb"></i></div><div class="pc" id="pt">ตอบแล้ว 0</div></header>
 
 <main class="wrap" id="main">
   <section class="intro">
-    <h1>แบบประเมินประสิทธิผล ประโยชน์ และความพึงพอใจต่อนวัตกรรม 💜</h1>
-    <p>นวัตกรรม LINE OA "เตรียมเป๊ะ ส่องปั๊บ" สำหรับการเตรียมลำไส้ก่อนส่องกล้องลำไส้ใหญ่ · มี 5 ส่วน ใช้เวลาประมาณ 8–10 นาที · ส่งได้ครั้งเดียว · ญาติช่วยอ่านและตอบได้</p>
+    <h1>แบบประเมินประสิทธิผล ประโยชน์ และความพึงพอใจต่อการใช้นวัตกรรม "เตรียมเป๊ะ ส่องปั๊บ" 💜</h1>
+    <p>(ฉบับผู้ป่วย/ญาติ) แบบประเมินนี้มี 5 ส่วน ใช้เวลาประมาณ 10 นาที ผู้ป่วยหรือญาติที่ช่วยใช้ LINE OA ตอบได้ คำตอบของท่านไม่มีผลต่อการรักษา ข้อมูลจะถูกเก็บเป็นความลับและนำเสนอในภาพรวมเท่านั้น · ส่งได้ครั้งเดียว</p>
     <div class="legend"><b>การให้คะแนน (ส่วนที่ 2–4)</b><span><i style="--c:#16975A">5</i>มากที่สุด</span><span><i style="--c:#7BBF4A">4</i>มาก</span><span><i style="--c:#E0A100">3</i>ปานกลาง</span><span><i style="--c:#E07B28">2</i>น้อย</span><span><i style="--c:#C8102E">1</i>น้อยที่สุด</span></div>
   </section>
 
@@ -121,10 +125,11 @@ textarea:focus{border-color:var(--pu)}
 
   <div class="part">ส่วนที่ 5 ข้อเสนอแนะ (ไม่บังคับ)</div>
   <section class="sec">
-    <div class="card"><div class="qt"><span>1. ปัญหาในการใช้นวัตกรรมนี้</span></div><textarea id="prob" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
-    <div class="card"><div class="qt"><span>2. สิ่งที่ดีของนวัตกรรม</span></div><textarea id="good" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
-    <div class="card"><div class="qt"><span>3. ข้อปรับปรุงของนวัตกรรม</span></div><textarea id="imp" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
+    <div class="card"><div class="qt"><span>1. ปัญหาหรืออุปสรรคในการใช้นวัตกรรมนี้</span></div><textarea id="prob" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
+    <div class="card"><div class="qt"><span>2. สิ่งที่ท่านชอบหรือจุดเด่นของนวัตกรรม</span></div><textarea id="good" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
+    <div class="card"><div class="qt"><span>3. สิ่งที่ควรปรับปรุง</span></div><textarea id="imp" maxlength="500" placeholder="พิมพ์ได้เลยค่ะ"></textarea></div>
   </section>
+  <p class="hint" style="margin-top:18px">ดัดแปลงจากแบบประเมินประสิทธิผลของการใช้นวัตกรรมกระจกส่องเท้าแบบด้ามจับสำหรับการตรวจแผลเบาหวานที่เท้า ของ ผศ.กัลปังหา โชสิวสกุล (2568) ได้รับอนุญาตให้ดัดแปลงแล้ว</p>
 </main>
 
 <div class="ok" id="ok"><div class="big">💚</div><h1>ขอบคุณมากค่ะ</h1><p id="okt">ส่งแบบประเมินเรียบร้อยแล้ว<br>ขอให้หายเป็นปกติเร็ว ๆ นะคะ</p><button class="cl" id="cl">กลับไปที่แชท</button></div>
@@ -137,63 +142,64 @@ const LIFF_ID = '2013028033-USswbbvv';
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwtXKHHdeEN6Kqwq0ZW59O9HvE9F1xEuU9KcS04n3qF4FjhIoh5rfxQWF9hBfNwYJDS/exec';
 // ส่วนที่ 1 ข้อมูลทั่วไป  (oth = มีช่องระบุเมื่อเลือกตัวเลือกสุดท้าย)
 const DEMO = [
- {k:'who', t:'ผู้ตอบแบบประเมิน', o:['ผู้ป่วย','ญาติ/ผู้ดูแล']},
- {k:'sex', t:'เพศ', o:['ชาย','หญิง']},
- {k:'age', t:'อายุ (ปี)', age:1},
- {k:'mar', t:'สถานภาพ', o:['คู่','โสด','หม้าย','หย่า','แยกกันอยู่']},
- {k:'edu', t:'การศึกษา', o:['ประถมศึกษา','มัธยมศึกษาตอนต้น','มัธยมศึกษาตอนปลาย','อนุปริญญาหรือเทียบเท่า','ปริญญาตรี','สูงกว่าปริญญาตรี','อื่น ๆ'], oth:1},
- {k:'occ', t:'อาชีพ', o:['ค้าขาย','รับจ้าง','ราชการ','พนักงาน','เกษตรกร','ไม่ได้ประกอบอาชีพ/เกษียณ','อื่น ๆ'], oth:1},
- {k:'rel', t:'นับถือศาสนา', o:['พุทธ','อิสลาม','คริสต์','อื่น ๆ'], oth:1},
+ {k:'who', t:'ผู้ตอบแบบประเมิน', o:['ผู้ป่วยตอบเอง',{v:'ญาติ/ผู้ดูแลตอบแทน', ask:'ความสัมพันธ์กับผู้ป่วย เช่น บุตร คู่สมรส'}], one:1},
+ {k:'sex', t:'เพศของผู้ป่วย', o:['ชาย','หญิง']},
+ {k:'age', t:'อายุของผู้ป่วย (ปี)', age:1},
+ {k:'mar', t:'สถานภาพ', o:['โสด','คู่','หม้าย','หย่า/แยกกันอยู่']},
+ {k:'edu', t:'ระดับการศึกษาสูงสุด', o:['ไม่ได้เรียน','ประถมศึกษา','มัธยมศึกษาตอนต้น','มัธยมศึกษาตอนปลาย/ปวช.','อนุปริญญา/ปวส. หรือเทียบเท่า','ปริญญาตรี','สูงกว่าปริญญาตรี']},
+ {k:'occ', t:'อาชีพ', o:['ไม่ได้ประกอบอาชีพ/เกษียณ','เกษตรกร','ค้าขาย/ธุรกิจส่วนตัว','รับจ้าง','รับราชการ/รัฐวิสาหกิจ','พนักงานบริษัท',{v:'อื่น ๆ', ask:'โปรดระบุ'}]},
+ {k:'rel', t:'ศาสนา', o:['พุทธ','อิสลาม','คริสต์',{v:'อื่น ๆ', ask:'โปรดระบุ'}]},
  {k:'inc', t:'รายได้ต่อเดือน', o:['น้อยกว่า 5,000 บาท','5,000–10,000 บาท','10,001–20,000 บาท','20,001–30,000 บาท','30,001–40,000 บาท','มากกว่า 40,000 บาท']},
- {k:'colo', t:'ท่าน (ผู้ป่วย) เคยส่องกล้องลำไส้ใหญ่มาก่อนหรือไม่', o:['เคย','ไม่เคย']},
- {k:'lexp', t:'ท่านเคยใช้ LINE OA หรือสื่อออนไลน์ของโรงพยาบาลมาก่อนหรือไม่', o:['เคย','ไม่เคย']},
- {k:'user', t:'ในครั้งนี้ ใครเป็นผู้ใช้งาน LINE OA', o:['ผู้ป่วยใช้เอง','ญาติช่วยใช้','ใช้ร่วมกัน'], one:1}
+ {k:'colo', t:'ท่านเคยส่องกล้องตรวจลำไส้ใหญ่มาก่อนหรือไม่', o:['ไม่เคย (ครั้งนี้เป็นครั้งแรก)',{v:'เคย', ask:'จำนวน (ครั้ง)', num:1}], one:1},
+ {k:'dz', t:'โรคประจำตัว (ตอบได้มากกว่า 1 ข้อ)', multi:1, o:['ไม่มี','เบาหวาน','ท้องผูกเรื้อรัง','ความดันโลหิตสูง',{v:'อื่น ๆ', ask:'โปรดระบุ'}]},
+ {k:'abd', t:'ท่านเคยผ่าตัดช่องท้องมาก่อนหรือไม่', o:['ไม่เคย',{v:'เคย', ask:'โปรดระบุ เช่น ผ่าตัดไส้ติ่ง'}], one:1},
+ {k:'lab', t:'ความสามารถในการใช้ LINE บนโทรศัพท์มือถือ', o:['ใช้ได้เองคล่อง','ใช้ได้เองบางส่วน มีคนช่วยบ้าง','ใช้เองไม่ได้ ญาติ/ผู้ดูแลเป็นผู้ใช้แทน'], one:1}
 ];
 const P2 = [['', [
- 'LINE OA ช่วยให้ท่านเข้าใจขั้นตอนการเตรียมลำไส้ชัดเจนมากขึ้น',
- 'ข้อความแจ้งเตือนช่วยให้ท่านเตรียมตัวได้ตรงวันและเวลา',
- 'คำแนะนำเรื่องอาหารแต่ละวันช่วยให้ท่านเลือกอาหารได้ถูกต้อง',
- 'คำแนะนำวิธีรับประทานยาระบายช่วยให้ท่านรับประทานยาได้ถูกต้องตามขนาดและเวลา',
- 'ภาพเทียบสีอุจจาระช่วยให้ท่านประเมินความพร้อมของลำไส้ได้ด้วยตนเอง',
- 'วิดีโอสอนการใช้งานช่วยให้ท่านหรือญาติใช้ LINE OA ได้ด้วยตนเอง',
- 'เมนูถามพยาบาลช่วยให้ท่านได้รับคำแนะนำเมื่อมีปัญหา',
- 'ข้อมูลอาการผิดปกติช่วยให้ท่านรู้ว่าเมื่อใดต้องติดต่อโรงพยาบาล',
- 'การติดตามอาการหลังส่องกล้องช่วยให้ท่านดูแลตนเองหลังตรวจได้ถูกต้อง',
- 'LINE OA ช่วยให้ท่านมั่นใจในการเตรียมลำไส้ด้วยตนเองที่บ้าน']]];
+ 'สแกน QR Code และเพิ่มเพื่อน LINE OA "เตรียมเป๊ะ ส่องปั๊บ" ได้ง่าย',
+ 'แบบลงทะเบียน (วันนัด ยาที่ใช้ประจำ ชนิดยาระบาย) กรอกได้ง่าย ไม่ยุ่งยาก',
+ 'เมนูด้านล่าง (Rich Menu) 6 เมนู จัดเป็นหมวดชัดเจน หาข้อมูลที่ต้องการได้ง่าย',
+ 'คำแนะนำเรื่องอาหารก่อนส่องกล้องเข้าใจง่าย และนำไปปฏิบัติได้',
+ 'คำแนะนำวิธีและเวลารับประทานยาระบายชัดเจน',
+ 'ตัวอักษร ภาพประกอบ และปุ่มขยายตัวอักษร ช่วยให้อ่านได้ชัดเจน',
+ 'วิดีโอพร้อมเสียงบรรยายช่วยให้เข้าใจขั้นตอนการเตรียมตัว',
+ 'ข้อความแจ้งเตือนก่อนนัด 3 วัน 2 วัน และ 1 วัน ส่งมาตรงวันและเวลาที่เหมาะสม',
+ 'ตอบข้อความเช็กความพร้อม ("ทำได้/ทำไม่ได้") และเลือกสีอุจจาระด้วยการแตะปุ่มได้สะดวก',
+ 'เมื่อส่งคำถามถึงพยาบาล ได้รับคำตอบหรือการโทรกลับทันเวลา']]];
 const P3 = [['', [
- 'ช่วยให้ท่านทบทวนคำแนะนำได้ทุกที่ ทุกเวลา',
- 'ช่วยให้ท่านเข้าใจคำแนะนำได้ดีกว่าการฟังหรืออ่านแผ่นพับเพียงอย่างเดียว',
- 'ช่วยลดความผิดพลาดในการเตรียมลำไส้ เช่น ลืมงดอาหาร หรือรับประทานยาผิดเวลา',
+ 'ช่วยให้ท่านรู้ว่าต้องเตรียมตัวอย่างไรในแต่ละวันก่อนส่องกล้อง',
+ 'ช่วยไม่ให้ลืมขั้นตอนเรื่องอาหาร การงดน้ำงดอาหาร และการรับประทานยาระบาย',
+ 'ช่วยให้ท่านมั่นใจว่าเตรียมลำไส้ได้ถูกต้อง',
+ 'ช่วยให้ท่านประเมินความพร้อมของลำไส้ตนเองได้จากสีอุจจาระ',
+ 'ช่วยให้ท่านรู้อาการผิดปกติที่ต้องติดต่อพยาบาลหรือโทร 1669',
  'ช่วยลดความกังวลก่อนการส่องกล้อง',
- 'ช่วยประหยัดเวลาและค่าใช้จ่ายในการเดินทางมาสอบถามที่โรงพยาบาล',
- 'ช่วยให้ญาติหรือผู้ดูแลมีส่วนร่วมในการเตรียมตัว',
- 'ช่วยให้ติดต่อสื่อสารกับพยาบาลได้สะดวกขึ้น',
- 'ช่วยให้ท่านเห็นความสำคัญของการเตรียมลำไส้ให้สะอาด',
- 'มีประโยชน์และปลอดภัยต่อการใช้งาน ข้อมูลส่วนตัวได้รับการปกป้อง',
- 'ท่านจะแนะนำให้ผู้อื่นที่ต้องส่องกล้องใช้ LINE OA นี้']]];
+ 'ช่วยให้ญาติหรือผู้ดูแลมีส่วนร่วมในการเตรียมตัวได้',
+ 'ช่วยให้ทบทวนข้อมูลได้ทุกเวลา โดยไม่ต้องเดินทางมาสอบถามที่โรงพยาบาล',
+ 'ช่วยให้ท่านได้รับการติดตามอาการหลังส่องกล้องอย่างต่อเนื่อง',
+ 'ช่วยให้เตรียมตัวได้ดีกว่าการได้รับคำแนะนำด้วยวาจาและแผ่นพับเพียงอย่างเดียว']]];
 const P4 = [
- ['ด้านที่ 1 ลักษณะของนวัตกรรม', [
- 'ขนาดตัวอักษรอ่านง่าย ชัดเจน',
- 'ภาพประกอบและสีสันสวยงาม สื่อความหมายชัดเจน',
- 'ภาษาที่ใช้เข้าใจง่าย เหมาะกับผู้ใหญ่และผู้สูงอายุ',
- 'เนื้อหาถูกต้อง ครบถ้วน น่าเชื่อถือ',
- 'วิดีโอมีภาพและเสียงชัดเจน ความยาวเหมาะสม']],
- ['ด้านที่ 2 การใช้งาน', [
- 'เพิ่มเพื่อนและลงทะเบียนได้ง่าย',
- 'วิธีใช้งานง่าย ไม่ยุ่งยาก',
- 'เมนูเรียงลำดับเข้าใจง่าย หาข้อมูลได้รวดเร็ว',
- 'ตอบข้อความเช็กความพร้อมได้สะดวกด้วยการแตะปุ่ม',
- 'ได้รับข้อความแจ้งเตือนตรงวันและเวลา',
- 'ส่งคำถามถึงพยาบาลได้สะดวก',
- 'ได้รับคำตอบจากพยาบาลรวดเร็ว',
- 'ใช้งานบนโทรศัพท์ได้ทันทีโดยไม่ต้องติดตั้งแอปเพิ่ม',
- 'ญาติสามารถช่วยใช้งานแทนได้สะดวก',
- 'ความพึงพอใจในภาพรวมต่อ LINE OA เตรียมเป๊ะ ส่องปั๊บ']]];
+ ['4.1 ด้านลักษณะของระบบ', [
+ 'ใช้ผ่านแอปพลิเคชัน LINE ที่มีอยู่แล้ว ไม่ต้องติดตั้งแอปพลิเคชันใหม่',
+ 'หน้าจอ สีสัน และภาพประกอบ สวยงามน่าสนใจ',
+ 'ระบบใช้งานได้ต่อเนื่อง ไม่ขัดข้อง',
+ 'ข้อมูลส่วนตัวได้รับการปกป้อง และข้อความส่งถึงท่านเพียงผู้เดียว',
+ 'เนื้อหาน่าเชื่อถือ ตรงกับคำแนะนำของแพทย์และพยาบาล']],
+ ['4.2 ด้านการใช้งาน', [
+ 'วิธีการใช้งานง่าย ไม่ยุ่งยาก',
+ 'ท่านใช้ได้ด้วยตนเอง หรือมีญาติช่วยเพียงเล็กน้อย',
+ 'เข้าถึงข้อมูลได้ทุกที่ทุกเวลา',
+ 'ขนาดตัวอักษรและภาษาที่ใช้เหมาะกับผู้ใหญ่และผู้สูงอายุ',
+ 'จำนวนข้อความแจ้งเตือนเหมาะสม ไม่มากเกินไป',
+ 'ใช้เวลาไม่นานในการตอบข้อความเช็กความพร้อม',
+ 'ติดต่อพยาบาลได้สะดวกเมื่อมีปัญหาหรือข้อสงสัย',
+ 'ใช้เตรียมลำไส้ก่อนส่องกล้องได้จริง',
+ 'ท่านอยากแนะนำให้ผู้ป่วยรายอื่นใช้นวัตกรรมนี้',
+ 'ความพึงพอใจโดยรวมต่อนวัตกรรม "เตรียมเป๊ะ ส่องปั๊บ"']]];
 const COL = ['', '#C8102E', '#E07B28', '#E0A100', '#7BBF4A', '#16975A'];
 const LBL = ['', 'น้อยที่สุด', 'น้อย', 'ปานกลาง', 'มาก', 'มากที่สุด'];
 const NI = 35, TOTAL = DEMO.length + NI;
-const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_v35_';
-const G = {}, OTH = {}, A = Array(NI).fill(0);
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), KEY = 'tp_v36_';
+const G = {}, EX = {}, A = Array(NI).fill(0);
 let token = '', n = 0;
 
 function el(t, c, x){ const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
@@ -208,14 +214,23 @@ DEMO.forEach((q, i) => {
     inp.addEventListener('input', () => { const v = Number(inp.value); G.age = v >= 10 && v <= 110 ? v : ''; c.classList.toggle('done', !!G.age); if(G.age) c.classList.remove('err'); prog(); });
     w.append(inp, el('span', null, 'ปี')); c.append(w);
   } else {
-    const g = el('div', 'opt' + (q.one ? ' one' : '')), bs = [];
-    let ot = null;
-    if(q.oth){ ot = el('input', 'oth'); ot.placeholder = 'โปรดระบุ'; ot.maxLength = 60; ot.addEventListener('input', () => { OTH[q.k] = ot.value.trim(); }); }
-    q.o.forEach((o, j) => { const b = el('button', null, o); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => { G[q.k] = o; bs.forEach(x => x.setAttribute('aria-pressed', x === b)); c.classList.add('done'); c.classList.remove('err');
-        if(ot){ const on = q.oth && j === q.o.length - 1; ot.classList.toggle('on', on); if(on) ot.focus(); else { ot.value = ''; OTH[q.k] = ''; } } beep(); prog(); });
-      g.append(b); bs.push(b); });
-    c.append(g); if(ot) c.append(ot);
+    const g = el('div', 'opt' + (q.one ? ' one' : '') + (q.multi ? ' multi' : '')), bs = [], sel = new Set();
+    q.o.forEach(o0 => { const o = typeof o0 === 'string' ? {v:o0} : o0;
+      const b = el('button', null, o.v + (q.multi ? '' : '')); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      let ex = null; if(o.ask){ ex = el('input', 'oth'); ex.placeholder = o.ask; ex.maxLength = 60; if(o.num){ ex.type = 'number'; ex.inputMode = 'numeric'; ex.min = 1; ex.max = 99; } ex.addEventListener('input', () => { EX[q.k + '|' + o.v] = ex.value.trim(); }); }
+      b.addEventListener('click', () => {
+        if(q.multi){
+          if(sel.has(o.v)) sel.delete(o.v); else { sel.add(o.v); if(o.v === 'ไม่มี') [...sel].forEach(x => { if(x !== 'ไม่มี') sel.delete(x); }); else sel.delete('ไม่มี'); }
+          bs.forEach(x => x.b.setAttribute('aria-pressed', sel.has(x.v)));
+          bs.forEach(x => { if(x.ex){ x.ex.classList.toggle('on', sel.has(x.v)); } });
+          G[q.k] = [...sel]; if(!sel.size) delete G[q.k];
+        } else {
+          G[q.k] = o.v; bs.forEach(x => { x.b.setAttribute('aria-pressed', x.b === b); if(x.ex) x.ex.classList.toggle('on', x.b === b); });
+        }
+        if(ex && ex.classList.contains('on')) ex.focus();
+        c.classList.toggle('done', !!G[q.k]); c.classList.remove('err'); beep(); prog(); });
+      bs.push({b: b, v: o.v, ex: ex}); g.append(b); if(ex) g.append(ex); });
+    c.append(g);
   }
   $('demo').append(c);
 });
@@ -261,8 +276,12 @@ $('go').addEventListener('click', async () => {
   if(miss.length){ miss.forEach(id => $(id).classList.add('err')); $(miss[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); $('e').textContent = 'ยังตอบไม่ครบ เหลือ ' + miss.length + ' ข้อ (กรอบสีส้ม)'; return; }
   if(!token){ $('e').textContent = 'กรุณาเปิดหน้านี้จากแชท LINE เตรียมเป๊ะ ส่องปั๊บ'; return; }
   const b = $('go'); b.disabled = true; b.textContent = 'กำลังส่ง…';
-  const g = Object.assign({}, G); ['edu', 'occ', 'rel'].forEach(k => { if(/^อื่น/.test(g[k]) && OTH[k]) g[k] = 'อื่น ๆ: ' + OTH[k]; });
-  const body = JSON.stringify({ action: 'survey', form: 'V35', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', g: g, a: A, prob: $('prob').value.trim(), good: $('good').value.trim(), imp: $('imp').value.trim() });
+  const g = {};
+  DEMO.forEach(q => { if(q.age){ g.age = G.age; return; }
+    const vals = q.multi ? G[q.k] : [G[q.k]];
+    g[q.k] = vals.map(v => { const x = EX[q.k + '|' + v]; if(!x) return v; return q.k === 'colo' ? v + ' ' + x + ' ครั้ง' : q.k === 'who' ? v + ' (' + x + ')' : v + ': ' + x; }).join(', ');
+  });
+  const body = JSON.stringify({ action: 'survey', form: 'V36', accessToken: token, k: P.get('k') || '', t: P.get('t') || '', g: g, a: A, prob: $('prob').value.trim(), good: $('good').value.trim(), imp: $('imp').value.trim() });
   let res = null;
   try{ const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = await r.json(); }
   catch(e){ try{ await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); res = { ok: true }; }catch(e2){} }
